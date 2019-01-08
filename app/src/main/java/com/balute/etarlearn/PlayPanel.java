@@ -147,7 +147,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         cursorPos = curser.getCurser().startX;
 
         barLineManager.updateX(cursorPos + barGap);
-        noteManager.updateX(cursorPos + barGap);
+        //noteManager.updateX(cursorPos + barGap);
 
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();
