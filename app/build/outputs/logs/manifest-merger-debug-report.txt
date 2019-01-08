@@ -1,0 +1,177 @@
+-- Merging decision tree log ---
+manifest
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:2:1-62:12
+	package
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:3:5-35
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:2:11-69
+	android:versionCode
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+uses-permission#android.permission.GET_ACCOUNTS
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:6:5-71
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:6:22-68
+uses-permission#android.permission.READ_PROFILE
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:7:5-71
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:7:22-68
+uses-permission#android.permission.READ_CONTACTS
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:8:5-72
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:8:22-69
+uses-permission#android.permission.BLUETOOTH
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:9:5-68
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:9:22-65
+uses-permission#android.permission.BLUETOOTH_ADMIN
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:10:5-74
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:10:22-71
+uses-permission#android.permission.ACCESS_COARSE_LOCATION
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:11:5-81
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:11:22-78
+uses-permission#android.permission.RECORD_AUDIO
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:12:5-71
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:12:22-68
+uses-sdk
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:14:5-44
+MERGED from [jp.kshoji:midi-driver:0.1.4] C:\Users\Ali\.android\build-cache\0a0738d8e0139dee4ddd76d512f05c35bf16af6e\output\AndroidManifest.xml:7:5-44
+MERGED from [com.android.support:design:24.2.1] C:\Users\Ali\.android\build-cache\9a5784d2037859e58fa9826e3f1322c19d34be9e\output\AndroidManifest.xml:20:5-43
+MERGED from [com.android.support:appcompat-v7:24.2.1] C:\Users\Ali\.android\build-cache\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\output\AndroidManifest.xml:21:5-23:78
+MERGED from [com.android.support:support-v4:24.2.1] C:\Users\Ali\.android\build-cache\aa07b963b98bb0847a8ac4a1a549ab18fe4d9a4c\output\AndroidManifest.xml:21:5-23:54
+MERGED from [com.android.support:support-fragment:24.2.1] C:\Users\Ali\.android\build-cache\17648280e468ebe522601f341cd9f8e1106d09e5\output\AndroidManifest.xml:21:5-23:60
+MERGED from [com.android.support:support-media-compat:24.2.1] C:\Users\Ali\.android\build-cache\faaa784e955d3be9f2de7179c5fd3f3ab7fdf1ab\output\AndroidManifest.xml:21:5-23:63
+MERGED from [com.android.support:support-core-utils:24.2.1] C:\Users\Ali\.android\build-cache\7cdc0d0f3361e0cbbd2787f16f2071b8fe1b921a\output\AndroidManifest.xml:21:5-23:61
+MERGED from [com.android.support:animated-vector-drawable:24.2.1] C:\Users\Ali\.android\build-cache\1b47b84881093c343a98f1c4b5164dbe5ed59adb\output\AndroidManifest.xml:20:5-44
+MERGED from [com.android.support:support-vector-drawable:24.2.1] C:\Users\Ali\.android\build-cache\254f8c10185550d02d3a9e0b527eb64213f8e8b1\output\AndroidManifest.xml:21:5-43
+MERGED from [com.android.support:recyclerview-v7:24.2.1] C:\Users\Ali\.android\build-cache\3722c73551f1d9ec673953512d76f82d3ca19a93\output\AndroidManifest.xml:20:5-43
+MERGED from [com.android.support:support-core-ui:24.2.1] C:\Users\Ali\.android\build-cache\a657121442d46bcd9e6e826608348636dd82508d\output\AndroidManifest.xml:21:5-23:58
+MERGED from [com.android.support:support-compat:24.2.1] C:\Users\Ali\.android\build-cache\99f6a9c5e7eeb88f4b0068115f95b58e4013bd67\output\AndroidManifest.xml:21:5-23:58
+MERGED from [com.android.support.constraint:constraint-layout:1.0.2] C:\Users\Ali\.android\build-cache\e21957f10831698612fe7e3dcb46202a3118f3e4\output\AndroidManifest.xml:5:5-7:41
+MERGED from [com.github.billthefarmer:mididriver:v1.13] C:\Users\Ali\.android\build-cache\5dded308558e8b9cfd80180b3ee691a76a4fa0af\output\AndroidManifest.xml:5:5-7:41
+	tools:overrideLibrary
+		ADDED from [com.android.support:appcompat-v7:24.2.1] C:\Users\Ali\.android\build-cache\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\output\AndroidManifest.xml:23:9-75
+	android:targetSdkVersion
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:14:15-41
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+		INJECTED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml
+uses-feature#android.software.midi
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:16:5-18:35
+	android:required
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:18:9-32
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:17:9-45
+application
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:20:5-60:19
+MERGED from [com.android.support:design:24.2.1] C:\Users\Ali\.android\build-cache\9a5784d2037859e58fa9826e3f1322c19d34be9e\output\AndroidManifest.xml:22:5-20
+MERGED from [com.android.support:appcompat-v7:24.2.1] C:\Users\Ali\.android\build-cache\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\output\AndroidManifest.xml:25:5-20
+MERGED from [com.android.support:support-v4:24.2.1] C:\Users\Ali\.android\build-cache\aa07b963b98bb0847a8ac4a1a549ab18fe4d9a4c\output\AndroidManifest.xml:25:5-20
+MERGED from [com.android.support:support-fragment:24.2.1] C:\Users\Ali\.android\build-cache\17648280e468ebe522601f341cd9f8e1106d09e5\output\AndroidManifest.xml:25:5-20
+MERGED from [com.android.support:support-media-compat:24.2.1] C:\Users\Ali\.android\build-cache\faaa784e955d3be9f2de7179c5fd3f3ab7fdf1ab\output\AndroidManifest.xml:25:5-20
+MERGED from [com.android.support:support-core-utils:24.2.1] C:\Users\Ali\.android\build-cache\7cdc0d0f3361e0cbbd2787f16f2071b8fe1b921a\output\AndroidManifest.xml:25:5-20
+MERGED from [com.android.support:animated-vector-drawable:24.2.1] C:\Users\Ali\.android\build-cache\1b47b84881093c343a98f1c4b5164dbe5ed59adb\output\AndroidManifest.xml:22:5-20
+MERGED from [com.android.support:support-vector-drawable:24.2.1] C:\Users\Ali\.android\build-cache\254f8c10185550d02d3a9e0b527eb64213f8e8b1\output\AndroidManifest.xml:23:5-20
+MERGED from [com.android.support:support-core-ui:24.2.1] C:\Users\Ali\.android\build-cache\a657121442d46bcd9e6e826608348636dd82508d\output\AndroidManifest.xml:25:5-20
+MERGED from [com.android.support:support-compat:24.2.1] C:\Users\Ali\.android\build-cache\99f6a9c5e7eeb88f4b0068115f95b58e4013bd67\output\AndroidManifest.xml:25:5-20
+MERGED from [com.android.support.constraint:constraint-layout:1.0.2] C:\Users\Ali\.android\build-cache\e21957f10831698612fe7e3dcb46202a3118f3e4\output\AndroidManifest.xml:9:5-20
+	android:label
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:23:9-41
+	android:supportsRtl
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:24:9-35
+	android:allowBackup
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:21:9-35
+	android:icon
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:22:9-43
+	android:theme
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:25:9-40
+activity#com.balute.etarlearn.MainActivity
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:26:9-35:20
+	android:label
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:28:13-45
+	android:theme
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:29:13-56
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:27:13-41
+intent-filter#android.intent.action.MAIN+android.intent.category.LAUNCHER
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:30:13-34:29
+action#android.intent.action.MAIN
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:31:17-69
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:31:25-66
+category#android.intent.category.LAUNCHER
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:33:17-77
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:33:27-74
+activity#com.balute.etarlearn.LoginActivity
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:36:9-38:60
+	android:label
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:38:13-57
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:37:13-42
+activity#com.balute.etarlearn.PLayActivity
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:39:9-41:80
+	android:theme
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:41:13-77
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:40:13-41
+activity#com.balute.etarlearn.EditActivity
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:42:9-50
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:42:19-47
+activity#com.balute.etarlearn.SettingsActivity
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:43:9-54
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:43:19-51
+activity#com.balute.etarlearn.BluetoothMidiActivity
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:44:9-59
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:44:19-56
+activity#com.balute.etarlearn.DeviceListActivity
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:45:9-49:64
+	android:label
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:48:13-50
+	android:configChanges
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:47:13-63
+	android:theme
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:49:13-61
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:46:13-47
+activity#com.balute.etarlearn.PitchDetection
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:50:9-52
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:50:19-49
+activity#com.balute.etarlearn.SongList
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:51:9-46
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:51:19-43
+activity#com.balute.etarlearn.ModeSelection
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:52:9-51
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:52:19-48
+activity#com.balute.etarlearn.Searchable
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:53:9-59:20
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:53:19-45
+intent-filter#android.intent.action.SEARCH
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:54:13-56:29
+action#android.intent.action.SEARCH
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:55:17-71
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:55:25-68
+meta-data#android.app.searchable
+ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:57:13-58:53
+	android:resource
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:58:17-51
+	android:name
+		ADDED from D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\src\main\AndroidManifest.xml:57:24-61

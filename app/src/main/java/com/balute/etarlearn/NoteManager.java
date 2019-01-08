@@ -1,0 +1,346 @@
+package com.balute.etarlearn;
+
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+
+import java.io.InputStream;
+import java.util.ArrayList;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+
+/**
+ * Created by Amehty on 2017-05-18.
+ */
+
+public class NoteManager {
+
+    private String TAG = "Note Manager: ";
+
+    private static ArrayList<Notes> notes;
+    private String noteName;
+    private int octaveNum;
+    private int stringNum;
+    private int fingerNum;
+    private int measureNum;
+    private int duration;
+    private int divisions;
+    private float length;
+    private int noteHeight;
+    private double barNum; //0,0.5,1,1.5,2,2.5,3,3.5,4
+    private int baseY;
+    private int lineGap;
+    private int barGap;
+    private int noteGap;
+    private static int totalMeasures;
+    public static float timeSigWidth;
+
+    private char[] sharps = "FCGDAE".toCharArray();
+    private char[] flats = "BEADGC".toCharArray();
+
+    private String accidentals = "";
+    private String natural = "\u266E";
+    private String flat = "\u266D";
+    private String sharp = "\u266F";
+
+
+   // private long startTime;
+    private long initTime;
+
+    public static int beats;
+    private int beatType;
+    private static float tempo;
+    private float tempoPerMillis;
+    private float speed;
+
+    private KeySignature keySignature;
+    private int fifths;
+    private String mode;
+
+
+    public float getSpeed() {
+        return speed;
+    }
+
+    public static int getTempo() {
+        return (int)tempo;
+    }
+
+
+    public Notes getNote(int i) {
+        return notes.get(i);
+    }
+
+    public static int getNotesSize() {
+        return notes.size();
+    }
+
+    public static int getTotalMeasures() {
+        return totalMeasures;
+    }
+
+    public int getFingerNum() {
+        return fingerNum;
+    }
+
+    public int getFifths() {
+        return fifths;
+    }
+
+
+    public static ArrayList<Notes> getNotes() {
+        return notes;
+    }
+
+    public NoteManager(int noteHeight, int baseY, int lineGap, int barGap, int noteGap, InputStream is) {
+
+        this.noteHeight = noteHeight;
+        this.baseY = baseY;
+        this.lineGap = lineGap;
+        this.barGap = barGap;
+        this.noteGap = noteGap;
+
+        notes = new ArrayList<>();
+
+        populateNotes(is);
+    }
+
+    // parsing the xml file (the inputStream) and adding the notes data to the notes array
+    public void populateNotes(InputStream is) {
+        int currX = Constants.SCREEN_WIDTH;
+
+
+        try {
+
+            DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
+            Document doc = dBuilder.parse(is);
+            Element element = doc.getDocumentElement();
+            element.normalize();
+
+            // NodeList of all the measures
+            NodeList measures = doc.getElementsByTagName("measure");
+
+            totalMeasures = measures.getLength(); // number of total measures
+            System.out.println("Measures: " + totalMeasures);
+
+            for (int i = 0; i < totalMeasures; i++) {
+                Node measure = measures.item(i);
+                if (measure.getNodeType() == Node.ELEMENT_NODE) {
+                    Element measureElem = (Element) measure;
+                    measureNum = Integer.parseInt(measureElem.getAttribute("number"));
+                    System.out.println("Measure Number: " + measureNum);
+
+                    NodeList direction = measureElem.getElementsByTagName("direction");
+                    NodeList notesNod = measureElem.getElementsByTagName("note");
+                    NodeList attributes = measureElem.getElementsByTagName("attributes");
+
+                    if (direction.getLength() != 0) {
+                        Node directionNode = direction.item(0);
+                        if (directionNode.getNodeType() == Node.ELEMENT_NODE) {
+                            Element directionElem = (Element) directionNode;
+                            Element sound = (Element) directionElem.getElementsByTagName("sound").item(0);
+                            tempo = Float.parseFloat(sound.getAttribute("tempo"));
+                            System.out.println("tempo: " + tempo);
+                            tempoPerMillis = tempo/60000.0f;
+                        }
+                    } else {
+                        tempo = 60.0f;
+                        tempoPerMillis = tempo/60000.0f;
+                    }
+
+                    if (attributes.getLength() != 0) {
+                        Node attributesNode = attributes.item(0);
+                        if (attributesNode.getNodeType() == Node.ELEMENT_NODE) {
+                            Element attrElem = (Element) attributesNode;
+                            if (getValue("divisions", attrElem) != null) divisions = Integer.parseInt(getValue("divisions", attrElem));
+                            System.out.println("divisions: " + divisions);
+
+                            NodeList key = attrElem.getElementsByTagName("key");
+                            NodeList time = measureElem.getElementsByTagName("time");
+
+                            if (key.getLength() != 0) {
+                                Node keyNode = key.item(0);
+                                if (keyNode.getNodeType() == Node.ELEMENT_NODE) {
+                                    Element keyElem = (Element) keyNode;
+                                    fifths = Integer.parseInt(getValue("fifths", keyElem)); //key signature based on circle of fifths
+                                    mode = getValue("mode", keyElem);
+                                    System.out.println("fifths: " + fifths + " mode: " + mode);
+                                }
+                            }
+
+                            if (time.getLength() != 0) {
+                                Node timeNode = time.item(0);
+                                if(timeNode.getNodeType() == Node.ELEMENT_NODE) {
+                                    Element timeElem = (Element) timeNode;
+                                    beats = Integer.parseInt(getValue("beats", timeElem));
+                                    beatType = Integer.parseInt(getValue("beat-type", timeElem));
+                                    System.out.println("beats/beat type: " + beats + " / " + beatType);
+                                }
+                            }
+
+                            // barGap is a distance of a measure and the time that one measure gets played is number of beats * (60000 millis / tempo)
+                            this.speed = barGap * tempo/ (beats * 60000);
+                        }
+                    }
+
+                    System.out.println("Notes: " + notesNod.getLength());
+                    for (int j = 0; j < notesNod.getLength(); j++) {
+                        boolean restFlag = false;
+                        System.out.println("note " + j);
+                        Node note = notesNod.item(j);
+
+                        if (note.getNodeType() == Node.ELEMENT_NODE) {
+                            Element noteElem = (Element) note;
+
+                            duration = Integer.parseInt(getValue("duration", noteElem));
+
+
+                            //divisions/duration gives the multiple of a quarter note so the length of the note
+                            // is barGap/(4*divisions/duration) adjusted by the noteGap
+                            length = ((duration * barGap /divisions ) / 4) - noteGap;
+
+                            NodeList pitch = noteElem.getElementsByTagName("pitch");
+                            NodeList rest = noteElem.getElementsByTagName("rest");
+                            NodeList notations = noteElem.getElementsByTagName("notations");
+                            NodeList accidental = noteElem.getElementsByTagName("accidental");
+
+                            if (accidental.getLength() != 0) {
+                                Node accidentalNode = accidental.item(0);
+                                if (accidentalNode.getTextContent().equals("sharp")) accidentals = "#";
+                                if (accidentalNode.getTextContent().equals("flat")) accidentals = "b";
+                                if (accidentalNode.getTextContent().equals("natural")) accidentals = "nat";
+                            } else accidentals = "";
+
+                            if (notations.getLength() != 0) {
+                                Node notationsNode = notations.item(0);
+                                if (notationsNode.getNodeType() == Node.ELEMENT_NODE) {
+                                    Element notationsElem = (Element) notationsNode;
+                                    NodeList technical = notationsElem.getElementsByTagName("technical");
+                                    if (technical.getLength() != 0) {
+                                        Node technicalNode = technical.item(0);
+                                        if(technicalNode.getNodeType() == Node.ELEMENT_NODE) {
+                                            Element technicalElem = (Element) technicalNode;
+                                            fingerNum = Integer.parseInt(getValue("fingering", technicalElem));
+                                        }
+                                    }
+                                    else fingerNum = 0; //if there is no fingering data
+                                }
+                            }
+
+
+                            if (pitch.getLength() != 0) {
+                                Node pitchNode = pitch.item(0);
+                                if (pitchNode.getNodeType() == Node.ELEMENT_NODE) {
+                                    Element pitchElem = (Element) pitchNode;
+                                    noteName = getValue("step", pitchElem);
+                                    octaveNum = Integer.parseInt(getValue("octave", pitchElem));
+                                    System.out.println("step: " + noteName + " octave: " + octaveNum );
+                                }
+                            }
+
+                            if (rest.getLength() != 0) {
+                                Node restNode = rest.item(0);
+                                if (restNode.getNodeType() == Node.ELEMENT_NODE) {
+                                    restFlag = true;
+                                    System.out.println("rest" );
+                                }
+                            }
+
+                            //noteName,octaveNum,stringNum,fingerNum, measureNum, fifths, direction,dynamics,accidentals,effect,startX ,duration, divisions,length,noteHeight,baseY,lineGap, restFlag
+                            notes.add(0, new Notes(noteName, octaveNum, 2, fingerNum, measureNum, fifths, "up", "", accidentals, "", currX, duration, divisions, length, noteHeight, baseY, lineGap, restFlag));
+                            currX += length + noteGap;
+                        }
+                    }
+                }
+            }
+
+            keySignature = new KeySignature(fifths, mode, lineGap, baseY); //drawing the key signature
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    // getting the value of a tag from an element in the xml file
+    private static String getValue(String tag, Element element) {
+        NodeList tagNodeList = element.getElementsByTagName(tag);
+        if (tagNodeList.getLength() != 0)
+            return element.getElementsByTagName(tag).item(0).getTextContent();
+        else
+            return null;
+    }
+
+    // resets the notes
+    public void reset() {
+        float currX = Constants.SCREEN_WIDTH;
+        for (int i = notes.size()-1 ; i >= 0; i -= 1) {
+            Notes n = notes.get(i);
+            n.updateX(currX);
+            n.resetNoteColor();
+            currX += n.getLength() + noteGap;
+        }
+    }
+
+    //updates the x_pos of each note
+    public void updateX(float x) {
+        for (int i = notes.size()-1 ; i >= 0; i -= 1) {
+            Notes n = notes.get(i);
+            n.updateX(x);
+            x += n.getLength() + noteGap;
+        }
+    }
+
+    //increments the X_pos of each note
+    public void incrementX(float x) {
+        for (Notes n: notes) {
+            n.incrementX(x);
+        }
+    }
+
+    //decrements the X_pos of each note
+    public void decrementX(float x) {
+        for (Notes n: notes) {
+            n.decrementX(x);
+        }
+    }
+
+    // updates the notes with the given speed
+    public void update(float s, long startTime) {
+        float elapsedTime = (float)(System.currentTimeMillis() - startTime);
+        //System.out.println(TAG + "elapsed time float: " + elapsedTime + " elapsed time long " + (System.currentTimeMillis() - startTime));
+        for (Notes n : notes) {
+            n.decrementX(s * elapsedTime);
+        }
+
+       keySignature.update();
+    }
+
+    public void draw(Canvas canvas) {
+        keySignature.draw(canvas);
+        float left = keySignature.getKeySpace();
+        Paint paint = new Paint();
+        paint.setColor(Color.BLACK);
+        paint.setTextSize(2.5f*lineGap);
+        paint.setTextAlign(Paint.Align.LEFT);
+        timeSigWidth = paint.measureText("4")+left;
+
+        canvas.drawText("4", left, baseY, paint);
+        canvas.drawText("4", left, baseY-(2*lineGap), paint);
+
+        for (Notes n : notes) {
+            // only draws the notes when they are before time signature and key signature
+            // hides the notes when they pass
+            if (n.getRectangle() != null && n.getRectangle().left>=timeSigWidth) {
+                n.draw(canvas);
+            }
+        }
+    }
+}

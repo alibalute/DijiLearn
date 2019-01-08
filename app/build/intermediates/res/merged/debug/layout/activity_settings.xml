@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:scrollbars="none"
+    android:layout_weight="1"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:orientation="vertical">
+
+        <TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:id="@+id/tableLayout1"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="2">
+
+            <!-- *********************** The Rows for Bluetooth connection *********************** -->
+
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/colorPrimary">
+
+                <TextView
+                    android:text="Connection Setup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textView24"
+                    android:textAlignment="textStart"
+                    android:layout_gravity="start"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:textColor="@android:color/background_light" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="5dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Select Default Device"
+                    android:id="@+id/labelBTList"
+                    android:textSize="20dp"
+                    android:padding="5dp"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked"/>
+
+                <Spinner
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/spinnerBTPaired"
+                    android:gravity="left" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Disconnected:"
+                    android:id="@+id/textViewConnStat"
+                    android:textSize="20dp"
+                    android:gravity="right"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Select Default Device..."
+                    android:id="@+id/textViewBTConn"
+                    android:textSize="20dp"
+                    android:singleLine="false"
+                    android:gravity="center_horizontal"
+                    android:layout_margin="5dp" />
+            </TableRow>
+
+
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp"
+                android:gravity="center">
+
+                <ToggleButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="New ToggleButton"
+                    android:id="@+id/toggleButton"
+                    android:checked="false"
+                    android:onClick="onToggleClicked"
+                    android:textOff="Connect"
+                    android:textOn="Disconnect"
+                    android:gravity="center"
+                    android:textSize="14sp"
+                    android:background="@color/colorPrimaryLight"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/midiEvents"
+                    android:text="Midi Bytes: "/>
+            </LinearLayout>
+
+
+            <!-- *********************** The Rows for Instrument Setup *********************** -->
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/colorPrimary">
+
+                <TextView
+                    android:text="Instrument Presets"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelInstrumentPresets"
+                    android:layout_margin="5dp"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/background_light"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:text="eTar"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/bQSEtar"
+                        android:textSize="14sp"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:background="@color/colorPrimaryLight"/>
+
+                    <Button
+                        android:text="Ukulele"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/bQSUkulele"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:background="@color/colorPrimaryLight"/>
+                </LinearLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/colorPrimary">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Frequent Settings"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:textColor="@android:color/background_light" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <Button
+                        android:text="Save Settings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/btnSaveUISettings"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp"
+                        android:background="@color/colorPrimaryLight"/>
+
+                    <Button
+                        android:text="Load Settings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/btnLoadUISettings"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp"
+                        android:background="@color/colorPrimaryLight"
+                        style="?android:borderlessButtonStyle"
+                        />
+                </LinearLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow5"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelInstrumentSel"
+                    android:text="Instrument"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Spinner
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/spinInstrument"
+                    android:layout_gravity="center_vertical|left"
+                    android:dropDownWidth="match_parent"
+                    android:padding="5dp"
+                    android:layout_column="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow9"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+
+                <TextView
+                    android:id="@+id/labelTuningPresets"
+                    android:text="Tuning"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Spinner
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/spinTune"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_column="1"
+                    android:dropDownWidth="match_parent"
+                    android:padding="5dp" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow10"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelVolume"
+                    android:text="Volume"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekBarVol"
+                    android:layout_margin="5dp"
+                    android:layout_column="1"
+                    android:max="127"
+                    android:layout_gravity="center_vertical"
+                    android:onClick="on"
+                    android:layout_weight="1"
+                    />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/tableRow18">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Speakers:"
+                    android:id="@+id/labelSpeakers"
+                    android:gravity="right"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked"
+                    android:textSize="20sp" />
+
+                <ToggleButton
+                    android:text="ToggleButton"
+                    android:id="@+id/tglbtnSpeakers"
+                    android:textAlignment="center"
+                    android:checked="true"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textOff="Unmute Speakers"
+                    android:textOn="Mute Speakers"
+                    android:layout_margin="5dp"
+                    android:gravity="center" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow11"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelVibrato"
+                    android:text="Vibrato"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekBarVib"
+                    android:layout_margin="5dp"
+                    android:layout_column="1"
+                    android:layout_gravity="center_vertical"
+                    android:max="10"
+                    android:layout_weight="1" />
+
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow12"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelTranspose"
+                    android:text="Transpose"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekBarTransp"
+                    android:layout_margin="5dp"
+                    android:layout_column="1"
+                    android:layout_gravity="center_vertical"
+                    android:max="24"
+                    android:indeterminate="false"
+                    android:progress="12"
+                    android:layout_weight="1" />
+
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow14"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelSustain"
+                    android:text="Sustain"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchSustain"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1" />
+
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow15"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelChordMode"
+                    android:text="Chord Mode"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchChord"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1" />
+
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow16"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelHammerOn"
+                    android:text="Hammer On"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchHammer"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1" />
+
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow17"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelQuarterTones"
+                    android:text="Quarter Tones"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchQT"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow13"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelPercussion"
+                    android:text="Percussion"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchPercussion"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1" />
+
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelChannels"
+                    android:text="Note Channels"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Spinner
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:id="@+id/spinnerNoteChannels"
+                    android:layout_weight="1"
+                    android:layout_column="1"
+                    android:layout_margin="5dp" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/colorPrimary">
+
+                <TextView
+                    android:text="Occasional Settings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textView25"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:textColor="@android:color/background_light" />
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow7"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelLeftHand"
+                    android:text="Left Hand"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchLeft"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1"
+                    android:checked="false" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Staccato"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelStaccato"
+                    android:layout_margin="5dp"
+                    android:textSize="20sp"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchStaccato"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1"
+                    android:checked="false" />
+
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp">
+
+                <TextView
+                    android:text="Note On Release"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelNoteOnRelease"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchNoteOnRelease"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1"
+                    android:checked="false" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Custom Tuning:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelCustomTuning"
+                    android:textSize="20sp"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <Switch
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/switchCustomTuning"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_margin="5dp"
+                    android:layout_column="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/textView20"
+                        android:textSize="20sp"
+                        android:textAlignment="center"
+                        android:layout_gravity="end"
+                        android:layout_weight="4"
+                        android:layout_column="0"
+                        android:layout_margin="5dp" />
+
+                    <TextView
+                        android:text="Note"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/textView21"
+                        android:layout_weight="1"
+                        android:layout_column="1"
+                        android:layout_margin="5dp"
+                        android:textAlignment="center" />
+
+                    <TextView
+                        android:text="Octave"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/textView22"
+                        android:layout_weight="1"
+                        android:layout_column="2"
+                        android:layout_margin="5dp"
+                        android:textAlignment="center" />
+                </LinearLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_margin="5dp">
+
+                    <TextView
+                        android:text="String 1:"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/textView15"
+                        android:layout_weight="4"
+                        android:layout_column="0"
+                        android:layout_margin="5dp"
+                        android:textSize="20sp"
+                        android:textAlignment="viewEnd"
+                        android:layout_gravity="end" />
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr1Note"
+                        android:layout_weight="1"
+                        android:layout_column="1"
+                        android:layout_margin="5dp" />
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr1Oct"
+                        android:layout_weight="1"
+                        android:layout_column="2"
+                        android:layout_margin="5dp" />
+
+                </LinearLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:text="String 2:"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/textView17"
+                        android:layout_weight="4"
+                        android:textSize="20sp"
+                        android:layout_margin="5dp"
+                        android:textAlignment="viewEnd"
+                        android:layout_gravity="end"/>
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr2Note"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp" />
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr2Oct"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp" />
+
+                </LinearLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:text="String 3:"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/textView18"
+                        android:layout_weight="4"
+                        android:layout_margin="5dp"
+                        android:textSize="20sp"
+                        android:textAlignment="viewEnd"
+                        android:layout_gravity="end" />
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr3Note"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp" />
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr3Oct"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp" />
+
+                </LinearLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:text="String 4:"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/textView19"
+                        android:layout_weight="4"
+                        android:textSize="20sp"
+                        android:layout_margin="5dp"
+                        android:textAlignment="viewEnd"
+                        android:layout_gravity="end" />
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr4Note"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp" />
+
+                    <Spinner
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:id="@+id/spinnerStr4Oct"
+                        android:layout_weight="1"
+                        android:layout_margin="5dp" />
+
+                </LinearLayout>
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/tableRow6"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="5dp">
+
+                <TextView
+                    android:id="@+id/labelPitchSystem"
+                    android:text="Pitch System"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:gravity="right"
+                    android:layout_column="0"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked">
+                </TextView>
+
+                <Spinner
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:id="@+id/spinPitch"
+                    android:layout_gravity="center_vertical|left"
+                    android:layout_column="1"
+                    android:dropDownWidth="match_parent" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Pitch Center:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelPitchCenter"
+                    android:textSize="20sp"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:layout_margin="5dp" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekbarPitchCenter"
+                    android:max="400"
+                    android:layout_margin="5dp"
+                    android:layout_weight="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Constant Velocity:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelConstVelocity"
+                    android:textSize="20sp"
+                    android:textAlignment="viewEnd"
+                    android:layout_gravity="end"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekbarConstVelocity"
+                    android:layout_margin="5dp"
+                    android:max="127"
+                    android:layout_weight="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/colorPrimary">
+
+                <TextView
+                    android:text="Technical Settings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textView26"
+                    android:layout_margin="5dp"
+                    android:textAlignment="textStart"
+                    android:layout_gravity="start"
+                    android:textSize="20sp"
+                    android:textColor="@android:color/background_light" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="USB Target:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelUSBTarget"
+                    android:textSize="20sp"
+                    android:textAlignment="viewEnd"
+                    android:layout_gravity="end"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <Spinner
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/spinnerUSBConnType"
+                    android:layout_margin="5dp" />
+            </TableRow>
+
+            <!-- *********************** The Rows for Instrument Tuning *********************** -->
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Hammer On Delay:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textTapDebounce"
+                    android:textAlignment="viewEnd"
+                    android:layout_gravity="end"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekbarTapDebounce"
+                    android:layout_margin="5dp"
+                    android:max="50"
+                    android:layout_weight="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Velocity Sensitivity:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textVelocitySens"
+                    android:layout_margin="5dp"
+                    android:textSize="20sp"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekVelocitySens"
+                    android:layout_margin="5dp"
+                    android:max="10"
+                    android:layout_weight="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Sample Time:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/labelSampleTime"
+                    android:layout_margin="5dp"
+                    android:textAlignment="textEnd"
+                    android:layout_gravity="end"
+                    android:textSize="20sp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekbarSampleTime"
+                    android:layout_margin="5dp"
+                    android:layout_weight="1"
+                    android:max="100" />
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Deriv. On Threshold:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textDerivOnThresh"
+                    android:textAlignment="viewEnd"
+                    android:layout_gravity="end"
+                    android:textSize="20sp"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekbarStrumThresh"
+                    android:layout_margin="5dp"
+                    android:max="20"
+                    android:layout_weight="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Deriv. Off Threshold:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textDerivOffThresh"
+                    android:textSize="20sp"
+                    android:textAlignment="viewEnd"
+                    android:layout_gravity="end"
+                    android:layout_margin="5dp"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekBarDerivOffThresh"
+                    android:layout_margin="5dp"
+                    android:max="20"
+                    android:layout_weight="1" />
+
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/seekbarStartThreshold">
+
+                <TextView
+                    android:text="Defl. On Threshold:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textDeflStartThresh"
+                    android:layout_margin="5dp"
+                    android:textSize="20sp"
+                    android:textAlignment="viewEnd"
+                    android:layout_gravity="end"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekbarStartThresh"
+                    android:layout_margin="5dp"
+                    android:max="80"
+                    android:layout_weight="1"/>
+            </TableRow>
+
+            <TableRow
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" >
+
+                <TextView
+                    android:text="Defl. Off Threshold:"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/textDeflOffThresh"
+                    android:layout_margin="5dp"
+                    android:textSize="20sp"
+                    android:textAlignment="viewEnd"
+                    android:layout_gravity="end"
+                    android:clickable="true"
+                    android:onClick="onLabelClicked" />
+
+                <SeekBar
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/seekbarReturnThreshold"
+                    android:layout_margin="5dp"
+                    android:max="80"
+                    android:layout_weight="1" />
+            </TableRow>
+
+
+        </TableLayout>
+
+    </LinearLayout>
+
+</ScrollView>

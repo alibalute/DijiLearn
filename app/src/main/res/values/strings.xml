@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!--  BluetoothMidi -->
+    <string name="send">Send</string>
+    <string name="not_connected">You are not connected to a device</string>
+    <string name="bt_not_enabled_leaving">Bluetooth was not enabled. Leaving Bluetooth Chat.</string>
+    <string name="title_connecting">connecting...</string>
+    <string name="title_connected_to">connected to <xliff:g id="device_name">%1$s</xliff:g></string>
+    <string name="title_not_connected">not connected</string>
+
+    <!--  DeviceListActivity -->
+    <string name="scanning">scanning for devices...</string>
+    <string name="select_device">select a device to connect</string>
+    <string name="none_paired">No devices have been paired</string>
+    <string name="none_found">No devices found</string>
+    <string name="title_paired_devices">Paired Devices</string>
+    <string name="title_other_devices">Other Available Devices</string>
+    <string name="button_scan">Scan for devices</string>
+
+    <!-- Options Menu -->
+    <string name="secure_connect">Connect a device - Secure</string>
+    <string name="insecure_connect">Connect a device - Insecure</string>
+    <string name="discoverable">Make discoverable</string>
+
+    <string name="app_name">Etar Learn</string>
+
+    <string-array name="fingering_colors">
+        <item> 1. CYAN</item>
+        <item> 2. BLUE</item>
+        <item> 3. MAGENTA</item>
+        <item> 4. YELLOW</item>
+        <item> 5. GREY</item>
+    </string-array>
+
+    <string-array name="song_names">
+        <item> Lesson 55 </item>
+        <item> metronome-test </item>
+        <item> test 5 </item>
+        <item> test100 </item>
+        <item> this </item>
+        <item> twinkle </item>
+        <item> test 3 </item>
+    </string-array>
+
+    <string-array name="instrument_names">
+        <item>  1.  Acoustic Grand Piano</item>
+        <item>  2.	Bright Acoustic Piano</item>
+        <item>  3.	Electric Grand Piano</item>
+        <item>  4.	Honky-tonk Piano</item>
+        <item>  5.	Electric Piano 1</item>
+        <item>  6.	Electric Piano 2</item>
+        <item>  7.	Harpsichord</item>
+        <item>  8.	Clavi</item>
+        <item>  9.	Celesta</item>
+        <item>  10.	Glockenspiel</item>
+        <item>  11.	Music Box</item>
+        <item>  12.	Vibraphone</item>
+        <item>  13.	Marimba</item>
+        <item>  14.	Xylophone</item>
+        <item>  15.	Tubular Bells</item>
+        <item>  16.	Dulcimer</item>
+        <item>  17.	Drawbar Organ</item>
+        <item>  18.	Percussive Organ</item>
+        <item>  19.	Rock Organ</item>
+        <item>  20.	Church Organ</item>
+        <item>  21.	Reed Organ</item>
+        <item>  22.	Accordion</item>
+        <item>  23.	Harmonica</item>
+        <item>  24.	Tango Accordion</item>
+        <item>  25.	Acoustic Guitar (nylon</item>)
+        <item>  26.	Acoustic Guitar (steel)</item>
+        <item>  27.	Electric Guitar (jazz)</item>
+        <item>  28.	Electric Guitar (clean)</item>
+        <item>  29.	Electric Guitar (muted)</item>
+        <item>  30.	Overdriven Guitar</item>
+        <item>  31.	Distortion Guitar</item>
+        <item>  32.	Guitar harmonics</item>
+        <item>  33.	Acoustic Bass</item>
+        <item>  34.	Electric Bass (finger)</item>
+        <item>  35.	Electric Bass (pick)</item>
+        <item>  36.	Fretless Bass</item>
+        <item>  37.	Slap Bass 1</item>
+        <item>  38.	Slap Bass 2</item>
+        <item>  39.	Synth Bass 1</item>
+        <item>  40.	Synth Bass 2</item>
+        <item>  41.	Violin</item>
+        <item>  42.	Viola</item>
+        <item>  43.	Cello</item>
+        <item>  44.	Contrabass</item>
+        <item>  45.	Tremolo Strings</item>
+        <item>  46.	Pizzicato Strings</item>
+        <item>  47.	Orchestral Harp</item>
+        <item>  48.	Timpani</item>
+        <item>  49.	String Ensemble 1</item>
+        <item>  50.	String Ensemble 2</item>
+        <item>  51.	SynthStrings 1</item>
+        <item>  52.	SynthStrings 2</item>
+        <item>  53.	Choir Aahs</item>
+        <item>  54.	Voice Oohs</item>
+        <item>  55.	Synth Voice</item>
+        <item>  56.	Orchestra Hit</item>
+        <item>  57.	Trumpet</item>
+        <item>  58.	Trombone</item>
+        <item>  59.	Tuba</item>
+        <item>  60.	Muted Trumpet</item>
+        <item>  61.	French Horn</item>
+        <item>  62.	Brass Section</item>
+        <item>  63.	SynthBrass 1</item>
+        <item>  64.	SynthBrass 2</item>
+        <item>  65.	Soprano Sax</item>
+        <item>  66.	Alto Sax</item>
+        <item>  67.	Tenor Sax</item>
+        <item>  68.	Baritone Sax</item>
+        <item>  69.	Oboe</item>
+        <item>  70.	English Horn</item>
+        <item>  71.	Bassoon</item>
+        <item>  72.	Clarinet</item>
+        <item>  73.	Piccolo</item>
+        <item>  74.	Flute</item>
+        <item>  75.	Recorder</item>
+        <item>  76.	Pan Flute</item>
+        <item>  77.	Blown Bottle</item>
+        <item>  78.	Shakuhachi</item>
+        <item>  79.	Whistle</item>
+        <item>  80.	Ocarina</item>
+        <item>  81.	Lead 1 (square)</item>
+        <item>  82.	Lead 2 (sawtooth)</item>
+        <item>  83.	Lead 3 (calliope)</item>
+        <item>  84.	Lead 4 (chiff)</item>
+        <item>  85.	Lead 5 (charang)</item>
+        <item>  86.	Lead 6 (voice)</item>
+        <item>  87.	Lead 7 (fifths)</item>
+        <item>  88.	Lead 8 (bass + lead)</item>
+        <item>  89.	Pad 1 (new age)</item>
+        <item>  90.	Pad 2 (warm)</item>
+        <item>  91.	Pad 3 (polysynth)</item>
+        <item>  92.	Pad 4 (choir)</item>
+        <item>  93.	Pad 5 (bowed)</item>
+        <item>  94.	Pad 6 (metallic)</item>
+        <item>  95.	Pad 7 (halo)</item>
+        <item>  96.	Pad 8 (sweep)</item>
+        <item>  97.	FX 1 (rain)</item>
+        <item>  98.	FX 2 (soundtrack)</item>
+        <item>  99.	FX 3 (crystal)</item>
+        <item>  100. FX 4 (atmosphere)</item>
+        <item>  101. FX 5 (brightness)</item>
+        <item>  102. FX 6 (goblins)</item>
+        <item>  103. FX 7 (echoes)</item>
+        <item>  104. FX 8 (sci-fi)</item>
+        <item>  105. Sitar</item>
+        <item>  106. Banjo</item>
+        <item>  107. Shamisen</item>
+        <item>  108. Koto</item>
+        <item>  109. Kalimba</item>
+        <item>  110. Bag pipe</item>
+        <item>  111. Fiddle</item>
+        <item>  112. Shanai</item>
+        <item>  113. Tinkle Bell</item>
+        <item>  114. Agogo</item>
+        <item>  115. Steel Drums</item>
+        <item>  116. Woodblock</item>
+        <item>  117. Taiko Drum</item>
+        <item>  118. Melodic Tom</item>
+        <item>  119. Synth Drum</item>
+        <item>  120. Reverse Cymbal</item>
+        <item>  121. Guitar Fret Noise</item>
+        <item>  122. Breath Noise</item>
+        <item>  123. Seashore</item>
+        <item>  124. Bird Tweet</item>
+        <item>  125. Telephone Ring</item>
+        <item>  126. Helicopter</item>
+        <item>  127. Applause</item>
+        <item>  128. Gunshot</item>
+    </string-array>
+
+    <string-array name="tuning_names">
+        <item>C4,  G3,  C4,  C3</item>
+        <item>C4,  G3,  C4,  F3</item>
+        <item>C4,  G3,  D4,  D3</item>
+        <item>C4,  F3,  C4,  C3</item>
+        <item>C4,  G3,  A3,  D3</item>
+        <item>C4,  F3,  AS4, AS3</item>
+        <item>C4,  G3,  AS4, F3</item>
+        <item>C4,  F3,  DS4, DS3</item>
+        <item>C4,  G3,  GSs3,D3</item>
+        <item>C4,  F3,  G3,  C3</item>
+        <item>C4,  F3,  FSs3,DS3</item>
+        <item>C4,  C4,  G3,  G3</item>
+        <item>C4,  C4,  F3,  F3</item>
+        <item>D4,  A3,  E3,  B2</item>
+        <item>C4,  G3,  D3,  A2</item>
+        <item>A4,  E4,  D4,  A3</item>
+        <item>A4,  E4,  C4,  G3</item>
+        <item>A4,  D4,  G3,  C3</item>
+        <item>E4,  B3,  G3,  D3</item>
+        <item>D4,  B3,  G3,  C3</item>
+        <item>C4,  C4,  G3,  C3</item>
+        <item>D4,  A3,  FS3,  D3</item>
+        <item>E4,  CS4, A3,  DS3</item>
+        <item>D4,  B3,  G3,  D3</item>
+        <item>E4,  A3,  D3,  G2</item>
+        <item>G4,  D3,  A4,  E3</item>
+        <item>E5,  A4,  D4,  G3</item>
+        <item>A4,  D4,  G3,  C3</item>
+        <item>A3,  D3,  G2,  G2</item>
+        <item>A4,  D4,  G3,  G3</item>
+        <item>A4,  D4,  E3,  E3</item>
+        <item>A4,  D4,  FS3, FS3</item>
+        <item>D4,  G3,  A2,  A2</item>
+        <item>G4,  A3,  A2,  A2</item>
+        <item>A4,  D4,  D3,  D3</item>
+        <item>E4,  A3,  A2,  A2</item>
+        <item>F4,  A3,  A2,  A2</item>
+        <item>FS4, A3,  A2,  A2</item>
+        <item>C4,  G3,  D3,  D3</item>
+    </string-array>
+
+    <string-array name="pitch_names">
+        <item>24-EDO</item>
+        <item>Jazayeri</item>
+    </string-array>
+
+    <string-array name="paired_names">
+        <item>Select Default Device</item>
+    </string-array>
+
+    <string-array name="usb_connection_types">
+        <item>eTar</item>
+        <item>Windows(eTar Application)</item>
+        <item>Windows</item>
+        <item>OSX/Garageband</item>
+        <item>Android</item>
+        <item>iOS/GarageBand</item>
+        <item>iOS/BS16</item>
+    </string-array>
+
+    <string-array name="string_notes">
+        <item>C</item>
+        <item>Cs</item>
+        <item>C#</item>
+        <item>Dk</item>
+        <item>D</item>
+        <item>Ds</item>
+        <item>D#</item>
+        <item>Ek</item>
+        <item>E</item>
+        <item>Es</item>
+        <item>F</item>
+        <item>Fs</item>
+        <item>F#</item>
+        <item>G</item>
+        <item>Gs</item>
+        <item>G#</item>
+        <item>Ak</item>
+        <item>A</item>
+        <item>As</item>
+        <item>A#</item>
+        <item>Bk</item>
+        <item>B</item>
+        <item>Bs</item>
+    </string-array>
+
+    <string-array name="string_octaves">
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
+    <string-array name="string_channels">
+        <item>1,2</item>
+        <item>3,4</item>
+        <item>5,6</item>
+        <item>7,8</item>
+        <item>11,12</item>
+        <item>13,14</item>
+        <item>15,16</item>
+    </string-array>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+
+    <string name="title_btList">Help: BT List</string>
+    <string name="body_btList">
+            This list shows the bluetooth devices that have been paired
+            with your android phone/tablet. Select the eTar from this list
+            and connect to it using the "Connect" button below.
+
+            The bluetooth device that you select will stay as the default
+            until a new device is chosen from this list.
+        </string>
+
+    <string name="title_ConnState">Help: Connection Status</string>
+    <string name="body_ConnState">
+            This label shows the device and the status of that devices connection.
+            The UI will only become active when there is a valid connection with
+            an eTar device.
+        </string>
+
+    <string name="title_InstrumentPreset">Help: Instrument Presets</string>
+    <string name="body_InstrumentPreset">
+            These buttons will recover the default settings for the
+            selected instrument.
+        </string>
+
+    <string name="title_InstrumentSel">Help: Instrument</string>
+    <string name="body_InstrumentSel">
+            This list contains all available MIDI instruments. Selecting
+            one from the list will change the sound from the eTar to that
+            instrument.
+        </string>
+
+    <string name="title_TunePreset">Help: Tuning Presets</string>
+    <string name="body_TunePreset">
+            This list contains common string tunings. Selecting a tuning
+            set from this list will change the tune of all four eTar strum bars.
+        </string>
+
+    <string name="title_Volume">Help: Volume</string>
+    <string name="body_Volume">
+            Controls the speaker volume of the eTar.
+        </string>
+
+    <string name="title_Speakers">Help: Speakers</string>
+    <string name="body_Speakers">
+            Mutes and Unmutes the eTar speakers.
+        </string>
+
+    <string name="title_Vibrato">Help: Vibrato</string>
+    <string name="body_Vibrato">
+            Controls the sensitivity of the vibrato on the eTar.
+
+            Vibrato is played by gently rocking eTar forward and backward
+            during a note.
+        </string>
+
+    <string name="title_Transpose">Help: Transpose</string>
+    <string name="body_Transpose">
+            Controls the transpose of the notes played on the eTar.
+        </string>
+
+    <string name="title_Sustain">Help: Sustain</string>
+    <string name="body_Sustain">
+            Determines if the note will carry or get cut off.
+        </string>
+
+    <string name="title_ChordMode">Help: Chord Mode</string>
+    <string name="body_ChordMode">
+            Enables the strum bars to play major and minor triads around
+            the notes set on that strum bar.
+
+            Strumming up will give a major tirad and strumming down will
+            give a minor triad.
+        </string>
+
+    <string name="title_HammerOn">Help: Hammer On</string>
+    <string name="body_HammerOn">
+            Enables the functionality to play tap notes.
+
+            To play tap notes, one must continue to hold the fret after
+            a strum then tap frets below that.
+        </string>
+
+    <string name="title_QuarterTones">Help: Quarter Tones</string>
+    <string name="body_QuarterTones">
+            Enables the ability to play quarter tones. This only works on
+            instruments capable of playing quarter tones.
+
+            (e.g. this has no effect for the eUkulele)
+        </string>
+
+
+    <string name="title_LeftHand">Help: Left Hand</string>
+    <string name="body_LeftHand">
+            Switches the tunings of the strum bars to allow players
+            to strum with their left hand.
+        </string>
+
+    <string name="title_Staccato">Help: Staccato</string>
+    <string name="body_Staccato">
+            Gives the player the function of silencing all sound
+            from the eTar by playing all four strum bars.
+        </string>
+
+    <string name="title_PitchSystem">Help: Pitch System</string>
+    <string name="body_PitchSystem">
+            Adjusts the pitch of eTar notes to fit in certain play style.
+
+            (recommended using unadjusted "24-EDO")
+        </string>
+    <string name="title_CustomTuning">Help: Custom Tuning</string>
+    <string name="body_CustomTuning">
+            Change the tuning of each individual string instead of using the
+            presets. To tune one string a note and octave must be selected.
+        </string>
+    <string name="title_ConstantVelocity">Help: Constant Velocity</string>
+    <string name="body_ConstantVelocity">
+            Overrides the dynamic velocity capabilities of the eTar and allows for the player to
+            set a value for the velocity for all notes.
+        </string>
+    <string name="title_NoteOnRelease">Help: Note On Release</string>
+    <string name="body_NoteOnRelease">
+            Toggles whether the note is played upon deflection of the strum bar
+            or when the strum bar returns to the resting position after deflection.
+        </string>
+
+    <string name="title_Percussion">Help: Percussion</string>
+    <string name="body_Percussion">
+            Change the eTar instrument to a variety of percussion instruments.
+        </string>
+
+    <string name="title_PitchCenter">Help: Pitch Center</string>
+    <string name="body_PitchCenter">
+            Makes slight adjustment to the center point of a note, like a finer version of transpose
+        </string>
+    <string name="title_USBTarget">Help: USB Target</string>
+    <string name="body_USBTarget">
+            Makes adjustments to the eTar settings to optimize its operation with
+            the applications selected from the list.
+        </string>
+    <string name="title_HammerOnDelay">Help: Hammer On Delay</string>
+    <string name="body_HammerOnDelay">
+            Adjusts the delay of a Hammer On note. Smaller delays will be more responsive but may
+            interfere with regular strumming (i.e. double notes).
+        </string>
+    <string name="title_VelocitySensitivity">Help: Velocity Sensitivity</string>
+    <string name="body_VelocitySensitivity">
+            Adjusts how easy it is to play louder notes when the velocity is in dynamic mode
+        </string>
+    <string name="title_DerivOnThresh">Help: Note On Threshold</string>
+    <string name="body_DerivOnThresh">
+            Plucked Instruments:
+
+            Adjusts how aggresivly the strum bar needs to be played for the note to sound.
+        </string>
+    <string name="title_DerivOffThresh">Help: Note Off Threshold</string>
+    <string name="body_DerivOffThresh">
+            Plucked Instruments:
+
+            Adjusts how fast the strum bar needs to be released for the note to turn off.
+        </string>
+    <string name="title_DeflOnThresh">Help: Note On Threshold</string>
+    <string name="body_DeflOnThresh">
+            Bowed Instruments:
+
+            Adjusts how far the strum bar needs to be deflected before the note turns on.
+        </string>
+    <string name="title_DeflOffThresh">Help: Note Off Threshold</string>
+    <string name="body_DeflOffThresh">
+            Bowed Instruments:
+
+            Adjusts the point the strum bar needs to cross back over from a deflection in order
+            for the note to turn off.
+        </string>
+
+    <string name="title_SampleTime">Help: Sample Time</string>
+    <string name="body_SampleTime">
+            Adjusts the time between samples of the strum bars. Faster
+            may be more responsive but, also unstable.
+        </string>
+    <string name="action_settings">Settings</string>
+    <string name="section_format">Hello world from section: %1$d</string>
+    <string name="title_activity_login">Sign in</string>
+
+    <!-- Strings related to login -->
+    <string name="prompt_email">Email</string>
+    <string name="prompt_password">Password (optional)</string>
+    <string name="action_sign_in">Sign in or register</string>
+    <string name="action_sign_in_short">Sign in</string>
+    <string name="error_invalid_email">This email address is invalid</string>
+    <string name="error_invalid_password">This password is too short</string>
+    <string name="error_incorrect_password">This password is incorrect</string>
+    <string name="error_field_required">This field is required</string>
+    <string name="permission_rationale">"Contacts permissions are needed for providing email
+        completions."
+    </string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="title_activity_navigation">Navigation</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="search_hint">Search Songs</string>
+
+</resources>

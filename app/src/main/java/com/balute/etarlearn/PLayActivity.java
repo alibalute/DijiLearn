@@ -1,0 +1,715 @@
+package com.balute.etarlearn;
+
+import android.app.Dialog;
+import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.graphics.Typeface;
+import android.media.AudioFormat;
+import android.media.AudioRecord;
+import android.media.MediaRecorder;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.support.annotation.RequiresApi;
+import android.support.v4.app.FragmentActivity;
+import android.support.v4.app.FragmentTransaction;
+import android.support.v4.widget.DrawerLayout;
+import android.util.DisplayMetrics;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.ListView;
+import android.widget.SeekBar;
+import android.widget.Spinner;
+import android.widget.Switch;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.billthefarmer.mididriver.MidiDriver;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.HashMap;
+
+import be.tarsos.dsp.AudioDispatcher;
+import be.tarsos.dsp.AudioEvent;
+import be.tarsos.dsp.AudioProcessor;
+import be.tarsos.dsp.io.android.AudioDispatcherFactory;
+import be.tarsos.dsp.pitch.PitchDetectionHandler;
+import be.tarsos.dsp.pitch.PitchDetectionResult;
+import be.tarsos.dsp.pitch.PitchProcessor;
+
+public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiStartListener, NoteCallBack, MessageCallBack{
+
+    protected MidiDriver midi;
+
+    private String TAG = "Play Activity";
+
+    int count = 1;
+    final int beats = NoteManager.beats;
+
+    private PlayPanel playPanel;
+    private GamePanel gamePanel;
+    private EditPanel editPanel;
+    private PitchPanel pitchPanel;
+
+    private boolean metronomeOn = false;
+
+    private long countDownInterval;
+    private long countDownDuration = Long.MAX_VALUE;
+
+    private CountDownTimer metronomeTimer;
+
+    private SeekBar tempoChanger;
+    private TextView tempoValue;
+    private Button save;
+    private Button modeSelect;
+    private ImageButton play;
+    private ImageButton pause;
+    private ImageButton rew;
+    private Switch metronomeSwitch;
+    private DrawerLayout drawerLayout;
+    private ListView leftDrawer;
+    private TextView pitchText;
+    private TextView noteText;
+    private TextView pitch;
+    private TextView note;
+
+    private String[] fromAUp = {"A","A#","B","C","C#","D","D#","E","F","F#","G","G#"};
+    private boolean notePlayed = false;
+    private HashMap<String, Integer> notesNum = new HashMap<>() ;
+
+    public static int tempo;
+    private static boolean modeSelection = true;
+    private boolean playMode = false;
+    private boolean gameMode = false;
+    private boolean pitchMode = false;
+    private boolean playing = false;
+
+    private InputStream is;
+
+
+    public static Typeface type;
+
+    private static int progress;
+
+    public static int getProgress() {
+        return progress;
+    }
+    public static boolean getModeSelection() {return modeSelection;}
+
+    private String songName;
+
+    /** called in BluetoothMidiFragment when a NOTE_ON is read
+     *
+     * @param n -> NOTE NUMBER
+     * @param startT -> START TIME
+     */
+
+    @Override
+    public void onNOTE_ONRead(int n, int vel, int stringNum, int direction, long startT ) {
+        gamePanel.checkNotesOn(n, vel, stringNum, direction, startT);
+    }
+
+    /**
+     * called in BluetoothMidiFragment when a NOTE_OFF is read
+     */
+    @Override
+    public void onNOTE_OFFRead(int eT, int noteNum) {
+        gamePanel.checkNoteOff(eT, noteNum);
+    }
+
+
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN );
+        this.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        DisplayMetrics dm = new DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getMetrics(dm);
+        Constants.SCREEN_WIDTH = dm.widthPixels;
+        Constants.SCREEN_HEIGHT = dm.heightPixels;
+
+        midi = new MidiDriver();
+
+        //File file = new File("/Users/mehty/Downloads/EtarLearn2/app/src/main/res/raw/file.txt");
+       // String fileName = "file23.txt";
+
+        //FileOutputStream fos;
+       // FileInputStream fis;
+
+        try {
+
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+            type = Typeface.createFromAsset(getAssets(), "fonts/Musica Regular.ttf");
+
+
+            //fos = openFileOutput(fileName, Context.MODE_APPEND);
+             //if file doesnt exists, then create it
+            //if (!file.exists()) {
+            //    file.createNewFile();
+           // }
+            //fos = new FileOutputStream(file, true);
+
+            Intent intent = getIntent();
+            if (intent.getCategories() != null) {
+                if (intent.getCategories().contains("play mode")) {
+                    String e = intent.getExtras().getString("play mode");
+                    is = getAssets().open(e + ".xml");
+                    playPanel = new PlayPanel(this, is, midi);
+                    setContentView(playPanel);
+                    playMode = true;
+                } else if (intent.getCategories().contains("game mode")) {
+                    String e = intent.getExtras().getString("game mode");
+                    is = getAssets().open(e + ".xml");
+                    gamePanel = new GamePanel(this, is, midi);
+                    setContentView(gamePanel);
+                    gameMode = true;
+                } else if (intent.getCategories().contains("edit mode")) {
+                    String e = intent.getExtras().getString("edit mode");
+                    is = getAssets().open(e + ".xml");
+                    editPanel = new EditPanel(this, is, midi);
+                    setContentView(editPanel);
+                } else if (intent.getCategories().contains("pitch mode")) {
+                    String e = intent.getExtras().getString("pitch mode");
+                    is = getAssets().open(e + ".xml");
+                    pitchPanel = new PitchPanel(this, is, midi);
+                    setContentView(pitchPanel);
+                    pitchMode = true;
+                }
+            } else {
+                String xml = intent.getExtras().getString("xml");
+                if (xml != null) {
+                    is = getAssets().open(xml);
+                    songName = xml.replace(".xml", "");
+                } else {
+                    Toast.makeText(this, "could not find the xml file", Toast.LENGTH_LONG).show();
+                }
+
+                String mode = intent.getExtras().getString("mode");
+                if (mode != null) {
+                    switch (mode) {
+                        case "play mode":
+                            playPanel = new PlayPanel(this, is, midi);
+                            setContentView(playPanel);
+                            playMode = true;
+                            break;
+                        case "edit mode":
+                            editPanel = new EditPanel(this, is, midi);
+                            setContentView(editPanel);
+                            break;
+                        case "game mode":
+                            gamePanel = new GamePanel(this, is, midi);
+                            setContentView(gamePanel);
+                            gameMode = true;
+                            break;
+                        case "pitch mode":
+                            pitchPanel = new PitchPanel(this, is, midi);
+                            setContentView(pitchPanel);
+                            pitchMode = true;
+                            break;
+                    }
+                } else {
+                    Toast.makeText(this, "not the right mode...", Toast.LENGTH_LONG).show();
+                }
+            }
+
+
+            //XMLWriter(NoteManager.getNotes(), fos);
+
+           // System.out.println(fos);
+            ViewGroup.LayoutParams lp =
+                    new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            View secondLayerView = LayoutInflater.from(this).inflate(R.layout.activity_play, null, false);
+            addContentView(secondLayerView, lp);
+
+            //drawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
+           // drawerLayout.bringToFront();
+           // drawerLayout.requestDisallowInterceptTouchEvent(false);
+
+          //  leftDrawer = (ListView) findViewById(R.id.left_drawer);
+          //  leftDrawer.setAdapter(new ArrayAdapter<String>(this,
+           //         R.layout.message, getResources().getStringArray(R.array.song_names)));
+
+
+            if (savedInstanceState == null && gameMode) {
+                FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
+                BlutoothMidiFragment fragment = new BlutoothMidiFragment();
+                transaction.add(R.id.fragment, fragment);
+                transaction.commit();
+            }
+
+        } catch(IOException e) {e.printStackTrace();}
+
+        int sampleRate = getValidSampleRates();
+        int bufferSize = 7168;
+        int bufferOverLap = 0;
+
+        AudioDispatcher dispatcher =
+                AudioDispatcherFactory.fromDefaultMicrophone(sampleRate,bufferSize,bufferOverLap);
+
+        PitchDetectionHandler pdh = new PitchDetectionHandler() {
+            @Override
+            public void handlePitch(PitchDetectionResult res, AudioEvent e){
+                final float pitchInHz = res.getPitch();
+                final boolean isPitched = res.isPitched();
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isPitched) {
+                            long startTime = System.currentTimeMillis();
+                            processPitch(pitchInHz, startTime);
+                        }
+                    }
+                });
+            }
+        };
+
+        AudioProcessor pitchProcessor =
+                new PitchProcessor(PitchProcessor.PitchEstimationAlgorithm.FFT_YIN, 44100, bufferSize, pdh);
+        dispatcher.addAudioProcessor(pitchProcessor);
+
+        Thread audioThread = new Thread(dispatcher, "Audio Thread");
+        audioThread.start();
+
+        pitchText = (TextView) findViewById(R.id.pitchText) ;
+        noteText = (TextView) findViewById(R.id.noteText);
+        pitch = (TextView) findViewById(R.id.pitch) ;
+        note = (TextView) findViewById(R.id.note);
+       // pitchText.setText("play");
+       // noteText.setText("note");
+
+        if (pitchMode) {
+            pitchText.setVisibility(View.INVISIBLE);
+            noteText.setVisibility(View.INVISIBLE);
+            pitch.setVisibility(View.INVISIBLE);
+            note.setVisibility(View.INVISIBLE);
+        }
+
+        play = (ImageButton) findViewById(R.id.playButton);
+        pause = (ImageButton) findViewById(R.id.pauseButton);
+        rew = (ImageButton) findViewById(R.id.rewButton);
+
+
+        if (!playMode) {
+            play.setVisibility(View.INVISIBLE);
+            pause.setVisibility(View.INVISIBLE);
+            rew.setVisibility(View.INVISIBLE);
+
+        }
+
+        play.setOnClickListener(new ImageButton.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                    playPanel.startPlaying();
+
+            }
+        });
+
+        pause.setOnClickListener(new ImageButton.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                    playPanel.pausePlaying();
+
+            }
+        });
+
+        rew.setOnClickListener(new ImageButton.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                playPanel.reset();
+            }
+        });
+
+
+        modeSelect = (Button) findViewById(R.id.modeSelect);
+
+        modeSelect.setOnClickListener(new Button.OnClickListener(){
+
+            @Override
+            public void onClick(View view) {
+                playMode = false;
+                gameMode = false;
+                pitchMode = false;
+                Intent intent = new Intent(PLayActivity.this, ModeSelection.class);
+                intent.putExtra("song", songName);
+                startActivity(intent);
+                finish();
+            }
+        });
+
+        metronomeSwitch = (Switch) findViewById(R.id.metronome);
+        metronomeSwitch.setChecked(false);
+
+        metronomeSwitch.setOnCheckedChangeListener(new Switch.OnCheckedChangeListener() {
+
+            @Override
+            public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
+
+                if (playPanel != null) {
+                    playPanel.turnOnMetronome(isChecked);
+                }
+                if (gamePanel != null) {
+                    gamePanel.turnOnMetronome(isChecked);
+                }
+                if (editPanel != null) {
+                    editPanel.turnOnMetronome(isChecked);
+                }
+                /* metronomeOn = isChecked;
+                if (isChecked) {
+                    count = 1;
+                    metronomeTimer = new CountDownTimer(countDownDuration, countDownInterval) {
+                        public void onTick(long millisUntilFinished) {
+                            if (count%beats == 1) sendMidi(0x99,77,64);
+                            else sendMidi(0x99,76,64);
+                            count++;
+                        }
+
+                        public void onFinish() {
+
+                        }
+                    };
+                    metronomeTimer.start();
+                } else if (metronomeTimer != null) {
+                    metronomeTimer.cancel();
+
+                } */
+            }
+        });
+
+        tempoChanger = (SeekBar) findViewById(R.id.tempoChanger);
+        tempoChanger.setProgress(90);
+
+        progress = tempoChanger.getProgress()+10;
+        tempo = progress*NoteManager.getTempo()/100;
+
+        // metronome's interval for each ticking
+        countDownInterval = 60000/tempo;
+
+        tempoValue = (TextView)  findViewById(R.id.tempoValue);
+        tempoValue.setText(String.valueOf(tempo));
+
+        tempoChanger.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int p, boolean b) {
+                progress = p+10;
+                tempo = progress*NoteManager.getTempo()/100;
+
+                if (playPanel != null) {
+                    playPanel.setMetronomeTempo(tempo);
+                }
+                if (gamePanel != null) {
+                    gamePanel.setMetronomeTempo(tempo);
+                }
+                if (editPanel != null) {
+                    editPanel.setMetronomeTempo(tempo);
+                }
+
+                tempoValue.setText(String.valueOf(tempo));
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+    }
+
+    /**
+     * gets the maximum valid sample rate supported by the device
+     * @return sample rate
+     */
+    public int getValidSampleRates() {
+        int maxRate = 0;
+        for (int rate : new int[] {8000, 11025, 16000, 22050, 44100}) {  // add the rates you wish to check against
+            int bufferSize = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_DEFAULT, AudioFormat.ENCODING_PCM_16BIT);
+            if (bufferSize > 0) {
+                // buffer size is valid, Sample rate supported
+                AudioRecord audioRecord = new AudioRecord(MediaRecorder.AudioSource.MIC,
+                        rate, AudioFormat.CHANNEL_IN_DEFAULT,
+                        AudioFormat.ENCODING_PCM_16BIT, bufferSize);
+                if (audioRecord.getState() == 1)
+                    if (rate > maxRate) maxRate = rate;
+            }
+        }
+        return maxRate;
+    }
+
+    /**
+     * it calculate the number of cents measuring the interval from a to b
+     * @param a: frequency in Hz
+     * @param b: frequency in Hz
+     * @return number of cents
+     */
+    public double centsFromAToB(float a, float b) {
+        return (1200 * (Math.log(b/a) / Math.log(2)));
+    }
+
+
+
+    /**
+     * process the given pitch to get the note
+     * @param pitchInHz: the pitch retrieved from the pitch detection algorithm
+     * @param startT: the start time of the received pitch
+     */
+    public void processPitch(float pitchInHz, long startT) {
+
+        String[] notes = {"C","C#","D","D#","E","F","F#","G","G#","A","A#","B"};
+        int A4Index = 9;
+        String play = "Play a Note!";
+        float a4 = 440.00f;
+        int octave;
+        String noteName = "";
+
+        pitchText.setText(String.valueOf(pitchInHz));
+
+        if (pitchInHz >= 0) {
+            int cents = roundToClosestHundred(centsFromAToB(a4, pitchInHz));
+            int quotient = cents / 1200;
+            int remainder = cents % 1200;
+
+            System.out.println("Pitch detection: q = " + quotient + " r = " + remainder + " %: " + cents);
+
+            octave = 4 + quotient;
+
+            int indx = A4Index + (remainder / 100);
+
+            if (indx >= 0 && indx <12) {
+                noteName = notes[indx ];
+            } else if (indx >= 12) {
+                octave += indx / 12;
+                noteName = notes[indx % 12];
+            } else if (indx < 0) {
+                octave -= 1;
+                noteName = notes[12 + (indx % 12)];
+            }
+
+            int noteNum = setNotesNum(noteName, octave);
+            if (pitchPanel != null && noteNum != -1) pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT);
+            String text = noteName + octave;
+            noteText.setText(text);
+
+        } else if (pitchInHz == -1) {
+            noteText.setText(play);
+        } else {
+            noteText.setText(play);
+        }
+    }
+
+    public void setText(final TextView textView, final String text) {
+        this.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                textView.setText(text);
+            }
+        });
+    }
+
+
+    public int roundToClosestHundred(double d) {
+        return (int)(Math.round(d/100)*100);
+    }
+
+    public void populateNotesNum() {
+        notesNum.put("C", 0);
+        notesNum.put("C#", 1);
+        notesNum.put("D", 2);
+        notesNum.put("D#", 3);
+        notesNum.put("E", 4);
+        notesNum.put("F", 5);
+        notesNum.put("F#", 6);
+        notesNum.put("G", 7);
+        notesNum.put("G#", 8);
+        notesNum.put("A", 9);
+        notesNum.put("A#", 10);
+        notesNum.put("B", 11);
+    }
+
+    //sets the notes number based on notes name and octave
+    public int setNotesNum(String noteName, int octave) {
+        populateNotesNum();
+        //assert(octave > 0 && octave < 11);
+        if (notesNum.containsKey(noteName) && octave > 0 && octave < 11) {
+            Log.d(TAG, "octave: " + octave + " note: " + notesNum.get(noteName));
+            return Constants.NOTE_NUMBERS[octave][notesNum.get(noteName)];
+        }
+        return -1;
+    }
+
+
+    //creates a dialog when a note is clicked and shows it
+    @Override
+    public Notes onNoteClicked(final Notes note) {
+
+        final String[] noteAttrs = new String[3]; // [noteName, octaveNum, fingerNum]
+        final Dialog dialog = new Dialog(PLayActivity.this);
+        LayoutInflater inflater = getLayoutInflater();
+
+        View editView = inflater.inflate(R.layout.activity_edit, null);
+        dialog.setContentView(editView);
+
+        // spinner for selecting the noteName
+        final Spinner pitch = (Spinner) dialog.findViewById(R.id.pitchSpinner);
+        ArrayAdapter<CharSequence> adapter1 = ArrayAdapter.createFromResource(PLayActivity.this,
+                R.array.string_notes, android.R.layout.simple_spinner_item);
+        adapter1.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        pitch.setAdapter(adapter1);
+        setSpinnerByStr(pitch, note.getNoteName());
+
+        //spinner for selecting the octave
+        final Spinner octave = (Spinner) dialog.findViewById(R.id.octaveSpinner);
+        ArrayAdapter<CharSequence> adapter2 = ArrayAdapter.createFromResource(PLayActivity.this,
+                R.array.string_octaves, android.R.layout.simple_spinner_item);
+        adapter2.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        octave.setAdapter(adapter2);
+        setSpinnerByInt(octave, note.getOctaveNum());
+
+        // Spinner for Selecting the fingering
+        final Spinner fingering = (Spinner) dialog.findViewById(R.id.fingeringSpinner);
+        ArrayAdapter<CharSequence> adapter3 = ArrayAdapter.createFromResource(PLayActivity.this,
+                R.array.fingering_colors, android.R.layout.simple_spinner_item);
+        adapter3.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        fingering.setAdapter(adapter3);
+        fingering.setSelection(note.getFingerNum()-1);
+
+        // EditText for editing the length
+        EditText length = (EditText) dialog.findViewById(R.id.lengthEdit) ;
+        length.setText(note.getDuration()+"/"+note.getDivisions());
+
+        // Button for cancelling the changes
+        final Button cancel = (Button) dialog.findViewById(R.id.cancelButton);
+
+        //Button for saving the changes
+        final Button save = (Button) dialog.findViewById(R.id.saveButton);
+
+        save.setOnClickListener(new Button.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                noteAttrs[0] = String.valueOf(pitch.getSelectedItem());
+                noteAttrs[1] = String.valueOf(octave.getSelectedItem());
+                note.setNoteName(noteAttrs[0]);
+                note.setOctaveNum(Integer.parseInt(noteAttrs[1]));
+                note.setColor(fingering.getSelectedItemPosition()+1);
+                dialog.hide();
+
+            }
+        });
+
+        cancel.setOnClickListener(new Button.OnClickListener() {
+
+            @Override
+            public void onClick(View view) {
+                dialog.cancel();
+            }
+        });
+
+        dialog.show();
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        imm.hideSoftInputFromWindow(length.getWindowToken(), 0);
+        return note;
+    }
+
+    // if on mode selection hide the button, acting on the callback
+    @Override
+    public void onModeSelected(boolean modeSelected) {
+
+    }
+
+    //call back when selecting playmode
+    //sets playmode true
+    @Override
+    public void onPlayModeSelected(boolean pM) {
+
+    }
+
+    //check through the spinner for a match with the given string and sets the selection to that position
+    public void setSpinnerByStr(Spinner spinner,String str) {
+        int spinnerCount = spinner.getCount();
+        for (int i = 0; i < spinnerCount; i++) {
+            if (str.equals(spinner.getItemAtPosition(i))) {
+                spinner.setSelection(i);
+            }
+        }
+    }
+
+    //check through the spinner for a match with the given integer and sets the selection to that position
+    public void setSpinnerByInt(Spinner spinner,int in) {
+        int spinnerCount = spinner.getCount();
+        for (int i = 0; i < spinnerCount; i++) {
+            if (in == Integer.parseInt(String.valueOf(spinner.getItemAtPosition(i)))) {
+                spinner.setSelection(i);
+            }
+        }
+    }
+
+    @Override
+    protected void onResume()
+    {
+        super.onResume();
+
+        // Start midi
+
+        if (midi != null)
+            midi.start();
+    }
+
+    // On pause
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        // Stop midi
+
+        if (midi != null)
+            midi.stop();
+    }
+
+    protected void sendMidi(int m, int p)
+    {
+        byte msg[] = new byte[2];
+
+        msg[0] = (byte) m;
+        msg[1] = (byte) p;
+
+        midi.write(msg);
+    }
+
+    protected void sendMidi(int m, int n, int v)
+    {
+        byte msg[] = new byte[3];
+
+        msg[0] = (byte) m;
+        msg[1] = (byte) n;
+        msg[2] = (byte) v;
+
+        midi.write(msg);
+    }
+
+    @Override
+    public void onMidiStart() {
+        sendMidi(0xc0, 6);
+    }
+
+
+}
