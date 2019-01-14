@@ -1,5 +1,9 @@
 [
     {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\xml\\searchable.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\xml\\searchable.xml"
+    },
+    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\xml\\device_filter.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\a17aabf1560fd2a7d5546c7c1792906aede0157f\\output\\res\\xml\\device_filter.xml"
     },
@@ -8,8 +12,12 @@
         "source": "C:\\Users\\Ali\\.android\\build-cache\\0a0738d8e0139dee4ddd76d512f05c35bf16af6e\\output\\res\\xml\\device_filter.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\xml\\searchable.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\xml\\searchable.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\xml\\device_filter.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\346930de60248d22932ed73b73c2ee6e30db8580\\output\\res\\xml\\device_filter.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\xml\\searchable.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\xml\\searchable.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\xml\\searchable.xml",

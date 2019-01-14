@@ -1,63 +1,175 @@
 [
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_enter.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_popup_enter.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_shrink_fade_out_from_bottom.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_shrink_fade_out_from_bottom.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_shrink_fade_out_from_bottom.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_shrink_fade_out_from_bottom.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_in.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_fab_in.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_top.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_slide_out_top.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_in_top.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_slide_in_top.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_in.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_fab_in.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_out.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_bottom_sheet_slide_out.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_grow_fade_in_from_bottom.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_grow_fade_in_from_bottom.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_enter.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_popup_enter.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_in.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_bottom_sheet_slide_in.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_out.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_snackbar_out.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_in_bottom.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_slide_in_bottom.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_exit.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_popup_exit.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_exit.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_popup_exit.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_bottom.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_slide_out_bottom.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_enter.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_popup_enter.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_out.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_fade_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_out.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim\\design_snackbar_out.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_bottom.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_slide_out_bottom.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_out.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim\\design_fab_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_in.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_fade_in.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_top.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_slide_out_top.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_out.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_fab_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_out.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_fade_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_grow_fade_in_from_bottom.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_grow_fade_in_from_bottom.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_in.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_snackbar_in.xml"
     },
     {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_out.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim\\design_bottom_sheet_slide_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_in_bottom.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_slide_in_bottom.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_in.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_bottom_sheet_slide_in.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_in.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_fade_in.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_in_top.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_slide_in_top.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_out.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_snackbar_out.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_enter.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_popup_enter.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_enter.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_popup_enter.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_bottom.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_slide_out_bottom.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_in.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_fab_in.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_in.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim\\design_fab_in.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_top.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_slide_out_top.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_grow_fade_in_from_bottom.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_grow_fade_in_from_bottom.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_shrink_fade_out_from_bottom.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_shrink_fade_out_from_bottom.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_in.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim\\design_bottom_sheet_slide_in.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_bottom.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_slide_out_bottom.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_exit.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_popup_exit.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_in.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim\\design_snackbar_in.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_in_top.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_slide_in_top.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_in.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_bottom_sheet_slide_in.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_in.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_fade_in.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_in.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_snackbar_in.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_grow_fade_in_from_bottom.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_grow_fade_in_from_bottom.xml"
+    },
+    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_out.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_bottom_sheet_slide_out.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_out.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_snackbar_out.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_exit.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_popup_exit.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_out.xml",
@@ -68,63 +180,15 @@
         "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_slide_in_bottom.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_in_top.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_slide_in_top.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_out.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_fade_out.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_in.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\anim\\abc_fade_in.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_shrink_fade_out_from_bottom.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_shrink_fade_out_from_bottom.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_top.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_slide_out_top.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_bottom.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_slide_out_bottom.xml"
-    },
-    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_out.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_fade_out.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_popup_exit.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_popup_exit.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_in_top.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\anim\\abc_slide_in_top.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_out.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_fab_out.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_in.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_snackbar_in.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_fade_in.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_fade_in.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_fab_in.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim\\design_fab_in.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_grow_fade_in_from_bottom.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_grow_fade_in_from_bottom.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_bottom_sheet_slide_in.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_bottom_sheet_slide_in.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim\\design_snackbar_out.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim\\design_snackbar_out.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim\\abc_slide_out_top.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\anim\\abc_slide_out_top.xml"
     }
 ]

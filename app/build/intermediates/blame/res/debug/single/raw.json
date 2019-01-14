@@ -4,12 +4,16 @@
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\raw\\twinkle.xml"
     },
     {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\raw\\twinkle.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\raw\\twinkle.xml"
+    },
+    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\raw\\test3.mid",
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\raw\\test3.mid"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\raw\\file.txt",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\raw\\file.txt"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\test3.mid",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\raw\\test3.mid"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\file.txt",
@@ -20,7 +24,15 @@
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\raw\\test3.mid"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\raw\\twinkle.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\raw\\twinkle.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\raw\\file.txt",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\raw\\file.txt"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\twinkle.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\raw\\twinkle.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\file.txt",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\raw\\file.txt"
     }
 ]

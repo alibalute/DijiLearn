@@ -1,14 +1,17 @@
 <component name="libraryTable">
   <library name="Gradle: com.android.support:design-24.2.1">
+    <ANNOTATIONS>
+      <root url="jar://$USER_HOME$/.android/build-cache/cad82ed74570201cb9a7deda7a10b3d13ee7960d/output/annotations.zip!/" />
+    </ANNOTATIONS>
     <CLASSES>
-      <root url="file://$USER_HOME$/.android/build-cache/9a5784d2037859e58fa9826e3f1322c19d34be9e/output/res" />
-      <root url="jar://$USER_HOME$/.android/build-cache/9a5784d2037859e58fa9826e3f1322c19d34be9e/output/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.android/build-cache/cad82ed74570201cb9a7deda7a10b3d13ee7960d/output/res" />
+      <root url="jar://$USER_HOME$/.android/build-cache/cad82ed74570201cb9a7deda7a10b3d13ee7960d/output/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC>
-      <root url="jar://$USER_HOME$/AppData/Local/Android/Sdk/extras/android/m2repository/com/android/support/design/24.2.1/design-24.2.1-javadoc.jar!/" />
+      <root url="jar://$USER_HOME$/AppData/Local/Android/sdk/extras/android/m2repository/com/android/support/design/24.2.1/design-24.2.1-javadoc.jar!/" />
     </JAVADOC>
     <SOURCES>
-      <root url="jar://$USER_HOME$/AppData/Local/Android/Sdk/extras/android/m2repository/com/android/support/design/24.2.1/design-24.2.1-sources.jar!/" />
+      <root url="jar://$USER_HOME$/AppData/Local/Android/sdk/extras/android/m2repository/com/android/support/design/24.2.1/design-24.2.1-sources.jar!/" />
     </SOURCES>
   </library>
 </component>

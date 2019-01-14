@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: jp.kshoji:midi-driver:0.1.4:@aar">
     <CLASSES>
-      <root url="file://$USER_HOME$/.android/build-cache/0a0738d8e0139dee4ddd76d512f05c35bf16af6e/output/res" />
-      <root url="jar://$USER_HOME$/.android/build-cache/0a0738d8e0139dee4ddd76d512f05c35bf16af6e/output/jars/classes.jar!/" />
+      <root url="jar://$USER_HOME$/.android/build-cache/346930de60248d22932ed73b73c2ee6e30db8580/output/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.android/build-cache/346930de60248d22932ed73b73c2ee6e30db8580/output/res" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

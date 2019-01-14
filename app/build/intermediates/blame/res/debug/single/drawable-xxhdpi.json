@@ -1,66 +1,98 @@
 [
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_replay_black_24dp.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_replay_black_24dp.png"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_launcher.png",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_launcher.png"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_launcher.png",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_launcher.png"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_flat_sign.png",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\music_flat_sign.png"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_sharp_signpng.png",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\music_sharp_signpng.png"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_sharp_signpng.png",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_sharp_signpng.png"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_natural_sign.png",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_natural_sign.png"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png",
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png"
     },
     {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_replay_black_24dp.png",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_replay_black_24dp.png"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_flat_sign.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_flat_sign.png"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_launcher.png",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_replay_black_24dp.png",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_replay_black_24dp.png"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_pause_circle_outline_black_24dp.png"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_launcher.png",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_sharp_signpng.png",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_sharp_signpng.png"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_sharp_signpng.png",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\music_sharp_signpng.png"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png"
+    },
+    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_natural_sign.png",
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\music_natural_sign.png"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_replay_black_24dp.png",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_replay_black_24dp.png"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\ic_play_circle_outline_black_24dp.png"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_natural_sign.png",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_natural_sign.png"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_action_device_access_bluetooth_searching.png"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_launcher.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_natural_sign.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_natural_sign.png"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_flat_sign.png",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\drawable-xxhdpi\\music_flat_sign.png"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_flat_sign.png",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_flat_sign.png"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\ic_replay_black_24dp.png",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\ic_replay_black_24dp.png"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\drawable-xxhdpi\\music_sharp_signpng.png",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\drawable-xxhdpi\\music_sharp_signpng.png"
     }
 ]

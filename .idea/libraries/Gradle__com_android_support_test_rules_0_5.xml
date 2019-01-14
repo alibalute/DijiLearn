@@ -1,14 +1,14 @@
 <component name="libraryTable">
   <library name="Gradle: com.android.support.test:rules-0.5">
     <CLASSES>
-      <root url="file://$USER_HOME$/.android/build-cache/59e60f80e110f1179629daef0b0df6c317c4e96d/output/res" />
-      <root url="jar://$USER_HOME$/.android/build-cache/59e60f80e110f1179629daef0b0df6c317c4e96d/output/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.android/build-cache/15730ec2eabb3dcd17c174f661d4d5ed2369d691/output/res" />
+      <root url="jar://$USER_HOME$/.android/build-cache/15730ec2eabb3dcd17c174f661d4d5ed2369d691/output/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC>
-      <root url="jar://$USER_HOME$/AppData/Local/Android/Sdk/extras/android/m2repository/com/android/support/test/rules/0.5/rules-0.5-javadoc.jar!/" />
+      <root url="jar://$USER_HOME$/AppData/Local/Android/sdk/extras/android/m2repository/com/android/support/test/rules/0.5/rules-0.5-javadoc.jar!/" />
     </JAVADOC>
     <SOURCES>
-      <root url="jar://$USER_HOME$/AppData/Local/Android/Sdk/extras/android/m2repository/com/android/support/test/rules/0.5/rules-0.5-sources.jar!/" />
+      <root url="jar://$USER_HOME$/AppData/Local/Android/sdk/extras/android/m2repository/com/android/support/test/rules/0.5/rules-0.5-sources.jar!/" />
     </SOURCES>
   </library>
 </component>

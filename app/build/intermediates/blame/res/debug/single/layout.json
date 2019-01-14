@@ -1,263 +1,263 @@
 [
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\songs.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\songs.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\message.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\message.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media_narrow.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_big_media_narrow.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_play.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_play.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_song_list.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_song_list.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_bluetooth_midi.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_bluetooth_midi.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_main.xml",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\fragment_main.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_menu_item_action_area.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_menu_item_action_area.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_action.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_media_action.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_bar.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_mode_bar.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_activity_chooser_view.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\songs.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\songs.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_item_layout.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_popup_menu_item_layout.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_device_list.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_device_list.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_template_big_media.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_button_bar_material.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_alert_dialog_button_bar_material.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_up_container.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_action_bar_up_container.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_main.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_main.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_title_item.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_action_bar_title_item.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_layout.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_menu_layout.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_search_view.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_search_view.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_multichoice_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\select_dialog_multichoice_material.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_dialog_title_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_dialog_title_material.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple_overlay_action_mode.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_simple_overlay_action_mode.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\home.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\home.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media_narrow.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_big_media_narrow.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_device_list.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_device_list.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\challenges.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\challenges.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\support_simple_spinner_dropdown_item.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\support_simple_spinner_dropdown_item.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\settings.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\settings.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_main.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_main.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_play.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_play.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_chronometer.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_part_chronometer.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar_include.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_layout_snackbar_include.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view_list_item.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_activity_chooser_view_list_item.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_item_layout.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_menu_item_layout.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view_list_item.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_activity_chooser_view_list_item.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_pitch_detection.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_pitch_detection.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_main.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\fragment_main.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_login.xml",
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_login.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_searchable.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_searchable.xml"
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_play.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_play.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_subheader.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_navigation_item_subheader.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_view_list_nav_layout.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_bar_view_list_nav_layout.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_icon.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_list_menu_item_icon.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_layout_snackbar.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_bluetooth_midi.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\fragment_bluetooth_midi.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_big_media.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_big_media.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_item.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_button_bar_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_alert_dialog_button_bar_material.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\popup.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\popup.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_mode_slection.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_mode_slection.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_select_dialog_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_select_dialog_material.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar_include.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_layout_snackbar_include.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_bar.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_mode_bar.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_header_item_layout.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_popup_menu_header_item_layout.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_title_item.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_bar_title_item.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_settings.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_settings.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_text_input_password_icon.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_text_input_password_icon.xml"
     },
     {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_checkbox.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_list_menu_item_checkbox.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\device_name.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\device_name.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_toolbar.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_toolbar.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_view_list_nav_layout.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_bar_view_list_nav_layout.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_big_media.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_search_dropdown_item_icons_2line.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_search_dropdown_item_icons_2line.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_mode_slection.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_mode_slection.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_song_list.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_song_list.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_item_layout.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_menu_item_layout.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_edit.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_edit.xml"
+    },
+    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_play.xml",
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_play.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_expanded_menu_layout.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_expanded_menu_layout.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_simple.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_select_dialog_material.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_select_dialog_material.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_checkbox.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_list_menu_item_checkbox.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_dialog_title_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_dialog_title_material.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_menu_item_action_area.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_menu_item_action_area.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view_list_item.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_activity_chooser_view_list_item.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\challenges.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\challenges.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_search_view.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_search_view.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_expanded_menu_layout.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_expanded_menu_layout.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_item_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\select_dialog_item_material.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_screen_simple.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\settings.xml",
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\settings.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_menu.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_screen_simple.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_expanded_menu_layout.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_expanded_menu_layout.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_singlechoice_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\select_dialog_singlechoice_material.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\home.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\home.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_multichoice_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\select_dialog_multichoice_material.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_title_item.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_bar_title_item.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_item_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\select_dialog_item_material.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_layout_snackbar.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_close_item_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_action_mode_close_item_material.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_main.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_layout.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_list_menu_item_layout.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_expanded_menu_layout.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_expanded_menu_layout.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_tab_text.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_layout_tab_text.xml"
     },
     {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_screen_simple.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_cancel_action.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_media_cancel_action.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_alert_dialog_material.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_layout.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_layout.xml"
+    },
+    {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_material.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_alert_dialog_material.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_cancel_action.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_media_cancel_action.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_menu_item_action_area.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_menu_item_action_area.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\device_name.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\device_name.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_close_item_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_mode_close_item_material.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_layout.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_list_menu_item_layout.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_select_dialog_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_select_dialog_material.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_up_container.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_bar_up_container.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_dialog_title_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_dialog_title_material.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_up_container.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_bar_up_container.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_subheader.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_item_subheader.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_icon.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_icon.xml"
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_up_container.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_bar_up_container.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_lines.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_lines.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_media.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_media.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_chronometer.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_part_chronometer.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_dialog_title_material.xml",
@@ -268,208 +268,148 @@
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_search_dropdown_item_icons_2line.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\message.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\message.xml"
-    },
-    {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_mode_slection.xml",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_mode_slection.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_separator.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item_separator.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_close_item_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_mode_close_item_material.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_action.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_media_action.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\home.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\home.xml"
-    },
-    {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_text_input_password_icon.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_text_input_password_icon.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_alert_dialog_material.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_lines.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_lines.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_close_item_material.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_mode_close_item_material.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple_overlay_action_mode.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_screen_simple_overlay_action_mode.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_bluetooth_midi.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_bluetooth_midi.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\songs.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\songs.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_chronometer.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_part_chronometer.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_button_bar_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_alert_dialog_button_bar_material.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_layout.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_layout.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\support_simple_spinner_dropdown_item.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\support_simple_spinner_dropdown_item.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_time.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_part_time.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_content_include.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_screen_content_include.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_tab_text.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_layout_tab_text.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_edit.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_edit.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\device_name.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\device_name.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\support_simple_spinner_dropdown_item.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\support_simple_spinner_dropdown_item.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_edit.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_edit.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu_item.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_menu_item.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_bluetooth_midi.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_bluetooth_midi.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu_item.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_menu_item.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_pitch_detection.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_pitch_detection.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_login.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_login.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_layout_snackbar.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_time.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_template_part_time.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_title_item.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_bar_title_item.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_device_list.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_device_list.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_singlechoice_material.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\select_dialog_singlechoice_material.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_time.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_part_time.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_activity_chooser_view.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_content_include.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_content_include.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_radio.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_radio.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_searchable.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_searchable.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_singlechoice_material.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\select_dialog_singlechoice_material.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_media.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_media.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_tab_icon.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_layout_tab_icon.xml"
     },
     {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_edit.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_edit.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_header.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_navigation_item_header.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu_item.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_menu_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_header_item_layout.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_popup_menu_header_item_layout.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_bluetooth_midi.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_bluetooth_midi.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_pitch_detection.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_pitch_detection.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_layout_snackbar.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media_narrow.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_big_media_narrow.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_expanded_menu_layout.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_expanded_menu_layout.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple_overlay_action_mode.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_simple_overlay_action_mode.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_radio.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_radio.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_activity_chooser_view.xml"
+    },
+    {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_main.xml",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_main.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_view_list_nav_layout.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_bar_view_list_nav_layout.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\popup.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\popup.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_settings.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_settings.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\home.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\home.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_separator.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_item_separator.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_search_dropdown_item_icons_2line.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_search_dropdown_item_icons_2line.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_toolbar.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_screen_toolbar.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_singlechoice_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\select_dialog_singlechoice_material.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_icon.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_list_menu_item_icon.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_up_container.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_bar_up_container.xml"
-    },
-    {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_bluetooth_midi.xml",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\fragment_bluetooth_midi.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_toolbar.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_toolbar.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_layout_snackbar.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_main.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\fragment_main.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_bar.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_action_mode_bar.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_header.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item_header.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\challenges.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\challenges.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\popup.xml",
-        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\popup.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_radio.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_list_menu_item_radio.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_separator.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item_separator.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_item_layout.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_menu_item_layout.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_select_dialog_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_select_dialog_material.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_tab_icon.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_layout_tab_icon.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_tab_icon.xml",
@@ -480,76 +420,36 @@
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\select_dialog_multichoice_material.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_cancel_action.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_media_cancel_action.xml"
-    },
-    {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_header.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_item_header.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_media.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_media.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_lines.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_lines.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_item_material.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\select_dialog_item_material.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_subheader.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item_subheader.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_activity_chooser_view.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_menu.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_action.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_media_action.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\challenges.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\challenges.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_header_item_layout.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_popup_menu_header_item_layout.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_item_layout.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_popup_menu_item_layout.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_button_bar_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_alert_dialog_button_bar_material.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_bottom_sheet_dialog.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_bottom_sheet_dialog.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_chronometer.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_template_part_chronometer.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_settings.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_settings.xml"
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_cancel_action.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_media_cancel_action.xml"
     },
     {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_layout.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_menu_layout.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_toolbar.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_screen_toolbar.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_checkbox.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_checkbox.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_item_layout.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_popup_menu_item_layout.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_layout.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_menu_layout.xml"
-    },
-    {
-        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_radio.xml",
-        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_list_menu_item_radio.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu_item.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_navigation_menu_item.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_bottom_sheet_dialog.xml",
@@ -564,7 +464,391 @@
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_song_list.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\message.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\message.xml"
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media_narrow.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_big_media_narrow.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_subheader.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item_subheader.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_multichoice_material.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\select_dialog_multichoice_material.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_bar.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_mode_bar.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\songs.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\songs.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\settings.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\settings.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_device_list.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_device_list.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media_narrow.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_template_big_media_narrow.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_button_bar_material.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_alert_dialog_button_bar_material.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_separator.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_navigation_item_separator.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\challenges.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\challenges.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_search_dropdown_item_icons_2line.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_search_dropdown_item_icons_2line.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\settings.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\support_simple_spinner_dropdown_item.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\support_simple_spinner_dropdown_item.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_bluetooth_midi.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_bluetooth_midi.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_lines.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_template_lines.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_header_item_layout.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_popup_menu_header_item_layout.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_time.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_part_time.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_navigation_menu.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_bottom_sheet_dialog.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_bottom_sheet_dialog.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_searchable.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_searchable.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_searchable.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_searchable.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_device_list.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_device_list.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_alert_dialog_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_alert_dialog_material.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\message.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\message.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_search_view.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_search_view.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_bar.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_mode_bar.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_mode_slection.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_mode_slection.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar_include.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_layout_snackbar_include.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_login.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_item_layout.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_action_menu_item_layout.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_menu_item_action_area.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_menu_item_action_area.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_view_list_nav_layout.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_action_bar_view_list_nav_layout.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_select_dialog_material.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_select_dialog_material.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_checkbox.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_list_menu_item_checkbox.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_menu_item_action_area.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_menu_item_action_area.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view_list_item.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_activity_chooser_view_list_item.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_pitch_detection.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_pitch_detection.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_bottom_sheet_dialog.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_bottom_sheet_dialog.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\device_name.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\device_name.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_layout.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_list_menu_item_layout.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\device_name.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\device_name.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_edit.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_edit.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\message.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\message.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_simple.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_simple.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_checkbox.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_checkbox.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_pitch_detection.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_pitch_detection.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_action.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_media_action.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_mode_close_item_material.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_mode_close_item_material.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_navigation_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_bluetooth_midi.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\fragment_bluetooth_midi.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_chronometer.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_part_chronometer.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar_include.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_layout_snackbar_include.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_big_media.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\notification_template_big_media.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\support_simple_spinner_dropdown_item.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\support_simple_spinner_dropdown_item.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_content_include.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_screen_content_include.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_tab_text.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_layout_tab_text.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_menu.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_login.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_singlechoice_material.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\select_dialog_singlechoice_material.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_part_time.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_part_time.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu_item.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_menu_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_content_include.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_screen_content_include.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_item_layout.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_popup_menu_item_layout.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\songs.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\songs.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_activity_chooser_view.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_search_view.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_search_view.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_bluetooth_midi.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\fragment_bluetooth_midi.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_icon.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_list_menu_item_icon.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_searchable.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_searchable.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_media.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\notification_template_media.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_item_material.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\select_dialog_item_material.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\popup.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\popup.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_settings.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_bar_view_list_nav_layout.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_action_bar_view_list_nav_layout.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\home.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\home.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_separator.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_item_separator.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_toolbar.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_screen_toolbar.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_layout.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\5f855f0810b16c6aad0496e5e7a31833d849de02\\output\\res\\layout\\abc_action_menu_layout.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_snackbar_include.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_layout_snackbar_include.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_settings.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_activity_chooser_view_list_item.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_activity_chooser_view_list_item.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\popup.xml",
+        "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\layout\\popup.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_item_header.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\layout\\design_navigation_item_header.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_media_cancel_action.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_media_cancel_action.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_layout_tab_text.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_layout_tab_text.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\notification_template_media.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\notification_template_media.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\activity_song_list.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\layout\\activity_song_list.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\select_dialog_item_material.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\select_dialog_item_material.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\fragment_main.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\layout\\fragment_main.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_navigation_menu.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\layout\\design_navigation_menu.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_popup_menu_item_layout.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_popup_menu_item_layout.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_action_menu_layout.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_action_menu_layout.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_screen_content_include.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\af07bf5ac981fa3bad7669228cd7289cd4256433\\output\\res\\layout\\abc_screen_content_include.xml"
+    },
+    {
+        "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\abc_list_menu_item_radio.xml",
+        "source": "C:\\Users\\Ali\\.android\\build-cache\\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\\output\\res\\layout\\abc_list_menu_item_radio.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\layout\\design_text_input_password_icon.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\layout\\design_text_input_password_icon.xml"
     }
 ]
