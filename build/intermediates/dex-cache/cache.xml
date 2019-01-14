@@ -10,5 +10,14 @@
         sha1="82afc90486cffd3cf6ce82e1680567d8c5f3b268">
         <dex dex="C:\Users\Mohsen\Documents\GitHub\etarLearn-master\app\build\intermediates\pre-dexed\debug\TarsosDSP-Android-latest (1)_c5c5f06da3bae40950afca60bab92a44e3704d46.jar" />
     </item>
+    <item
+        is-multidex="false"
+        jar="D:\Ali Development\eTareLearnGithub\etarLearn-master\app\libs\TarsosDSP-Android-latest (1).jar"
+        jumboMode="false"
+        optimize="true"
+        revision="25.0.0"
+        sha1="82afc90486cffd3cf6ce82e1680567d8c5f3b268">
+        <dex dex="D:\Ali Development\eTareLearnGithub\etarLearn-master\app\build\intermediates\pre-dexed\debug\TarsosDSP-Android-latest (1)_567309c605397e1738ca8a80d22891f75189b4af.jar" />
+    </item>
 
 </items>

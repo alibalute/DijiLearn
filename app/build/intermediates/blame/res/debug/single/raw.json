@@ -12,6 +12,10 @@
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\raw\\test3.mid"
     },
     {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\file.txt",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\raw\\file.txt"
+    },
+    {
         "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\test3.mid",
         "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\raw\\test3.mid"
     },
@@ -34,5 +38,13 @@
     {
         "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\file.txt",
         "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\raw\\file.txt"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\test3.mid",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\raw\\test3.mid"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\raw\\twinkle.xml",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\raw\\twinkle.xml"
     }
 ]

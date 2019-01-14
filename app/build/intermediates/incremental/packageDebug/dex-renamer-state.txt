@@ -1,4 +1,4 @@
-#Mon Jan 14 12:00:21 EST 2019
-base.0=C\:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\transforms\\dex\\debug\\folders\\1000\\1f\\main
+#Mon Jan 14 12:16:31 EST 2019
+base.0=D\:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\transforms\\dex\\debug\\folders\\1000\\1f\\main
 renamed.0=classes.dex
-file.0=C\:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\transforms\\dex\\debug\\folders\\1000\\1f\\main\\classes.dex
+file.0=D\:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\transforms\\dex\\debug\\folders\\1000\\1f\\main\\classes.dex

@@ -10,5 +10,9 @@
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\mipmap-mdpi\\ic_launcher.png",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\mipmap-mdpi\\ic_launcher.png",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png"
     }
 ]
