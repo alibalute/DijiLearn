@@ -36,7 +36,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     // graphics
     private Staves staff;
     private BarLineManager barLineManager;
-    private Curser curser;
+    private Cursor cursor;
     private NoteManager noteManager;
 
     private Metronome metronome;
@@ -133,7 +133,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
         barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
-        curser = new Curser(sw/3, 0, sw/3, sh, Color.GREEN);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, Color.GREEN);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
@@ -141,7 +141,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);
 
-        cursorPos = curser.getCurser().startX;
+        cursorPos = cursor.getCursor().startX;
 
         barLineManager.updateX(cursorPos + barGap);
         noteManager.updateX(cursorPos + barGap);
@@ -319,7 +319,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             scrollBar.draw(canvas);
             staff.draw(canvas);
             barLineManager.draw(canvas);
-            curser.draw(canvas);
+            cursor.draw(canvas);
             noteManager.draw(canvas);
 
     }

@@ -39,7 +39,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
     // graphics
     private Staves staff;
     private BarLineManager barLineManager;
-    private Curser curser;
+    private Cursor cursor;
     private NoteManager noteManager;
 
     private Metronome metronome;
@@ -155,7 +155,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
         barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
-        curser = new Curser(sw/3, 0, sw/3, sh, Color.GREEN);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, Color.GREEN);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
@@ -163,7 +163,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);
 
-        cursorPos = curser.getCurser().startX;
+        cursorPos = cursor.getCursor().startX;
 
         barLineManager.updateX(cursorPos + barGap);
         noteManager.updateX(cursorPos + barGap);
@@ -300,12 +300,12 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
                                 if (rectF.contains(event.getX(), event.getY())) {
                                     sendMidi(0x90, noteNum, 63);
                                     tapTime = System.currentTimeMillis();
-                                    if (n.getRectangle().left > curser.getCurser().startX + 16 && notesPlayed.get(i) == 0) {
+                                    if (n.getRectangle().left > cursor.getCursor().startX + 16 && notesPlayed.get(i) == 0) {
                                         tooSoon = true;
                                         score -= 50;
                                         n.setNoteColor(Color.RED);
                                         notesPlayed.set(i, 1);
-                                    } else if (n.getRectangle().left < curser.getCurser().startX - 16 && notesPlayed.get(i) == 0) {
+                                    } else if (n.getRectangle().left < cursor.getCursor().startX - 16 && notesPlayed.get(i) == 0) {
                                         tooLate = true;
                                         score -= 50;
                                         n.setNoteColor(Color.RED);
@@ -405,7 +405,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             if (start) {
                 if (!over && !stop && !gameOver) {
                     staff.update();
-                    curser.update();
+                    cursor.update();
                     scrollBar.update(scrollBarSpeed, startTime, firstBarLinePos);
                     if (lastBarLinePos >= cursorPos) {
                         barLineManager.update(speed, startTime);
@@ -438,7 +438,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             if (!gameOver) {
                 for (int i = noteManager.getNotesSize() - 1; i >= 0; i -= 1) {
                     Notes n = noteManager.getNote(i);
-                    if (n.getRectangle() != null && n.getRectangle().right < curser.getCurser().startX && notesPlayed.get(i) == 0) {
+                    if (n.getRectangle() != null && n.getRectangle().right < cursor.getCursor().startX && notesPlayed.get(i) == 0) {
                         gameOver = true;
                         gameOverTime = System.currentTimeMillis();
                         if (score > maxScore) maxScore = score;
@@ -509,7 +509,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             scrollBar.draw(canvas);
             staff.draw(canvas);
             barLineManager.draw(canvas);
-            curser.draw(canvas);
+            cursor.draw(canvas);
             noteManager.draw(canvas);
 
                 canvas.drawRect(playedNoteRect, rect);
