@@ -1,27 +1,39 @@
 [
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\menu\\navigation.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\menu\\navigation.xml"
-    },
-    {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\navigation.xml",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\menu\\navigation.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\menu\\bluetooth_chat.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\menu\\bluetooth_chat.xml"
-    },
-    {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\menu\\activity_navigation_drawer.xml",
-        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\menu\\activity_navigation_drawer.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\activity_navigation_drawer.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\menu\\activity_navigation_drawer.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\bluetooth_chat.xml",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\menu\\bluetooth_chat.xml"
     },
     {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\navigation.xml",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\menu\\navigation.xml"
+    },
+    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\menu\\menu_main.xml",
         "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\menu\\menu_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\bluetooth_chat.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\menu\\bluetooth_chat.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\menu\\navigation.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\menu\\navigation.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\menu\\bluetooth_chat.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\menu\\bluetooth_chat.xml"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\activity_navigation_drawer.xml",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\menu\\activity_navigation_drawer.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\menu_main.xml",
@@ -30,5 +42,25 @@
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\activity_navigation_drawer.xml",
         "source": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\src\\main\\res\\menu\\activity_navigation_drawer.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\menu_main.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\menu\\menu_main.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\menu\\activity_navigation_drawer.xml",
+        "source": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\src\\main\\res\\menu\\activity_navigation_drawer.xml"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\menu_main.xml",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\menu\\menu_main.xml"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\bluetooth_chat.xml",
+        "source": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\src\\main\\res\\menu\\bluetooth_chat.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\menu\\navigation.xml",
+        "source": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\src\\main\\res\\menu\\navigation.xml"
     }
 ]

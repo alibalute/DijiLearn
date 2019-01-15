@@ -3,201 +3,21 @@
 
     <item
         is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\faaa784e955d3be9f2de7179c5fd3f3ab7fdf1ab\output\jars\libs\internal_impl-24.2.1.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="fbf8da429efd5ad21e02e3e5ecaa1efc4167878d">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\internal_impl-24.2.1_126c15b8193f1497b6f02a7e488512fb8f2bf3ff.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\AppData\Local\Android\Sdk\extras\android\m2repository\com\android\support\support-annotations\24.2.1\support-annotations-24.2.1.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="8de3aafecbdf98a61db6427f008f2d515bcd2544">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\support-annotations-24.2.1_d6184b5e7db9ebc46e76ab279740970a8815f0c0.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.gradle\caches\modules-2\files-2.1\com.android.support.constraint\constraint-layout-solver\1.0.2\b9cd8fc6bd15cb915735d34535db30ece0c44603\constraint-layout-solver-1.0.2.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="b9cd8fc6bd15cb915735d34535db30ece0c44603">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\constraint-layout-solver-1.0.2_0f8ab3aea40c8700c576b664582c87147c9bde69.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\3722c73551f1d9ec673953512d76f82d3ca19a93\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="7521486d9bfd2cd9e756e0cf75ed7d97f2ce2d3b">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_7fbdaca69969ec61429a9fd81d296d0f0ce18b20.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\5dded308558e8b9cfd80180b3ee691a76a4fa0af\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="e2d7acb514641152e5848f4c8f6ecf99f9e8685f">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_7fc8de3ccc17fcbc112af61af9ae3f3a266a5282.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\7cdc0d0f3361e0cbbd2787f16f2071b8fe1b921a\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="9c4c3bc902450c39ed54de170db4fb12aea20a35">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_086182505f8ac7ca0b624172445a6f810ff6367e.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\1b47b84881093c343a98f1c4b5164dbe5ed59adb\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="94bc1dfb84dcc8b6f6f8f7cc726d7b2dd39c1574">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_32b76e306ee43c43b0ca1368b0eee2eff1b92777.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\4b061d5714a5a2b5d1deb17299603c1ed6b1716d\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="43b2dba6b5a0b14527961b75329d0b90025f15ea">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_088a29f0b3bc5acdaf5a02e01abcb9f5736dd3ab.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\99f6a9c5e7eeb88f4b0068115f95b58e4013bd67\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="0ecb4b595fa0f0f8018a149ace3ea6525624f94e">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_0db29dd3e81f4611566dd4918c4fa14ced7739b8.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\a657121442d46bcd9e6e826608348636dd82508d\output\jars\libs\internal_impl-24.2.1.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="867dad63c33388ff8c7644b236579355036d075f">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\internal_impl-24.2.1_0e3436135863cc7b0ad662dafa25befe19e8270e.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\7cdc0d0f3361e0cbbd2787f16f2071b8fe1b921a\output\jars\libs\internal_impl-24.2.1.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="935a969265b2a166b2d20415423f5f6e90fe16e0">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\internal_impl-24.2.1_73959cb34f7c49828c0ed9ed0e3a407a156eab9a.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\a657121442d46bcd9e6e826608348636dd82508d\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="e7f3132168957eefc46229fc32c3bd464642b71e">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_c073d394b003fde0844a5f7f94d8ba0a9eda15b5.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\e21957f10831698612fe7e3dcb46202a3118f3e4\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="44ee06abb66da30f5855e6bf54574e64cdcd982a">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_bcbcad9a012dba185e2ed5568f7402c0d0b8111d.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\faaa784e955d3be9f2de7179c5fd3f3ab7fdf1ab\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="09b462bbcb77650284bd6614f1a32f360ef369f8">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_2619a9e50fa6931485e2ab1da0ba75b1b22bc9ac.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\254f8c10185550d02d3a9e0b527eb64213f8e8b1\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="d5c731fc64c03dfe04d51134955b483551c35849">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_0341f47c70b63b9cccb03b0a06773b832a4638d8.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\0a0738d8e0139dee4ddd76d512f05c35bf16af6e\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="0a59418bc0b3098a6b725b0ae43dc8a2ea7c1673">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_d4d1b5b4afc2ab7054f323743a71ceb2f4b37c1a.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\libs\TarsosDSP-Android-latest (1).jar"
+        jar="C:\Users\Mohsen\Documents\GitHub\etarLearn-master\app\libs\TarsosDSP-Android-latest (1).jar"
         jumboMode="false"
         optimize="true"
         revision="25.0.0"
         sha1="82afc90486cffd3cf6ce82e1680567d8c5f3b268">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\TarsosDSP-Android-latest (1)_2eeb752f4d7ddb6ffc4a05af2d9cedc073aeaa32.jar" />
+        <dex dex="C:\Users\Mohsen\Documents\GitHub\etarLearn-master\app\build\intermediates\pre-dexed\debug\TarsosDSP-Android-latest (1)_c5c5f06da3bae40950afca60bab92a44e3704d46.jar" />
     </item>
     <item
         is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\aa07b963b98bb0847a8ac4a1a549ab18fe4d9a4c\output\jars\classes.jar"
+        jar="D:\Ali Development\eTareLearnGithub\etarLearn-master\app\libs\TarsosDSP-Android-latest (1).jar"
         jumboMode="false"
         optimize="true"
         revision="25.0.0"
-        sha1="d7c42c80f6509b9ea4db28ca7859ffae08ec5741">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_db0fca0c5271f45a1615574dbe461a76f99c922a.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\9a5784d2037859e58fa9826e3f1322c19d34be9e\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="e03f47f3d1017a093bb3239d4ec47c3447f40744">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_caf9534081a5983e7d09432d1f884dc374565cab.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\17648280e468ebe522601f341cd9f8e1106d09e5\output\jars\libs\internal_impl-24.2.1.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="5f64d657e838e8375135c0f6057a7ff8fab6a50e">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\internal_impl-24.2.1_4f385ae0b9389f0984517c290f82863bc3331d2e.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\99f6a9c5e7eeb88f4b0068115f95b58e4013bd67\output\jars\libs\internal_impl-24.2.1.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="7e4389bd133359a2ff88623ff1e4ff93d6e6f780">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\internal_impl-24.2.1_ae1a9d89d24044b730614d6a155fb1d99aacae66.jar" />
-    </item>
-    <item
-        is-multidex="false"
-        jar="C:\Users\Ali\.android\build-cache\17648280e468ebe522601f341cd9f8e1106d09e5\output\jars\classes.jar"
-        jumboMode="false"
-        optimize="true"
-        revision="25.0.0"
-        sha1="b9a1ac78ad7ef3abedc4a4b30cd92bcacb939d1f">
-        <dex dex="D:\Documents\Business\balute\AndroidApp\etarLearn-master\app\build\intermediates\pre-dexed\debug\classes_99364c2db3df5d5d293ea4815f4ff442fe9cb6bc.jar" />
+        sha1="82afc90486cffd3cf6ce82e1680567d8c5f3b268">
+        <dex dex="D:\Ali Development\eTareLearnGithub\etarLearn-master\app\build\intermediates\pre-dexed\debug\TarsosDSP-Android-latest (1)_567309c605397e1738ca8a80d22891f75189b4af.jar" />
     </item>
 
 </items>

@@ -4,16 +4,28 @@
         "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim-v21\\design_bottom_sheet_slide_out.xml"
     },
     {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_in.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim-v21\\design_bottom_sheet_slide_in.xml"
+    },
+    {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_appbar_state_list_animator.xml",
         "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim-v21\\design_appbar_state_list_animator.xml"
+    },
+    {
+        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_in.xml",
+        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim-v21\\design_bottom_sheet_slide_in.xml"
     },
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_in.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim-v21\\design_bottom_sheet_slide_in.xml"
     },
     {
-        "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_in.xml",
-        "source": "D:\\Users\\mehty\\.android\\build-cache\\ab424d61581970d51dfc2904e3ccf1299ffe1e95\\output\\res\\anim-v21\\design_bottom_sheet_slide_in.xml"
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_appbar_state_list_animator.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim-v21\\design_appbar_state_list_animator.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_in.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim-v21\\design_bottom_sheet_slide_in.xml"
     },
     {
         "merged": "D:\\Users\\mehty\\Downloads\\EtarLearn2\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_out.xml",
@@ -22,5 +34,17 @@
     {
         "merged": "D:\\Documents\\Business\\balute\\AndroidApp\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_appbar_state_list_animator.xml",
         "source": "C:\\Users\\Ali\\.android\\build-cache\\9a5784d2037859e58fa9826e3f1322c19d34be9e\\output\\res\\anim-v21\\design_appbar_state_list_animator.xml"
+    },
+    {
+        "merged": "C:\\Users\\Mohsen\\Documents\\GitHub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_out.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim-v21\\design_bottom_sheet_slide_out.xml"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_bottom_sheet_slide_out.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim-v21\\design_bottom_sheet_slide_out.xml"
+    },
+    {
+        "merged": "D:\\Ali Development\\eTareLearnGithub\\etarLearn-master\\app\\build\\intermediates\\res\\merged\\debug\\anim-v21\\design_appbar_state_list_animator.xml",
+        "source": "C:\\Users\\Mohsen\\.android\\build-cache\\cad82ed74570201cb9a7deda7a10b3d13ee7960d\\output\\res\\anim-v21\\design_appbar_state_list_animator.xml"
     }
 ]
