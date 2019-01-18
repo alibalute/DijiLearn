@@ -133,7 +133,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
         barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
-        cursor = new Cursor(sw/3, 0, sw/3, sh, Color.GREEN);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, 0,Color.GREEN);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
@@ -441,5 +441,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         thread.setBeat(beats);
         setMetronomeTempo(tempo);
     }
+
+    public Cursor getCursor(){return cursor;}
 
 }

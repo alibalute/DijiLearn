@@ -155,7 +155,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
         barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
-        cursor = new Cursor(sw/3, 0, sw/3, sh, Color.GREEN);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, 0 , Color.GREEN);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
@@ -302,12 +302,12 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                                 if (rectF.contains(event.getX(), event.getY())) {
                                     sendMidi(0x90, noteNum, 63);
                                     tapTime = System.currentTimeMillis();
-                                    if (n.getRectangle().left > cursor.getCursor().startX + 16 && notesPlayed.get(i) == 0) {
+                                    if (n.getRectangle().left > cursor.getCursor().startX + 50 && notesPlayed.get(i) == 0) { //AT : 50 used to be 16, made it bigger to make it more relaxed
                                         tooSoon = true;
                                         score -= 50;
                                         n.setNoteColor(Color.RED);
                                         notesPlayed.set(i, 1);
-                                    } else if (n.getRectangle().left < cursor.getCursor().startX - 16 && notesPlayed.get(i) == 0) {
+                                    } else if (n.getRectangle().left < cursor.getCursor().startX - 50 && notesPlayed.get(i) == 0) { //AT : 50 used to be 16, made it bigger to make it more relaxed
                                         tooLate = true;
                                         score -= 50;
                                         n.setNoteColor(Color.RED);
@@ -441,7 +441,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                 for (int i = noteManager.getNotesSize() - 1; i >= 0; i -= 1) {
                     Notes n = noteManager.getNote(i);
                     if (n.getRectangle() != null && n.getRectangle().right < cursor.getCursor().startX && notesPlayed.get(i) == 0) {
-                        gameOver = true;
+                        //gameOver = true;  //AT. no game over to let it go to the end
                         gameOverTime = System.currentTimeMillis();
                         if (score > maxScore) maxScore = score;
                     }
@@ -711,13 +711,13 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                     RectF noteRect = noteToPlay.getRectangle();
                     if (noteRect != null) {
                         if (noteRect.left < cursorPos + 32) {
-                            if (noteRect.left > cursorPos + 16 && notesPlayed.get(noteToPlayIndex) == 0) {
+                            if (noteRect.left > cursorPos + 50 && notesPlayed.get(noteToPlayIndex) == 0) {//AT: 50 used to be 15
                                 tooSoon = true;
                                 tooTime = System.currentTimeMillis();
                                 score -= 50;
                                 noteToPlay.setNoteColor(Color.RED);
                                 notesPlayed.set(noteToPlayIndex, 1);
-                            } else if (noteRect.left < cursorPos - 16 && notesPlayed.get(noteToPlayIndex) == 0) {
+                            } else if (noteRect.left < cursorPos - 50 && notesPlayed.get(noteToPlayIndex) == 0) {
                                 tooLate = true;
                                 tooTime = System.currentTimeMillis();
                                 score -= 50;
@@ -789,4 +789,5 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             thread.setMetronomeOn(false);
         }
     }
+    public Cursor getCursor(){return cursor;}
 }
