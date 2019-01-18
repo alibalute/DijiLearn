@@ -84,6 +84,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private TextView pitch;
     private TextView note;
 
+    private Cursor cursor;
+
     private String[] fromAUp = {"A","A#","B","C","C#","D","D#","E","F","F#","G","G#"};
     private boolean notePlayed = false;
     private HashMap<String, Integer> notesNum = new HashMap<>() ;
@@ -96,6 +98,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private boolean playing = false;
 
     private InputStream is;
+    private AudioDispatcher dispatcher;
 
 
     public static Typeface type;
@@ -108,6 +111,13 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     public static boolean getModeSelection() {return modeSelection;}
 
     private String songName;
+
+    private int sh = Constants.SCREEN_HEIGHT;
+    private int sw = Constants.SCREEN_WIDTH;
+    private int lineGap = (sh / 4) / 4;
+    private int barGap = sw/2;
+    private int noteGap = 4;
+    private int baseY = (sh/2) + 2*lineGap;
 
     /** called in BluetoothMidiFragment when a NOTE_ON is read
      *
@@ -143,6 +153,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         Constants.SCREEN_HEIGHT = dm.heightPixels;
 
         midi = new MidiDriver();
+
 
         //File file = new File("/Users/mehty/Downloads/EtarLearn2/app/src/main/res/raw/file.txt");
        // String fileName = "file23.txt";
@@ -244,6 +255,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
            //         R.layout.message, getResources().getStringArray(R.array.song_names)));
 
 
+            // BlutoothMidiFragment is created here, which creates the connect button and starts listenint to bluetooth packets
             if (savedInstanceState == null && gameMode) {
                 FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
                 BlutoothMidiFragment fragment = new BlutoothMidiFragment();
@@ -257,7 +269,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         int bufferSize = 7168;
         int bufferOverLap = 0;
 
-        AudioDispatcher dispatcher =
+         dispatcher =
                 AudioDispatcherFactory.fromDefaultMicrophone(sampleRate,bufferSize,bufferOverLap);
 
         PitchDetectionHandler pdh = new PitchDetectionHandler() {
@@ -477,10 +489,10 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         int A4Index = 9;
         String play = "Play a Note!";
         float a4 = 440.00f;
+        float E4 = 329.63f;
+
         int octave;
         String noteName = "";
-
-        pitchText.setText(String.valueOf(pitchInHz));
 
         if (pitchInHz >= 0) {
             int cents = roundToClosestHundred(centsFromAToB(a4, pitchInHz));
@@ -489,7 +501,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
             System.out.println("Pitch detection: q = " + quotient + " r = " + remainder + " %: " + cents);
 
-            octave = 4 + quotient;
+            octave = 4 + quotient; //4 is the octave of the reference note A4
 
             int indx = A4Index + (remainder / 100);
 
@@ -507,6 +519,29 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             if (pitchPanel != null && noteNum != -1) pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT);
             String text = noteName + octave;
             noteText.setText(text);
+
+
+
+
+            pitchText.setText(String.valueOf(pitchInHz));
+           // find note interval to E4 in cents, then relate it to height
+            double pitchHeight = baseY - (3.5 * lineGap * centsFromAToB(E4, pitchInHz) / 1200);
+            //System.out.println( "E4 = " + E4);
+
+            //System.out.println( "baseY =" + baseY + "pitch hz = " +  pitchInHz + "pitch height = " + pitchHeight);
+
+            if(playPanel != null)
+                playPanel.getCursor().setCircleY((float)pitchHeight);
+            if (pitchPanel != null)
+                pitchPanel.getCursor().setCircleY((float)pitchHeight);
+            if(gamePanel != null)
+                gamePanel.getCursor().setCircleY((float)pitchHeight);
+            if(editPanel != null)
+                editPanel.getCursor().setCircleY((float)pitchHeight);
+
+
+
+
 
         } else if (pitchInHz == -1) {
             noteText.setText(play);
@@ -669,8 +704,11 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
         // Start midi
 
-        if (midi != null)
-            midi.start();
+       if (midi != null)
+            midi.start(); //this can go to playpanel, gamepanel, and so on
+
+
+
     }
 
     // On pause
@@ -683,6 +721,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
         if (midi != null)
             midi.stop();
+        if (dispatcher != null)
+            dispatcher.stop();
+
     }
 
     protected void sendMidi(int m, int p)

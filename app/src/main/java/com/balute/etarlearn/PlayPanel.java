@@ -136,7 +136,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
         barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
-        cursor = new Cursor(sw/3, 0, sw/3, sh, Color.GREEN);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, 0,Color.GREEN);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
@@ -328,14 +328,14 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             if (noteToPlay.getRectangle() != null && noteToPlayIndex >= 0) {
                 //note on
                 if (cursorPos >= noteToPlay.getRectangle().left && notesPlayed.get(noteToPlayIndex) == 0) {
-                    sendMidi(0x90, noteNum, 63);
+                    sendMidi(0x90, noteNum +12, 63);
                     notesPlayed.set(noteToPlayIndex, 1);
                     noteStop = true; //TODO: what is this for?
                     //System.out.println("yuck");
                 }
                 //note off
                 if (cursorPos >= noteToPlay.getRectangle().right && noteStop) {
-                    sendMidi(0x80, noteNum, 0);
+                    sendMidi(0x80, noteNum + 12, 0); // AT: added 12 to play one octave higher to match the pitch processor frequency
                     noteStop = false;
                     //System.out.println("muck");
                 }
@@ -588,5 +588,5 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             thread.setMetronomeOn(false);
         }
     }
-
+    public Cursor getCursor(){return cursor;}
 }

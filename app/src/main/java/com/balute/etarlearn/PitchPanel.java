@@ -155,7 +155,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
         barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
-        cursor = new Cursor(sw/3, 0, sw/3, sh, Color.GREEN);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, 0 , Color.GREEN);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
@@ -439,7 +439,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
                 for (int i = noteManager.getNotesSize() - 1; i >= 0; i -= 1) {
                     Notes n = noteManager.getNote(i);
                     if (n.getRectangle() != null && n.getRectangle().right < cursor.getCursor().startX && notesPlayed.get(i) == 0) {
-                        gameOver = true;
+                       // gameOver = true;
                         gameOverTime = System.currentTimeMillis();
                         if (score > maxScore) maxScore = score;
                     }
@@ -655,41 +655,41 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
 
     /**
      * Called when a noteOn is received using pitch detection
-     * @param noteName:
-     * @param octave:
-     * @param noteNumber:
-     * @param startT:
+     * @param playedNoteName:
+     * @param playedNoteOctave:
+     * @param playedNoteNumber:
+     * @param playedNoteStartT:
      **/
-    public void checkNoteOnPitch(String noteName, int octave, int noteNumber, long startT) {
+    public void checkNoteOnPitch(String playedNoteName, int playedNoteOctave, int playedNoteNumber, long playedNoteStartT) {
         NOTE_ON.add(true);
         notesPlayedBefore++; // increment the amount of notes played
-        noteOnStartTime.add(0, startT); // add the start time of each note played
-        notesONData2.add(0,noteNumber);
+        noteOnStartTime.add(0, playedNoteStartT); // add the start time of each note played
+        notesONData2.add(0,playedNoteNumber);
 
             if (!gameOver && !over) {
                 // get the note number of the note that should be played
                 noteNum = noteToPlay.getNoteNum();
 
                 // set the text for the note played by etar
-                playedNoteText = noteName + octave;
+                playedNoteText = playedNoteName + playedNoteOctave;
                 Log.d(TAG, playedNoteText);
 
                 // start the note played by etar and add it to the arraylist
                 float noteLength = 8;
-                //noteName,octaveNum,stringNum,fingerNum, measureNum, direction,dynamics,accidentals,effect,startX ,duration, divisions,length,noteHeight,baseY,lineGap, restFlag
-                //playedNotes.add(0, new Notes(noteName, octave, 0, 0, noteToPlay.getMeasureNum(), fifths, "", "", "", "", cursorPos - noteLength, 0, 0, noteLength, noteToPlay.getNoteHeight() - 4, baseY, lineGap, false));
+                //playedNoteName,octaveNum,stringNum,fingerNum, measureNum, direction,dynamics,accidentals,effect,startX ,duration, divisions,length,noteHeight,baseY,lineGap, restFlag
+                //playedNotes.add(0, new Notes(playedNoteName, playedNoteOctave, 0, 0, noteToPlay.getMeasureNum(), fifths, "", "", "", "", cursorPos - noteLength, 0, 0, noteLength, noteToPlay.getNoteHeight() - 4, baseY, lineGap, false));
 
-                if (noteNum == noteNumber) {
+                if ((noteNum - playedNoteNumber) % 12 == 0 ) { //it accepts notes if they are in different octaves
                     RectF noteRect = noteToPlay.getRectangle();
                     if (noteRect != null) {
                         if (noteRect.left < cursorPos + 32) {
-                            if (noteRect.left > cursorPos + 16 && notesPlayed.get(noteToPlayIndex) == 0) {
+                            if (noteRect.left > cursorPos + 50 && notesPlayed.get(noteToPlayIndex) == 0) {
                                 tooSoon = true;
                                 tooTime = System.currentTimeMillis();
                                 score -= 50;
                                 noteToPlay.setNoteColor(Color.RED);
                                 notesPlayed.set(noteToPlayIndex, 1);
-                            } else if (noteRect.left < cursorPos - 16 && notesPlayed.get(noteToPlayIndex) == 0) {
+                            } else if (noteRect.left < cursorPos - 50 && notesPlayed.get(noteToPlayIndex) == 0) {
                                 tooLate = true;
                                 tooTime = System.currentTimeMillis();
                                 score -= 50;
@@ -760,4 +760,5 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             thread.setMetronomeOn(false);
         }
     }
+    public Cursor getCursor(){return cursor;}
 }
