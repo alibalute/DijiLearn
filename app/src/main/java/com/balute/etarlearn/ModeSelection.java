@@ -62,7 +62,7 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "play mode");
                 startActivity(playIntent);
-                finish();
+               finish(); //removing this line wont impact performance
             }
         });
 

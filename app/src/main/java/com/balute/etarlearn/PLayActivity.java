@@ -54,7 +54,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
     private String TAG = "Play Activity";
 
-    int count = 1;
+    int count;
     final int beats = NoteManager.beats;
 
     private PlayPanel playPanel;
@@ -62,7 +62,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private EditPanel editPanel;
     private PitchPanel pitchPanel;
 
-    private boolean metronomeOn = false;
+    private boolean metronomeOn ;
 
     private long countDownInterval;
     private long countDownDuration = Long.MAX_VALUE;
@@ -87,15 +87,15 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private Cursor cursor;
 
     private String[] fromAUp = {"A","A#","B","C","C#","D","D#","E","F","F#","G","G#"};
-    private boolean notePlayed = false;
+    private boolean notePlayed ;
     private HashMap<String, Integer> notesNum = new HashMap<>() ;
 
     public static int tempo;
-    private static boolean modeSelection = true;
-    private boolean playMode = false;
-    private boolean gameMode = false;
-    private boolean pitchMode = false;
-    private boolean playing = false;
+    private boolean modeSelection ;
+    private boolean playMode ;
+    private boolean gameMode;
+    private boolean pitchMode;
+    private boolean playing ;
 
     private InputStream is;
     private AudioDispatcher dispatcher;
@@ -108,16 +108,19 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     public static int getProgress() {
         return progress;
     }
-    public static boolean getModeSelection() {return modeSelection;}
+    public boolean getModeSelection() {return modeSelection;}
 
     private String songName;
 
     private int sh = Constants.SCREEN_HEIGHT;
     private int sw = Constants.SCREEN_WIDTH;
-    private int lineGap = (sh / 4) / 4;
-    private int barGap = sw/2;
-    private int noteGap = 4;
-    private int baseY = (sh/2) + 2*lineGap;
+    private int lineGap ;
+    private int barGap ;
+    private int noteGap ;
+    private int baseY ;
+
+
+
 
     /** called in BluetoothMidiFragment when a NOTE_ON is read
      *
@@ -151,6 +154,28 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         getWindowManager().getDefaultDisplay().getMetrics(dm);
         Constants.SCREEN_WIDTH = dm.widthPixels;
         Constants.SCREEN_HEIGHT = dm.heightPixels;
+
+        sh = Constants.SCREEN_HEIGHT;
+        sw = Constants.SCREEN_WIDTH;
+
+        metronomeOn = false;
+        count = 1;
+
+
+        lineGap = (sh / 4) / 4;
+        barGap = sw/2;
+        noteGap = 4;
+        baseY = (sh/2) + 2*lineGap;
+
+        notePlayed = false;
+
+        modeSelection = true;
+        playMode = false;
+        gameMode = false;
+        pitchMode = false;
+        playing = false;
+
+
 
         midi = new MidiDriver();
 
@@ -536,6 +561,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 pitchPanel.getCursor().setCircleY((float)pitchHeight);
             if(gamePanel != null)
                 gamePanel.getCursor().setCircleY((float)pitchHeight);
+            else
+                System.out.println( "GAME PANEL IS NULL"); //tested this, is not null
+
             if(editPanel != null)
                 editPanel.getCursor().setCircleY((float)pitchHeight);
 
