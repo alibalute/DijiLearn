@@ -224,39 +224,44 @@ public class Notes implements LearnObject {
 
     // finding the line where the note should be on according to the note name and octave
     public float setBarNum(String noteName, int octaveNum) {
-        if (noteName.equals("F")) {
-            if (octaveNum == 4) barNum = 0.5f;
-            if (octaveNum == 5) barNum = 4f;
-        }
-
-        if (noteName.equals("E")) {
-            if (octaveNum == 4) barNum = 0f;
-            if (octaveNum == 5) barNum = 3.5f;
-        }
-
-        if (noteName.equals("G")) {
-            if (octaveNum == 4) barNum = 1f;
-            if (octaveNum == 5) barNum = 4.5f;
-        }
-
-        if (noteName.equals("A")) {
-            if (octaveNum == 4) barNum = 1.5f;
-            if (octaveNum == 5) barNum = 5f;
-        }
-
-        if (noteName.equals("B")) {
-            if (octaveNum == 4) barNum = 2f;
-            if (octaveNum == 5) barNum = 5.5f;
-        }
-
         if (noteName.equals("C")) {
+            if (octaveNum == 3) barNum = -4.5f;
             if (octaveNum == 4) barNum = -1f;
             if (octaveNum == 5) barNum = 2.5f;
         }
 
         if (noteName.equals("D")) {
+            if (octaveNum == 3) barNum = -4.0f;
             if (octaveNum == 4) barNum = -0.5f;
             if (octaveNum == 5) barNum = 3f;
+        }
+        if (noteName.equals("E")) {
+            if (octaveNum == 3) barNum = -3.5f;
+            if (octaveNum == 4) barNum = 0f;
+            if (octaveNum == 5) barNum = 3.5f;
+        }
+        if (noteName.equals("F")) {
+            if (octaveNum == 3) barNum = -3.0f;
+            if (octaveNum == 4) barNum = 0.5f;
+            if (octaveNum == 5) barNum = 4f;
+        }
+
+        if (noteName.equals("G")) {
+            if (octaveNum == 3) barNum = -2.5f;
+            if (octaveNum == 4) barNum = 1f;
+            if (octaveNum == 5) barNum = 4.5f;
+        }
+
+        if (noteName.equals("A")) {
+            if (octaveNum == 3) barNum = -2.0f;
+            if (octaveNum == 4) barNum = 1.5f;
+            if (octaveNum == 5) barNum = 5f;
+        }
+
+        if (noteName.equals("B")) {
+            if (octaveNum == 3) barNum = -1.5f;
+            if (octaveNum == 4) barNum = 2f;
+            if (octaveNum == 5) barNum = 5.5f;
         }
 
         return  barNum;

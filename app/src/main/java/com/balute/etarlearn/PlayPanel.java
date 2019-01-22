@@ -39,6 +39,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private Staves staff;
     private BarLineManager barLineManager;
     private Cursor cursor;
+    private Ledger ledger;
     private NoteManager noteManager;
 
     private Metronome metronome;
@@ -135,16 +136,20 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
+        noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
         barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
         cursor = new Cursor(sw/3, 0, sw/3, sh, 0,Color.GREEN);
+        cursorPos = cursor.getCursor().startX;
+        ledger = new Ledger(cursorPos , baseY , lineGap);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
-        noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
+
+
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);
 
-        cursorPos = cursor.getCursor().startX;
+
 
         barLineManager.updateX(cursorPos + barGap);
         //noteManager.updateX(cursorPos + barGap);
@@ -436,6 +441,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         staff.draw(canvas);
         barLineManager.draw(canvas);
         cursor.draw(canvas);
+        ledger.draw(canvas);
         noteManager.draw(canvas);
 
         for (Notes n: playedNotes) {
@@ -584,6 +590,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     public void pausePlaying() {
         playing = false;
+
         if (metronomeOn) {
             thread.setMetronomeOn(false);
         }

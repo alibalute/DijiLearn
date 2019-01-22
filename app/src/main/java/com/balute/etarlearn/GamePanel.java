@@ -40,6 +40,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private Staves staff;
     private BarLineManager barLineManager;
     private Cursor cursor;
+    private Ledger ledger;
     private NoteManager noteManager;
 
     private Metronome metronome;
@@ -152,13 +153,15 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
         thread = new MainThread(getHolder(), null, this, null, null, midi);
 
+
         // graphics
         staff = new Staves(0, (sh/2) - 2*lineGap, sw, (sh/2) - 2*lineGap, lineGap, Color.BLACK);
-        barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
-        cursor = new Cursor(sw/3, 0, sw/3, sh, 0 , Color.GREEN);
-        //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
-        scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
+        barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, 0,Color.GREEN);
+        cursorPos = cursor.getCursor().startX;
+        ledger = new Ledger(cursorPos , baseY , lineGap);
+        //barNum,length,noteHeight,color,baseY,lineGap,barGap
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);
@@ -504,6 +507,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             staff.draw(canvas);
             barLineManager.draw(canvas);
             cursor.draw(canvas);
+            ledger.draw(canvas);
             noteManager.draw(canvas);
 
                 canvas.drawRect(playedNoteRect, rect);

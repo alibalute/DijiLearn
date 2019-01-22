@@ -332,8 +332,8 @@ public class NoteManager {
         paint.setTextAlign(Paint.Align.LEFT);
         timeSigWidth = paint.measureText("4")+left;
 
-        canvas.drawText("4", left, baseY, paint);
-        canvas.drawText("4", left, baseY-(2*lineGap), paint);
+        canvas.drawText(String.valueOf(beatType), left, baseY, paint);//time signature b0ttom
+        canvas.drawText(String.valueOf(beats), left, baseY-(2*lineGap), paint);//time signature top
 
         for (Notes n : notes) {
             // only draws the notes when they are before time signature and key signature

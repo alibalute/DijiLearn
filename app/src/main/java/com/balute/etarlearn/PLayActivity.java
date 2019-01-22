@@ -95,6 +95,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private boolean playMode = false;
     private boolean gameMode = false;
     private boolean pitchMode = false;
+    private boolean editMode = false;
     private boolean playing = false;
 
     private InputStream is;
@@ -112,12 +113,12 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
     private String songName;
 
-    private int sh = Constants.SCREEN_HEIGHT;
-    private int sw = Constants.SCREEN_WIDTH;
-    private int lineGap = (sh / 4) / 4;
-    private int barGap = sw/2;
-    private int noteGap = 4;
-    private int baseY = (sh/2) + 2*lineGap;
+    private int sh ;
+    private int sw ;
+    private int lineGap ;
+    private int barGap;
+    private int noteGap ;
+    private int baseY;
 
     /** called in BluetoothMidiFragment when a NOTE_ON is read
      *
@@ -151,6 +152,14 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         getWindowManager().getDefaultDisplay().getMetrics(dm);
         Constants.SCREEN_WIDTH = dm.widthPixels;
         Constants.SCREEN_HEIGHT = dm.heightPixels;
+
+        sh = Constants.SCREEN_HEIGHT;
+        sw = Constants.SCREEN_WIDTH;
+        lineGap = (sh / 4) / 4;
+        barGap = sw/2;
+        noteGap = 4;
+        baseY = (sh/2) + 2*lineGap;
+
 
         midi = new MidiDriver();
 
@@ -193,6 +202,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                     is = getAssets().open(e + ".xml");
                     editPanel = new EditPanel(this, is, midi);
                     setContentView(editPanel);
+                    editMode = true;
                 } else if (intent.getCategories().contains("pitch mode")) {
                     String e = intent.getExtras().getString("pitch mode");
                     is = getAssets().open(e + ".xml");
@@ -220,6 +230,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                         case "edit mode":
                             editPanel = new EditPanel(this, is, midi);
                             setContentView(editPanel);
+                            editMode = true;
                             break;
                         case "game mode":
                             gamePanel = new GamePanel(this, is, midi);
@@ -302,31 +313,39 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         note = (TextView) findViewById(R.id.note);
        // pitchText.setText("play");
        // noteText.setText("note");
-
+/*
         if (pitchMode) {
             pitchText.setVisibility(View.INVISIBLE);
             noteText.setVisibility(View.INVISIBLE);
             pitch.setVisibility(View.INVISIBLE);
             note.setVisibility(View.INVISIBLE);
         }
-
+*/
         play = (ImageButton) findViewById(R.id.playButton);
         pause = (ImageButton) findViewById(R.id.pauseButton);
         rew = (ImageButton) findViewById(R.id.rewButton);
 
 
-        if (!playMode) {
+        /*if (!playMode) {
             play.setVisibility(View.INVISIBLE);
             pause.setVisibility(View.INVISIBLE);
             rew.setVisibility(View.INVISIBLE);
 
-        }
+        }*/
 
         play.setOnClickListener(new ImageButton.OnClickListener() {
 
             @Override
             public void onClick(View view) {
+                if(playMode)
                     playPanel.startPlaying();
+                else if(gameMode)
+                    gamePanel.startPlaying();
+                else if(pitchMode)
+                    pitchPanel.startPlaying();
+                else if(editMode)
+                    editPanel.startPlaying();
+                else;
 
             }
         });
@@ -335,16 +354,32 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
             @Override
             public void onClick(View view) {
+                if (playMode)
                     playPanel.pausePlaying();
-
+                else if (gameMode)
+                    gamePanel.pausePlaying();
+                else if (pitchMode)
+                    pitchPanel.pausePlaying();
+                else if (editMode)
+                    editPanel.pausePlaying();
+                else ;
             }
+
         });
 
         rew.setOnClickListener(new ImageButton.OnClickListener() {
 
             @Override
             public void onClick(View view) {
-                playPanel.reset();
+                if (playMode)
+                    playPanel.reset();
+                else if (gameMode)
+                    gamePanel.reset();
+                else if (pitchMode)
+                    pitchPanel.reset();
+                else if (editMode)
+                    editPanel.reset();
+                else ;
             }
         });
 
@@ -358,6 +393,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 playMode = false;
                 gameMode = false;
                 pitchMode = false;
+                editMode = false;
                 Intent intent = new Intent(PLayActivity.this, ModeSelection.class);
                 intent.putExtra("song", songName);
                 startActivity(intent);
@@ -373,15 +409,19 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
 
-                if (playPanel != null) {
+                if (playMode) {
                     playPanel.turnOnMetronome(isChecked);
                 }
-                if (gamePanel != null) {
+                else if (gameMode) {
                     gamePanel.turnOnMetronome(isChecked);
                 }
-                if (editPanel != null) {
+                else if (editMode) {
                     editPanel.turnOnMetronome(isChecked);
                 }
+                else if(pitchMode)
+                    pitchPanel.turnOnMetronome(isChecked);
+                else;
+
                 /* metronomeOn = isChecked;
                 if (isChecked) {
                     count = 1;
@@ -422,15 +462,19 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 progress = p+10;
                 tempo = progress*NoteManager.getTempo()/100;
 
-                if (playPanel != null) {
+                if (playMode) {
                     playPanel.setMetronomeTempo(tempo);
                 }
-                if (gamePanel != null) {
+                else if (gameMode) {
                     gamePanel.setMetronomeTempo(tempo);
                 }
-                if (editPanel != null) {
+                else if (pitchMode) {
+                    pitchPanel.setMetronomeTempo(tempo);
+                }
+                else if (editMode) {
                     editPanel.setMetronomeTempo(tempo);
                 }
+                else;
 
                 tempoValue.setText(String.valueOf(tempo));
             }
@@ -516,7 +560,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             }
 
             int noteNum = setNotesNum(noteName, octave);
-            if (pitchPanel != null && noteNum != -1) pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT);
+            if (pitchMode && noteNum != -1) pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT);
             String text = noteName + octave;
             noteText.setText(text);
 
@@ -530,14 +574,15 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
             //System.out.println( "baseY =" + baseY + "pitch hz = " +  pitchInHz + "pitch height = " + pitchHeight);
 
-            if(playPanel != null)
+            if(playMode)
                 playPanel.getCursor().setCircleY((float)pitchHeight);
-            if (pitchPanel != null)
+            else if (pitchMode)
                 pitchPanel.getCursor().setCircleY((float)pitchHeight);
-            if(gamePanel != null)
+            else if(gameMode)
                 gamePanel.getCursor().setCircleY((float)pitchHeight);
-            if(editPanel != null)
+            else if (editMode)
                 editPanel.getCursor().setCircleY((float)pitchHeight);
+            else;
 
 
 

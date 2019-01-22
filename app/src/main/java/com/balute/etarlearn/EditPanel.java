@@ -444,4 +444,26 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     public Cursor getCursor(){return cursor;}
 
+    public void startPlaying() {
+        thread.setBeat(beats);
+        setMetronomeTempo(tempo);
+        thread.setMetronomeOn(true);
+        boolean first = false;
+        while (thread.getCount() <= beats+1) {
+            thread.setMetronomeOn(true);
+        }
+        startTime = System.currentTimeMillis();
+        playing = true;
+        if (!metronomeOn) {
+            thread.setMetronomeOn(false);
+        }
+    }
+
+    public void pausePlaying() {
+        playing = false;
+        if (metronomeOn) {
+            thread.setMetronomeOn(false);
+        }
+    }
+
 }
