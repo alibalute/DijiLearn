@@ -51,17 +51,17 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private ArrayList<Notes> backup;
 
     // constants
-    private int sh = Constants.SCREEN_HEIGHT;
-    private int sw = Constants.SCREEN_WIDTH;
-    private int lineGap = (sh / 4) / 4;
-    private int barGap = sw/2;
-    private int noteGap = 4;
-    private int baseY = (sh/2) + 2*lineGap;
+    private int sh ;
+    private int sw ;
+    private int lineGap ;
+    private int barGap ;
+    private int noteGap;
+    private int baseY ;
     private ScrollBar scrollBar;
     private float scrollLeft;
     private float scrollLength;
-    private float barStartX = sw/6;
-    private float barLength = 4*sw/6;
+    private float barStartX ;
+    private float barLength ;
     private int totalMeasure;
     private float scoreLength;
 
@@ -72,17 +72,17 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private HashMap<String, Integer> notesNum = new HashMap<>() ; //map of note name to note number
 
     // flags
-    private boolean over = false;
-    private boolean stop = false;
-    private boolean rew = false;
-    private boolean scrollable = false;
-    private boolean movable = false;
-    private boolean start = false;
-    private boolean started = false;
-    private boolean playing = false;
-    private boolean noteStop = false;
-    private boolean playMode = false;
-    private boolean metronomeOn = false;
+    private boolean over;
+    private boolean stop ;
+    private boolean rew ;
+    private boolean scrollable ;
+    private boolean movable ;
+    private boolean start ;
+    private boolean started ;
+    private boolean playing ;
+    private boolean noteStop ;
+    private boolean playMode ;
+    private boolean metronomeOn ;
     private ArrayList<Boolean> NOTE_ON = new ArrayList<>();
 
     // cX is the distance from event.getX() and the first barline
@@ -124,6 +124,32 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     public PlayPanel(Context context, InputStream is, MidiDriver m) {
         super(context);
+
+
+
+        sh = Constants.SCREEN_HEIGHT;
+        sw = Constants.SCREEN_WIDTH;
+        lineGap = (sh / 4) / 4;
+        barGap = sw/2;
+        noteGap = 4;
+        baseY = (sh/2) + 2*lineGap;
+        barStartX = sw/6;
+        barLength = 4*sw/6;
+
+        over = false;
+        stop = false;
+        rew = false;
+        scrollable = false;
+        movable = false;
+        start = false;
+        started = false;
+        playing = false;
+        noteStop = false;
+        playMode = false;
+        metronomeOn = false;
+
+
+
 
         this.midi = m;
 
@@ -326,7 +352,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         // x_component of the last barline's position
         lastBarLinePos = barLineManager.getBarLines().get(0).startX;
 
-        if (!over && playing) {
+        if (!over && playing) { //playing means play button is pressed
            // Log.i(TAG, "Playing!!!");
             //sending the midi event to play the notes
             noteNum = noteToPlay.getNoteNum();

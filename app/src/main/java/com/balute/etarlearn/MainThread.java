@@ -23,18 +23,18 @@ public class MainThread {
     private GamePanel gamePanel;
     private EditPanel editPanel;
     private PitchPanel pitchPanel;
-    private boolean running = false;
+    private boolean running ;
     private boolean metronomeOn;
     private int beat;
     private int tempo;
     public  Canvas canvas;
     private MidiDriver midi;
 
-    private ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+    private ScheduledExecutorService scheduler ;
     private ScheduledFuture scheduledFuture;
 
-    private long tick = 0;
-    private int count = 1;
+    private long tick;
+    private int count;
 
     public void setRunning(boolean running) {
         this.running = running;
@@ -60,6 +60,14 @@ public class MainThread {
         this.editPanel = editPanel;
         this.pitchPanel = pitchPanel;
         this.midi = midi;
+
+        tick = 0;
+        count = 1;
+        running = false;
+
+        scheduler = Executors.newScheduledThreadPool(1);
+
+
 
     }
 
