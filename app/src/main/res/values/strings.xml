@@ -34,13 +34,17 @@
     </string-array>
 
     <string-array name="song_names">
-        <item> Lesson 55 </item>
-        <item> metronome-test </item>
-        <item> test 5 </item>
-        <item> test100 </item>
-        <item> this </item>
-        <item> twinkle </item>
-        <item> test 3 </item>
+        <item>twinkle</item>
+        <item>twinkle</item>
+        <item>xmltest</item>
+        <item>tamrin2</item>
+        <item>tamrin3</item>
+        <item>tamrin4</item>
+        <item>jazebehMajorSimplest</item>
+        <item>jazebehMajorSimplest2</item>
+        <item>jazebehMajorIntermediate</item>
+        <item>jazebehMajorAdvanced</item>
+        <item>twinkle</item>
     </string-array>
 
     <string-array name="instrument_names">
