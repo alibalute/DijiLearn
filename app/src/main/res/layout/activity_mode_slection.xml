@@ -4,83 +4,79 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context="com.balute.etarlearn.ModeSelection">
+    tools:context="com.balute.etarlearn.ModeSelection"
+    tools:layout_editor_absoluteY="73dp">
 
     <TextView
         android:id="@+id/songName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="16dp"
+        android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
+        android:enabled="false"
+        android:padding="8dp"
         android:text="TextView"
         android:textSize="36sp"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginStart="16dp"
-        android:padding="8dp"/>
+        android:visibility="invisible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <Button
         android:id="@+id/edit"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:layout_marginRight="16dp"
-        android:text="Edit"
+        android:layout_height="103dp"
+        android:layout_marginStart="28dp"
         android:background="@drawable/roundedbutton"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        android:layout_marginEnd="16dp" />
+        android:text="Edit"
+        app:layout_constraintBaseline_toBaselineOf="@+id/practice"
+        app:layout_constraintStart_toEndOf="@+id/practice" />
 
     <Button
         android:id="@+id/practice"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="practice"
+        android:layout_height="108dp"
+        android:layout_marginStart="22dp"
         android:background="@drawable/roundedbutton"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintRight_toLeftOf="@+id/edit"
-        android:layout_marginRight="8dp"
-        android:padding="8dp"/>
+        android:padding="8dp"
+        android:text="Play"
+        app:layout_constraintBaseline_toBaselineOf="@+id/playForMe"
+        app:layout_constraintStart_toEndOf="@+id/playForMe" />
 
     <Button
         android:id="@+id/playForMe"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="play for me!"
+        android:layout_height="113dp"
+        android:layout_marginStart="31dp"
         android:background="@drawable/roundedbutton"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintRight_toLeftOf="@+id/practice"
-        android:layout_marginRight="8dp"
-        android:padding="8dp"/>
+        android:padding="8dp"
+        android:text="Listen"
+        app:layout_constraintStart_toEndOf="@+id/pitchPanel"
+        app:layout_constraintTop_toBottomOf="@+id/songSelection" />
 
     <Button
         android:id="@+id/songSelection"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="16dp"
-        android:text="Select another song"
-        android:background="@drawable/roundedbutton"
-        app:layout_constraintLeft_toLeftOf="parent"
-        android:layout_marginTop="8dp"
-        app:layout_constraintTop_toBottomOf="@+id/songName"
-        android:layout_marginRight="8dp"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         android:layout_marginStart="16dp"
-        android:layout_marginEnd="8dp"
-        android:padding="8dp"/>
+        android:layout_marginTop="8dp"
+        android:background="@drawable/roundedbutton"
+        android:enabled="false"
+        android:padding="8dp"
+        android:text="Select another song"
+        android:visibility="invisible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/songName" />
 
     <Button
         android:id="@+id/pitchPanel"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="SIng it "
+        android:layout_height="103dp"
+        android:layout_marginEnd="40dp"
         android:background="@drawable/roundedbutton"
+        android:padding="8dp"
+        android:text="Sing "
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintRight_toLeftOf="@+id/playForMe"
-        android:layout_marginRight="8dp"
-        android:padding="8dp"/>
+        app:layout_constraintEnd_toEndOf="@+id/songSelection"
+        app:layout_constraintTop_toBottomOf="@+id/songSelection"
+        app:layout_constraintVertical_bias="0.0" />
 </android.support.constraint.ConstraintLayout>

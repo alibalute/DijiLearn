@@ -27,7 +27,7 @@ public class MainThread {
     private boolean metronomeOn;
     private int beat;
     private int tempo;
-    public static Canvas canvas;
+    public  Canvas canvas;
     private MidiDriver midi;
 
     private ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);

@@ -33,14 +33,14 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     private Rect r = new Rect();
 
-    private MainThread thread;
+    public MainThread thread;
 
     // graphics
     private Staves staff;
     private BarLineManager barLineManager;
     private Cursor cursor;
     private Ledger ledger;
-    private NoteManager noteManager;
+    public NoteManager noteManager;
 
     private Metronome metronome;
 
@@ -596,4 +596,67 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         }
     }
     public Cursor getCursor(){return cursor;}
+    public void populateAndReset(InputStream is){
+
+        noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
+        barLineManager = new BarLineManager(barGap, lineGap, (sh/2) - 2*lineGap, Color.BLACK);
+        cursor = new Cursor(sw/3, 0, sw/3, sh, 0,Color.GREEN);
+        cursorPos = cursor.getCursor().startX;
+        ledger = new Ledger(cursorPos , baseY , lineGap);
+        //barNum,length,noteHeight,color,baseY,lineGap,barGap
+
+
+        scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
+
+        noteToPlayIndex = noteManager.getNotesSize() - 1;
+        noteToPlay = noteManager.getNote(noteToPlayIndex);
+
+
+
+        barLineManager.updateX(cursorPos + barGap);
+        //noteManager.updateX(cursorPos + barGap);
+
+        scrollLeft = barStartX;
+        totalMeasure = noteManager.getTotalMeasures();
+        scoreLength = totalMeasure * barGap;
+        scrollLength = ((sw-barStartX-16) * barLength) / scoreLength;
+
+        // initializing the array of flags to zero. No notes are played
+        notesPlayed = new ArrayList<>();
+        for (int i = 0; i < noteManager.getNotesSize(); i++) {
+            notesPlayed.add(0);
+        }
+
+
+
+        backup = new ArrayList<>();
+        for (int i = 0; i < noteManager.getNotesSize(); i++) {
+            backup.add(i, noteManager.getNote(i));
+        }
+
+        //populate the noteNum map
+        notesNum.put("C", 0);
+        notesNum.put("C#", 1);
+        notesNum.put("D", 2);
+        notesNum.put("D#", 3);
+        notesNum.put("E", 4);
+        notesNum.put("F", 5);
+        notesNum.put("F#", 6);
+        notesNum.put("G", 7);
+        notesNum.put("G#", 8);
+        notesNum.put("A", 9);
+        notesNum.put("A#", 10);
+        notesNum.put("B", 11);
+
+        playedNoteRect = new RectF(cursorPos, baseY-6*lineGap, cursorPos+barGap/4, baseY-5*lineGap);
+
+        playedNotes = new ArrayList<>();
+
+        fifths = noteManager.getFifths();
+
+        reset();
+        setFocusable(true);
+
+
+    }
 }

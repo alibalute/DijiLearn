@@ -106,7 +106,7 @@ public class NoteManager {
         this.barGap = barGap;
         this.noteGap = noteGap;
 
-        notes = new ArrayList<>();
+       // notes = new ArrayList<>();
 
         populateNotes(is);
     }
@@ -114,6 +114,8 @@ public class NoteManager {
     // parsing the xml file (the inputStream) and adding the notes data to the notes array
     public void populateNotes(InputStream is) {
         int currX = Constants.SCREEN_WIDTH;
+
+        notes = new ArrayList<>();
 
 
         try {
@@ -332,7 +334,7 @@ public class NoteManager {
         paint.setTextAlign(Paint.Align.LEFT);
         timeSigWidth = paint.measureText("4")+left;
 
-        canvas.drawText(String.valueOf(beatType), left, baseY, paint);//time signature b0ttom
+       canvas.drawText(String.valueOf(beatType), left, baseY, paint);//time signature b0ttom
         canvas.drawText(String.valueOf(beats), left, baseY-(2*lineGap), paint);//time signature top
 
         for (Notes n : notes) {

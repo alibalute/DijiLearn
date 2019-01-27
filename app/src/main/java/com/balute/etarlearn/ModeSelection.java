@@ -51,7 +51,7 @@ public class ModeSelection extends AppCompatActivity {
                 Intent intent1 = new Intent(ModeSelection.this, MainActivity.class);
                 intent1.putExtra("tab", 1);
                 startActivity(intent1);
-                finish();
+
             }
         });
 
@@ -62,7 +62,7 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "play mode");
                 startActivity(playIntent);
-                finish();
+
             }
         });
 
@@ -73,7 +73,7 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "edit mode");
                 startActivity(playIntent);
-                finish();
+
             }
         });
 
@@ -84,7 +84,7 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "game mode");
                 startActivity(playIntent);
-                finish();
+
             }
         });
 
@@ -95,7 +95,7 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "pitch mode");
                 startActivity(playIntent);
-                finish();
+
             }
         });
     }

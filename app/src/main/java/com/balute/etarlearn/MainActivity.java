@@ -68,6 +68,11 @@ public class MainActivity extends AppCompatActivity implements CallBack {
             }
         }
 
+        Intent playIntent = new Intent(this, ModeSelection.class);
+        playIntent.putExtra("song", "twinkle");
+        startActivity(playIntent);
+        finish();
+
 
       //  FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
       //  fab.setOnClickListener(new View.OnClickListener() {

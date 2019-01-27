@@ -22,12 +22,15 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ListView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.SeekBar;
 import android.widget.Spinner;
 import android.widget.Switch;
@@ -100,6 +103,13 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
     private InputStream is;
     private AudioDispatcher dispatcher;
+
+    private Spinner spinLessons;
+    private TextView lessonsText;
+
+    private RadioGroup radioGroup;
+
+    private static String modeName;
 
 
     public static Typeface type;
@@ -222,6 +232,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 String mode = intent.getExtras().getString("mode");
                 if (mode != null) {
                     switch (mode) {
+
                         case "play mode":
                             playPanel = new PlayPanel(this, is, midi);
                             setContentView(playPanel);
@@ -238,9 +249,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                             gameMode = true;
                             break;
                         case "pitch mode":
-                            pitchPanel = new PitchPanel(this, is, midi);
-                            setContentView(pitchPanel);
-                            pitchMode = true;
+                           pitchPanel = new PitchPanel(this, is, midi);
+                          setContentView(pitchPanel);
+                           pitchMode = true;
                             break;
                     }
                 } else {
@@ -252,10 +263,10 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             //XMLWriter(NoteManager.getNotes(), fos);
 
            // System.out.println(fos);
-            ViewGroup.LayoutParams lp =
-                    new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+           ViewGroup.LayoutParams lp =
+                   new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
             View secondLayerView = LayoutInflater.from(this).inflate(R.layout.activity_play, null, false);
-            addContentView(secondLayerView, lp);
+         addContentView(secondLayerView, lp);
 
             //drawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
            // drawerLayout.bringToFront();
@@ -276,6 +287,109 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
         } catch(IOException e) {e.printStackTrace();}
 
+
+        //load list of lessons in the spinner
+        spinLessons = (Spinner) findViewById(R.id.spinLessons);
+        ArrayAdapter<CharSequence> lessonsAdapter = ArrayAdapter.createFromResource(this,
+                R.array.song_names, android.R.layout.simple_spinner_item);
+        // Drop down layout style - list view with radio button
+        lessonsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // attaching data adapter to spinner
+        spinLessons.setAdapter(lessonsAdapter);
+
+        //set the default value for the lessons spinner
+        spinLessons.setSelection(7); //this.xml
+
+        spinLessons.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String songName = parent.getItemAtPosition(position).toString();
+                try {
+                    //
+                    is.close();
+
+                    is = getAssets().open(songName + ".xml");
+
+
+                    if(playPanel != null) {
+                        playPanel.populateAndReset(is);
+                        playPanel.noteManager.draw(playPanel.thread.canvas);
+                    }
+                    if(pitchPanel != null) {
+                        pitchPanel.populateAndReset(is);
+                        pitchPanel.noteManager.draw(pitchPanel.thread.canvas);
+                    }
+
+
+                }catch(IOException e) {e.printStackTrace();}
+
+
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+/*
+        radioGroup = (RadioGroup)findViewById(R.id.modeRadiogroup );
+        radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener()
+        {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+
+                RadioButton rb=(RadioButton)findViewById(checkedId);
+                Toast.makeText(getApplicationContext(), rb.getText(), Toast.LENGTH_SHORT).show();
+                Log.d(TAG, "index: " + rb.getText().toString());
+
+
+
+                switch( rb.getText().toString()) {
+                    case "Acoustic" :
+                        Log.d(TAG, "index: " + "acoustic");
+                        modeName = "pitch mode";
+                        //pitchPanel = new PitchPanel(getParent(), is, midi);
+                        // setContentView(pitchPanel);
+                        // System.out.println("acoustic mode");
+
+                        break;
+                    case "MIDI" :
+                        Log.d(TAG, "index: " + "midi");
+                        modeName = "play mode";
+
+                        // playPanel = new PlayPanel(getParent(), is, midi);
+                        //setContentView(playPanel);
+                       // playMode = true;
+                        // System.out.println("MIDI mode");
+
+                        break;
+                    case "Tap":
+                        Log.d(TAG, "index: " + "tap");
+                        modeName = "game mode";
+
+                        // gamePanel = new GamePanel(getParent(), is, midi);
+                        //  setContentView(gamePanel);
+                        // gameMode = true;
+                        // System.out.println("Tap mode");
+
+                        break;
+                    case "Edit" :
+                        Log.d(TAG, "index: " + "edit");
+                        modeName = "edit mode";
+
+                        //  editPanel = new EditPanel(getParent(), is, midi);
+                        // setContentView(editPanel);
+                        // System.out.println("Edit mode");
+
+
+                        break;
+                }
+
+
+                // Add logic here
+
+            }
+        });
+*/
         int sampleRate = getValidSampleRates();
         int bufferSize = 7168;
         int bufferOverLap = 0;
@@ -313,39 +427,32 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         note = (TextView) findViewById(R.id.note);
        // pitchText.setText("play");
        // noteText.setText("note");
-/*
+
         if (pitchMode) {
             pitchText.setVisibility(View.INVISIBLE);
             noteText.setVisibility(View.INVISIBLE);
             pitch.setVisibility(View.INVISIBLE);
             note.setVisibility(View.INVISIBLE);
         }
-*/
+
         play = (ImageButton) findViewById(R.id.playButton);
         pause = (ImageButton) findViewById(R.id.pauseButton);
         rew = (ImageButton) findViewById(R.id.rewButton);
 
 
-        /*if (!playMode) {
+        if (!playMode) {
             play.setVisibility(View.INVISIBLE);
             pause.setVisibility(View.INVISIBLE);
             rew.setVisibility(View.INVISIBLE);
 
-        }*/
+        }
 
         play.setOnClickListener(new ImageButton.OnClickListener() {
 
             @Override
             public void onClick(View view) {
-                if(playMode)
+
                     playPanel.startPlaying();
-                else if(gameMode)
-                    gamePanel.startPlaying();
-                else if(pitchMode)
-                    pitchPanel.startPlaying();
-                else if(editMode)
-                    editPanel.startPlaying();
-                else;
 
             }
         });
@@ -354,15 +461,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
             @Override
             public void onClick(View view) {
-                if (playMode)
-                    playPanel.pausePlaying();
-                else if (gameMode)
-                    gamePanel.pausePlaying();
-                else if (pitchMode)
-                    pitchPanel.pausePlaying();
-                else if (editMode)
-                    editPanel.pausePlaying();
-                else ;
+
+                playPanel.pausePlaying();
+
             }
 
         });
@@ -371,19 +472,13 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
             @Override
             public void onClick(View view) {
-                if (playMode)
-                    playPanel.reset();
-                else if (gameMode)
-                    gamePanel.reset();
-                else if (pitchMode)
-                    pitchPanel.reset();
-                else if (editMode)
-                    editPanel.reset();
-                else ;
+
+                playPanel.reset();
+
             }
         });
 
-
+/*
         modeSelect = (Button) findViewById(R.id.modeSelect);
 
         modeSelect.setOnClickListener(new Button.OnClickListener(){
@@ -400,7 +495,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 finish();
             }
         });
-
+*/
         metronomeSwitch = (Switch) findViewById(R.id.metronome);
         metronomeSwitch.setChecked(false);
 
@@ -409,18 +504,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
 
-                if (playMode) {
-                    playPanel.turnOnMetronome(isChecked);
-                }
-                else if (gameMode) {
-                    gamePanel.turnOnMetronome(isChecked);
-                }
-                else if (editMode) {
-                    editPanel.turnOnMetronome(isChecked);
-                }
-                else if(pitchMode)
-                    pitchPanel.turnOnMetronome(isChecked);
-                else;
+                playPanel.turnOnMetronome(isChecked);
+
 
                 /* metronomeOn = isChecked;
                 if (isChecked) {
@@ -462,19 +547,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 progress = p+10;
                 tempo = progress*NoteManager.getTempo()/100;
 
-                if (playMode) {
-                    playPanel.setMetronomeTempo(tempo);
-                }
-                else if (gameMode) {
-                    gamePanel.setMetronomeTempo(tempo);
-                }
-                else if (pitchMode) {
-                    pitchPanel.setMetronomeTempo(tempo);
-                }
-                else if (editMode) {
-                    editPanel.setMetronomeTempo(tempo);
-                }
-                else;
+
+                playPanel.setMetronomeTempo(tempo);
+
 
                 tempoValue.setText(String.valueOf(tempo));
             }
@@ -574,15 +649,10 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
             //System.out.println( "baseY =" + baseY + "pitch hz = " +  pitchInHz + "pitch height = " + pitchHeight);
 
-            if(playMode)
-                playPanel.getCursor().setCircleY((float)pitchHeight);
-            else if (pitchMode)
-                pitchPanel.getCursor().setCircleY((float)pitchHeight);
-            else if(gameMode)
-                gamePanel.getCursor().setCircleY((float)pitchHeight);
-            else if (editMode)
-                editPanel.getCursor().setCircleY((float)pitchHeight);
-            else;
+        if(pitchPanel != null)
+
+            pitchPanel.getCursor().setCircleY((float)pitchHeight);
+
 
 
 
@@ -795,6 +865,11 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     @Override
     public void onMidiStart() {
         sendMidi(0xc0, 6);
+    }
+
+    public static  String  getModeName()
+    {
+        return modeName;
     }
 
 

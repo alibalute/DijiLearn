@@ -151,7 +151,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         startTime = System.currentTimeMillis();
         initTime = System.nanoTime();
 
-        thread = new MainThread(getHolder(), null, this, null, null, midi);
+        thread = new MainThread(getHolder(), null, this, null, null,  midi);
 
 
         // graphics
@@ -268,7 +268,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     @Override
     public void surfaceCreated(SurfaceHolder holder) {
-        thread = new MainThread(getHolder(), null, this, null, null, midi);
+        thread = new MainThread(getHolder(), null, this, null, null,  midi);
 
         thread.setRunning(true);
         thread.start();
