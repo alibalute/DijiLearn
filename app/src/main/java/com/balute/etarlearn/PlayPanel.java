@@ -632,7 +632,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
 
 
-        scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
+        scrollBar = new ScrollBar(barStartX, lineGap/2,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);

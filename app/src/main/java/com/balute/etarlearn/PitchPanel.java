@@ -511,10 +511,11 @@ if (playing && !over) {
         String[] tooLatee = {"too late!"};
 
 
-        scrollBar.draw(canvas);
+       scrollBar.draw(canvas);
         staff.draw(canvas);
         barLineManager.draw(canvas);
         cursor.draw(canvas);
+        ledger.draw(canvas);
         noteManager.draw(canvas);
 
         canvas.drawRect(playedNoteRect, rect);
@@ -774,6 +775,8 @@ if (playing && !over) {
         }
     }
 
+
+
     public Cursor getCursor() {
         return cursor;
     }
@@ -788,7 +791,7 @@ if (playing && !over) {
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
 
 
-        scrollBar = new ScrollBar(barStartX, lineGap, barStartX + barLength, 2 * lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
+        scrollBar = new ScrollBar(barStartX, lineGap/2, barStartX + barLength, 2 * lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);

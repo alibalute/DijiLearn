@@ -34,16 +34,10 @@
     </string-array>
 
     <string-array name="song_names">
-        <item>twinkle</item>
-        <item>twinkle</item>
-        <item>xmltest</item>
-        <item>tamrin2</item>
-        <item>tamrin3</item>
-        <item>tamrin4</item>
-        <item>jazebehMajorSimplest</item>
+
+
+
         <item>jazebehMajorSimplest2</item>
-        <item>jazebehMajorIntermediate</item>
-        <item>jazebehMajorAdvanced</item>
         <item>twinkle</item>
     </string-array>
 

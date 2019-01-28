@@ -76,6 +76,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private TextView tempoValue;
     private Button save;
     private Button modeSelect;
+    private Button backButton;
     private ImageButton play;
     private ImageButton pause;
     private ImageButton rew;
@@ -298,7 +299,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         spinLessons.setAdapter(lessonsAdapter);
 
         //set the default value for the lessons spinner
-        spinLessons.setSelection(7); //this.xml
+        spinLessons.setSelection(0); //this.xml
 
         spinLessons.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -319,6 +320,15 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                         pitchPanel.populateAndReset(is);
                         pitchPanel.noteManager.draw(pitchPanel.thread.canvas);
                     }
+                    if(gamePanel != null) {
+                        gamePanel.populateAndReset(is);
+                        gamePanel.noteManager.draw(gamePanel.thread.canvas);
+                    }
+                    if(editPanel != null) {
+                        editPanel.populateAndReset(is);
+                        editPanel.noteManager.draw(editPanel.thread.canvas);
+                    }
+
 
 
                 }catch(IOException e) {e.printStackTrace();}
@@ -452,7 +462,20 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             @Override
             public void onClick(View view) {
 
+                if(playPanel != null) {
                     playPanel.startPlaying();
+                }
+                if(pitchPanel != null) {
+                    pitchPanel.startPlaying();
+                }
+                if(gamePanel != null) {
+                    gamePanel.startPlaying();
+
+                }
+                if(editPanel != null) {
+                    editPanel.startPlaying();
+                }
+
 
             }
         });
@@ -462,7 +485,21 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             @Override
             public void onClick(View view) {
 
-                playPanel.pausePlaying();
+
+                if(playPanel != null) {
+                    playPanel.pausePlaying();
+                }
+                if(pitchPanel != null) {
+                    pitchPanel.pausePlaying();
+                }
+                if(gamePanel != null) {
+                    gamePanel.pausePlaying();
+
+                }
+                if(editPanel != null) {
+                    editPanel.pausePlaying();
+                }
+
 
             }
 
@@ -473,10 +510,43 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             @Override
             public void onClick(View view) {
 
-                playPanel.reset();
+
+
+                if(playPanel != null) {
+                    playPanel.reset();
+                }
+                if(pitchPanel != null) {
+                    pitchPanel.reset();
+                }
+                if(gamePanel != null) {
+                    gamePanel.reset();
+
+                }
+                if(editPanel != null) {
+                    editPanel.reset();
+                }
+
+
 
             }
         });
+
+        backButton = (Button)findViewById(R.id.backButton);
+        backButton.setOnClickListener(new Button.OnClickListener(){
+
+            @Override
+            public void onClick(View view) {
+                playMode = false;
+                gameMode = false;
+                pitchMode = false;
+                editMode = false;
+                Intent intent = new Intent(PLayActivity.this, ModeSelection.class);
+                intent.putExtra("song", songName);
+                startActivity(intent);
+
+            }
+        });
+
 
 /*
         modeSelect = (Button) findViewById(R.id.modeSelect);
@@ -504,7 +574,22 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             @Override
             public void onCheckedChanged(CompoundButton compoundButton, boolean isChecked) {
 
-                playPanel.turnOnMetronome(isChecked);
+
+
+                if(playPanel != null) {
+                    playPanel.turnOnMetronome(isChecked);
+                }
+                if(pitchPanel != null) {
+                    pitchPanel.turnOnMetronome(isChecked);
+                }
+                if(gamePanel != null) {
+                    gamePanel.turnOnMetronome(isChecked);
+
+                }
+                if(editPanel != null) {
+                    editPanel.turnOnMetronome(isChecked);
+                }
+
 
 
                 /* metronomeOn = isChecked;
@@ -548,7 +633,24 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 tempo = progress*NoteManager.getTempo()/100;
 
 
-                playPanel.setMetronomeTempo(tempo);
+
+
+                if(playPanel != null) {
+                    playPanel.setMetronomeTempo(tempo);
+
+                }
+                if(pitchPanel != null) {
+                    pitchPanel.setMetronomeTempo(tempo);
+
+                }
+                if(gamePanel != null) {
+                    gamePanel.setMetronomeTempo(tempo);
+
+                }
+                if(editPanel != null) {
+                    editPanel.setMetronomeTempo(tempo);
+
+                }
 
 
                 tempoValue.setText(String.valueOf(tempo));

@@ -36,24 +36,15 @@ public class ModeSelection extends AppCompatActivity {
             xml = null;
         }
 
-        TextView songNameText = (TextView) findViewById(R.id.songName);
-        Button songSelect = (Button) findViewById(R.id.songSelection);
+
+
         Button play = (Button) findViewById(R.id.playForMe);
         Button game = (Button) findViewById(R.id.practice);
         Button edit = (Button) findViewById(R.id.edit);
         Button pitch = (Button) findViewById(R.id.pitchPanel);
+        Button exitButton = (Button) findViewById(R.id.exitButton);
 
-        songNameText.setText(songName);
-        
-        songSelect.setOnClickListener(new Button.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent1 = new Intent(ModeSelection.this, MainActivity.class);
-                intent1.putExtra("tab", 1);
-                startActivity(intent1);
 
-            }
-        });
 
         play.setOnClickListener(new Button.OnClickListener() {
             @Override
@@ -87,7 +78,13 @@ public class ModeSelection extends AppCompatActivity {
 
             }
         });
+        exitButton.setOnClickListener(new Button.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
 
+            }
+        });
         pitch.setOnClickListener(new Button.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -98,5 +95,10 @@ public class ModeSelection extends AppCompatActivity {
 
             }
         });
+    }
+
+    public void onPause(){
+
+        super.onPause();
     }
 }
