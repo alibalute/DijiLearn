@@ -25,6 +25,7 @@
         android:layout_alignParentStart="true"
         android:layout_alignParentLeft="true"
         android:layout_alignParentTop="true"
+        android:layout_marginStart="16dp"
         android:paddingLeft="4dp"
         android:text="Tempo:"
         app:layout_constraintBottom_toTopOf="@+id/tempoChanger"
@@ -50,18 +51,18 @@
         android:id="@+id/tempoChanger"
         style="@android:style/Widget.SeekBar"
         android:layout_width="231dp"
-        android:layout_height="wrap_content"
+        android:layout_height="28dp"
         android:layout_below="@+id/tempo"
         android:layout_alignParentStart="true"
         android:layout_alignParentLeft="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="112dp"
         android:max="250"
         android:paddingLeft="4dp"
         android:paddingRight="4dp"
         android:progress="60"
-        app:layout_constraintEnd_toStartOf="@+id/spinLessons"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/metronome"
-        app:layout_constraintTop_toTopOf="@+id/metronome"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         tools:layout_constraintLeft_creator="1"
         tools:layout_constraintTop_creator="1" />
 
@@ -69,22 +70,18 @@
     <Switch
         android:id="@+id/metronome"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/fragment"
+        android:layout_height="28dp"
+        android:layout_below="@+id/btMidiFragment"
         android:layout_alignStart="@+id/tempo"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="250dp"
+        android:layout_marginStart="16dp"
         android:background="@android:color/holo_orange_light"
+        android:enabled="false"
         android:splitTrack="false"
         android:switchTextAppearance="@style/TextAppearance.AppCompat.Body1"
-        android:text="METRONOME"
         android:textAppearance="@style/TextAppearance.AppCompat"
         android:visibility="visible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/tempoChanger"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/tempo"
+        app:layout_constraintStart_toStartOf="@+id/tempoChanger"
         tools:layout_constraintLeft_creator="1"
         tools:layout_constraintTop_creator="1" />
 
@@ -146,7 +143,7 @@
         app:layout_constraintVertical_bias="0.0" />
 
     <FrameLayout
-        android:id="@+id/fragment"
+        android:id="@+id/btMidiFragment"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginRight="16dp"
@@ -197,7 +194,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="8dp"
         android:text="note:"
         android:textSize="18sp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -210,6 +207,7 @@
         android:layout_height="wrap_content"
         android:text="Click to Pick a Lesson"
         app:layout_constraintBottom_toTopOf="@+id/spinLessons"
+        app:layout_constraintEnd_toEndOf="@+id/spinLessons"
         app:layout_constraintStart_toStartOf="@+id/spinLessons" />
 
     <Spinner
@@ -218,23 +216,46 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical|left"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
         android:dropDownWidth="match_parent"
         android:padding="5dp"
-        app:layout_constraintBottom_toBottomOf="@+id/tempoChanger"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/tempoChanger"
-        app:layout_constraintTop_toTopOf="@+id/tempoChanger" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/backButton" />
 
     <Button
         android:id="@+id/backButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="28dp"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="8dp"
         android:text="Back"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/connectButton"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:layout_marginTop="8dp"
+        android:background="@android:color/holo_orange_light"
+        android:enabled="false"
+        android:text="Connect"
+        app:layout_constraintBottom_toTopOf="@+id/textView4"
+        app:layout_constraintStart_toStartOf="@+id/metronome"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Metronome"
+        app:layout_constraintBottom_toTopOf="@+id/metronome"
+        app:layout_constraintStart_toStartOf="@+id/metronome" />
 
 </android.support.constraint.ConstraintLayout>
 

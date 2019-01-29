@@ -112,6 +112,8 @@ public class BlutoothMidiFragment extends Fragment {
         super.onDestroy();
         if (mMidiService != null) {
             mMidiService.stop();
+            //mMidiService = null; //tried this to disconnect from the device, it didnt work
+
         }
     }
 
@@ -135,7 +137,7 @@ public class BlutoothMidiFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view =  inflater.inflate(R.layout.fragment_bluetooth_midi, container, false);
-
+/*///////*this connect button got moved to play activity
         connect = (Button) view.findViewById(R.id.connect);
         connect.setOnClickListener(new Button.OnClickListener() {
 
@@ -146,6 +148,7 @@ public class BlutoothMidiFragment extends Fragment {
                 startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_INSECURE);
             }
         });
+*//////////
         return view;
     }
 

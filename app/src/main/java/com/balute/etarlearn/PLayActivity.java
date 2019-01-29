@@ -51,14 +51,25 @@ import be.tarsos.dsp.pitch.PitchDetectionHandler;
 import be.tarsos.dsp.pitch.PitchDetectionResult;
 import be.tarsos.dsp.pitch.PitchProcessor;
 
+
+
 public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiStartListener, NoteCallBack, MessageCallBack{
 
     protected MidiDriver midi;
 
     private String TAG = "Play Activity";
 
+    // Intent request codes
+    private static final int REQUEST_CONNECT_DEVICE_SECURE = 1;
+    private static final int REQUEST_CONNECT_DEVICE_INSECURE = 2;
+    private static final int REQUEST_ENABLE_BT = 3;
+
+    BlutoothMidiFragment btMidiFragment;
+
     int count = 1;
     final int beats = NoteManager.beats;
+
+    String mode;
 
     private PlayPanel playPanel;
     private GamePanel gamePanel;
@@ -77,6 +88,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private Button save;
     private Button modeSelect;
     private Button backButton;
+    private Button connectButton;
+
     private ImageButton play;
     private ImageButton pause;
     private ImageButton rew;
@@ -230,26 +243,32 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                     Toast.makeText(this, "could not find the xml file", Toast.LENGTH_LONG).show();
                 }
 
-                String mode = intent.getExtras().getString("mode");
+                mode = intent.getExtras().getString("mode");
                 if (mode != null) {
                     switch (mode) {
 
                         case "play mode":
+
+
+
                             playPanel = new PlayPanel(this, is, midi);
                             setContentView(playPanel);
                             playMode = true;
                             break;
                         case "edit mode":
+
                             editPanel = new EditPanel(this, is, midi);
                             setContentView(editPanel);
                             editMode = true;
                             break;
                         case "game mode":
+
                             gamePanel = new GamePanel(this, is, midi);
                             setContentView(gamePanel);
                             gameMode = true;
                             break;
                         case "pitch mode":
+
                            pitchPanel = new PitchPanel(this, is, midi);
                           setContentView(pitchPanel);
                            pitchMode = true;
@@ -281,12 +300,15 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             // BlutoothMidiFragment is created here, which creates the connect button and starts listenint to bluetooth packets
             if (savedInstanceState == null && gameMode) {
                 FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-                BlutoothMidiFragment fragment = new BlutoothMidiFragment();
-                transaction.add(R.id.fragment, fragment);
+                btMidiFragment = new BlutoothMidiFragment(); //connect button is created in this class
+                transaction.add(R.id.btMidiFragment, btMidiFragment);
                 transaction.commit();
             }
 
         } catch(IOException e) {e.printStackTrace();}
+
+
+
 
 
         //load list of lessons in the spinner
@@ -540,12 +562,52 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 gameMode = false;
                 pitchMode = false;
                 editMode = false;
+
                 Intent intent = new Intent(PLayActivity.this, ModeSelection.class);
                 intent.putExtra("song", songName);
                 startActivity(intent);
+                finish(); //this is necessary, not to get back here after pressing exit button of the mode selection activity. also disconnects the BT device when exiting game mode
 
             }
         });
+
+
+
+
+
+        connectButton = (Button)findViewById(R.id.connectButton);
+        connectButton.setOnClickListener(new Button.OnClickListener(){
+
+            @Override
+            public void onClick(View view) {
+
+                Intent serverIntent = new Intent(PLayActivity.this, DeviceListActivity.class);
+                btMidiFragment.startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_INSECURE);
+            }
+        });
+
+        switch(mode)
+        {
+            case "play mode":
+                connectButton.setEnabled(false);
+                connectButton.setVisibility(View.INVISIBLE);
+                break;
+            case "game mode":
+                connectButton.setEnabled(true);
+                connectButton.setVisibility(View.VISIBLE);
+
+                break;
+            case "edit mode":
+                connectButton.setEnabled(false);
+                connectButton.setVisibility(View.INVISIBLE);
+
+                break;
+            case "pitch mode":
+                connectButton.setEnabled(false);
+                connectButton.setVisibility(View.INVISIBLE);
+
+                break;
+        }
 
 
 /*
@@ -938,8 +1000,11 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
         if (midi != null)
             midi.stop();
-        if (dispatcher != null)
+        if (dispatcher != null) {
             dispatcher.stop();
+            dispatcher = null;
+        }
+
 
     }
 

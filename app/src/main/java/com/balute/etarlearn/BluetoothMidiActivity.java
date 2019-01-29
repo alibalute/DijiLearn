@@ -16,8 +16,8 @@ public class BluetoothMidiActivity extends AppCompatActivity implements MessageC
 
         if (savedInstanceState == null) {
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
-            BlutoothMidiFragment fragment = new BlutoothMidiFragment();
-            transaction.replace(R.id.fragment, fragment);
+            BlutoothMidiFragment btMidiFragment = new BlutoothMidiFragment();
+            transaction.replace(R.id.btMidiFragment, btMidiFragment);
             transaction.commit();
         }
 
