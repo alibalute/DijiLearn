@@ -411,18 +411,25 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
         // x_component of the last barline's position
         lastBarLinePos = barLineManager.getBarLines().get(0).startX;
 
-        // updates the current note
-        if (noteToPlay.getRectangle() != null && noteToPlay.getRectangle().right <= cursorPos && noteToPlayIndex > 0) {
-            noteToPlayIndex--;
-            noteToPlay = noteManager.getNote(noteToPlayIndex);
-        }
-        // if it is rest
-        if (noteToPlay.getRectangle() == null && noteToPlayIndex > 0) {
-            noteToPlayIndex--;
-            noteToPlay = noteManager.getNote(noteToPlayIndex);
-        }
+
+
+
+                // updates the current note
+
         if (playing && !over) {
             if (start) {
+
+
+                if (noteToPlay.getRectangle() != null && noteToPlay.getRectangle().right <= cursorPos && noteToPlayIndex > 0) {
+                    noteToPlayIndex--;
+                    noteToPlay = noteManager.getNote(noteToPlayIndex);
+                }
+                // if it is rest
+                if (noteToPlay.getRectangle() == null && noteToPlayIndex > 0) {
+                    noteToPlayIndex--;
+                    noteToPlay = noteManager.getNote(noteToPlayIndex);
+                }
+
                 if (!over && !stop && !gameOver) {
                     staff.update();
                     cursor.update();
