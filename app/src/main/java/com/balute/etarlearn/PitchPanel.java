@@ -420,6 +420,9 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             if (start) {
 
 
+
+
+
                 if (noteToPlay.getRectangle() != null && noteToPlay.getRectangle().right <= cursorPos && noteToPlayIndex > 0) {
                     noteToPlayIndex--;
                     noteToPlay = noteManager.getNote(noteToPlayIndex);
