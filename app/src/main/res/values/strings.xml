@@ -23,7 +23,7 @@
     <string name="insecure_connect">Connect a device - Insecure</string>
     <string name="discoverable">Make discoverable</string>
 
-    <string name="app_name">Etar Learn</string>
+    <string name="app_name">eTar Learn - Sing or Play Music Lessons And See How You Are Doing</string>
 
     <string-array name="fingering_colors">
         <item> 1. CYAN</item>
@@ -34,13 +34,10 @@
     </string-array>
 
     <string-array name="song_names">
-
-
-
-
         <item>twinkle</item>
+        <item>Jazebeh1</item>
+        <item>Jazebeh2</item>
     </string-array>
-
     <string-array name="instrument_names">
         <item>  1.  Acoustic Grand Piano</item>
         <item>  2.	Bright Acoustic Piano</item>

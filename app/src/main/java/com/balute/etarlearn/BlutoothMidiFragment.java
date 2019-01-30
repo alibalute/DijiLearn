@@ -267,7 +267,7 @@ public class BlutoothMidiFragment extends Fragment {
                 case Constants.MESSAGE_READ:
                     readBuf = (byte[]) msg.obj;
                     midiEvent = byte2HexStr(readBuf, msg.arg1);
-                    mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
+                    //mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
                     break;
 
                 case Constants.MESSAGE_NOTE_ON:
@@ -288,7 +288,7 @@ public class BlutoothMidiFragment extends Fragment {
 
                     mCallBack.onNOTE_ONRead(noteNumber, vel, stringNum, upDown, startTime);
 
-                    mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
+                    //mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
 
                     break;
 
@@ -306,7 +306,7 @@ public class BlutoothMidiFragment extends Fragment {
                     int elapsedTime = (int) (System.currentTimeMillis() - startTime);
                     mCallBack.onNOTE_OFFRead(elapsedTime, noteNumber);
 
-                    mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
+                   // mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
 
 
                     break;
