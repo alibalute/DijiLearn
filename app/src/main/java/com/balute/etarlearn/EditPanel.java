@@ -192,6 +192,10 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         noteManager.reset();
         barLineManager.reset();
 
+        barLineManager.updateX(cursorPos + barGap);
+        noteManager.updateX(cursorPos + barGap);
+
+
         scrollLeft = barStartX;
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
@@ -323,6 +327,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             staff.draw(canvas);
             barLineManager.draw(canvas);
             cursor.draw(canvas);
+            ledger.draw(canvas);
             noteManager.draw(canvas);
 
     }

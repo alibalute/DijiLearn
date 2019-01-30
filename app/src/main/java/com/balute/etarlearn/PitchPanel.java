@@ -52,17 +52,18 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
     private ArrayList<Notes> backup;
 
     // constants
-    private int sh = Constants.SCREEN_HEIGHT;
-    private int sw = Constants.SCREEN_WIDTH;
-    private int lineGap = (sh / 4) / 4;
-    private int barGap = sw / 2;
-    private int noteGap = 4;
-    private int baseY = (sh / 2) + 2 * lineGap;
+    private int sh ;
+    private int sw ;
+    private int lineGap;
+    private int barGap;
+    private int noteGap;
+    private int baseY ;
+    private float barStartX;
+    private float barLength ;
     private ScrollBar scrollBar;
     private float scrollLeft;
     private float scrollLength;
-    private float barStartX = sw / 6;
-    private float barLength = 4 * sw / 6;
+
     private int totalMeasure;
     private float scoreLength;
 
@@ -147,12 +148,22 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
         this.context = context;
         this.midi = m;
 
+        // constants
+        sh = Constants.SCREEN_HEIGHT;
+        sw = Constants.SCREEN_WIDTH;
+        lineGap = (sh / 4) / 4;
+        barGap = sw / 2;
+        noteGap = 4;
+        baseY = (sh / 2) + 2 * lineGap;
+       barStartX = sw / 6;
+       barLength = 4 * sw / 6;
+
         getHolder().addCallback(this);
 
         startTime = System.currentTimeMillis();
         initTime = System.nanoTime();
 
-        thread = new MainThread(getHolder(), null, null, null, this,  midi);
+        thread = new MainThread(getHolder(), null, null, null, this, midi);
 
         // graphics
         staff = new Staves(0, (sh / 2) - 2 * lineGap, sw, (sh / 2) - 2 * lineGap, lineGap, Color.BLACK);
@@ -226,6 +237,10 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
         noteManager.reset();
         barLineManager.reset();
 
+        barLineManager.updateX(cursorPos + barGap);
+        noteManager.updateX(cursorPos + barGap);
+
+
         scrollLeft = barStartX;
         scrollBar = new ScrollBar(barStartX, lineGap, barStartX + barLength, 2 * lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
@@ -268,7 +283,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
 
     @Override
     public void surfaceCreated(SurfaceHolder holder) {
-        thread = new MainThread(getHolder(), null, null, null, this,  midi);
+        thread = new MainThread(getHolder(), null, null, null, this, midi);
         thread.setRunning(true);
         thread.start();
 
@@ -343,8 +358,8 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
                     reset();
                 }
 
-                if (!start) start = true;
-                if (!playing) playing = true;
+                //if (!start) start = true;
+                // if (!playing) playing = true;
                 break;
 
             case MotionEvent.ACTION_MOVE:
@@ -380,7 +395,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
      * Update
      */
 
-  public void update() {
+    public void update() {
         progress = PLayActivity.getProgress();
         speed = progress * noteManager.getSpeed() / 100; // speed of notes and barlines
 
@@ -406,64 +421,64 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             noteToPlayIndex--;
             noteToPlay = noteManager.getNote(noteToPlayIndex);
         }
-if (playing && !over) {
-    if (start) {
-        if (!over && !stop && !gameOver) {
-            staff.update();
-            cursor.update();
-            scrollBar.update(scrollBarSpeed, startTime, firstBarLinePos);
-            if (lastBarLinePos >= cursorPos) {
-                barLineManager.update(speed, startTime);
-                noteManager.update(speed, startTime);
-                for (Notes n : playedNotes) {
-                    n.update(speed, startTime);
-                }
-            }
-            if (System.currentTimeMillis() - tooTime >= 1000) {
-                wrongNote = onTime = tooLate = tooSoon = false;
-            }
+        if (playing && !over) {
+            if (start) {
+                if (!over && !stop && !gameOver) {
+                    staff.update();
+                    cursor.update();
+                    scrollBar.update(scrollBarSpeed, startTime, firstBarLinePos);
+                    if (lastBarLinePos >= cursorPos) {
+                        barLineManager.update(speed, startTime);
+                        noteManager.update(speed, startTime);
+                        for (Notes n : playedNotes) {
+                            n.update(speed, startTime);
+                        }
+                    }
+                    if (System.currentTimeMillis() - tooTime >= 1000) {
+                        wrongNote = onTime = tooLate = tooSoon = false;
+                    }
 
-            for (int i = 0; i < NOTE_ON.size(); i++) {
-                if (NOTE_ON.get(i)) {
-                    int elapsedTime = (int) (System.currentTimeMillis() - noteOnStartTime.get(i));
-                    float noteLength = speed * elapsedTime;
+                    for (int i = 0; i < NOTE_ON.size(); i++) {
+                        if (NOTE_ON.get(i)) {
+                            int elapsedTime = (int) (System.currentTimeMillis() - noteOnStartTime.get(i));
+                            float noteLength = speed * elapsedTime;
 
-                    if (onTime) score += (elapsedTime * speed) / 10;
+                            if (onTime) score += (elapsedTime * speed) / 10;
 
-                    if (!playedNotes.isEmpty()) {
-                        Notes played = playedNotes.get(i);
-                        RectF playedRect = played.getRectangle();
-                        played.setLength(noteLength);
-                        playedRect.set(playedRect.left, playedRect.top, playedRect.left + noteLength, playedRect.bottom);
+                            if (!playedNotes.isEmpty()) {
+                                Notes played = playedNotes.get(i);
+                                RectF playedRect = played.getRectangle();
+                                played.setLength(noteLength);
+                                playedRect.set(playedRect.left, playedRect.top, playedRect.left + noteLength, playedRect.bottom);
+                            }
+                        }
                     }
                 }
             }
-        }
-    }
-    if (!gameOver) {
-        for (int i = noteManager.getNotesSize() - 1; i >= 0; i -= 1) {
-            Notes n = noteManager.getNote(i);
-            if (n.getRectangle() != null && n.getRectangle().right < cursor.getCursor().startX && notesPlayed.get(i) == 0) {
-                // gameOver = true;
-                gameOverTime = System.currentTimeMillis();
+            if (!gameOver) {
+                for (int i = noteManager.getNotesSize() - 1; i >= 0; i -= 1) {
+                    Notes n = noteManager.getNote(i);
+                    if (n.getRectangle() != null && n.getRectangle().right < cursor.getCursor().startX && notesPlayed.get(i) == 0) {
+                        // gameOver = true;
+                        gameOverTime = System.currentTimeMillis();
+                        if (score > maxScore) maxScore = score;
+                    }
+                }
+            }
+
+
+            // when the song is over
+            // count for max score
+            if (!over && lastBarLinePos <= cursorPos) {
+                over = true;
+                playing = false;
+                overTime = System.currentTimeMillis();
                 if (score > maxScore) maxScore = score;
             }
+
+
+            startTime = System.currentTimeMillis();
         }
-    }
-
-
-    // when the song is over
-    // count for max score
-    if (!over && lastBarLinePos <= cursorPos) {
-        over = true;
-        playing = false;
-        overTime = System.currentTimeMillis();
-        if (score > maxScore) maxScore = score;
-    }
-
-
-    startTime = System.currentTimeMillis();
-}
     }
 
     /**
@@ -511,20 +526,22 @@ if (playing && !over) {
         String[] tooLatee = {"too late!"};
 
 
-       scrollBar.draw(canvas);
+        scrollBar.draw(canvas);
         staff.draw(canvas);
         barLineManager.draw(canvas);
         cursor.draw(canvas);
         ledger.draw(canvas);
         noteManager.draw(canvas);
 
+        /*//This section draws a rectangle at the bottom right of screen and writes the played note in it
         canvas.drawRect(playedNoteRect, rect);
+
         if (playedNoteText != null) {
 
-            rectT.setTextAlign(Paint.Align.LEFT);
+            rectT.setTextAlign(Paint.Align.LEFT); ////////////////why commenting htis cuauses errror??????????????????
 
             canvas.drawText(playedNoteText, playedNoteRect.left, playedNoteRect.bottom, rectT);
-        }
+        }*/
 
         for (Notes n : (ArrayList<Notes>) playedNotes.clone()) {
             // only draws the notes when they are before time signature and key signature
@@ -537,7 +554,7 @@ if (playing && !over) {
         if (gameOver) {
             //drawCenterTexts(canvas, paint, gameOverTexts, System.currentTimeMillis() - gameOverTime >= 2000, 3);
         } else if (over) {
-           // drawCenterTexts(canvas, paint, overTexts, System.currentTimeMillis() - overTime >= 2000, 3);
+            // drawCenterTexts(canvas, paint, overTexts, System.currentTimeMillis() - overTime >= 2000, 3);
         } else if (!start) {
             //drawCenterTexts(canvas, paint, startText, true, 0);
         } else if (tooSoon) {
@@ -763,7 +780,7 @@ if (playing && !over) {
         }
 
         start = true;
-        playing = true;
+
 
     }
 
@@ -776,12 +793,11 @@ if (playing && !over) {
     }
 
 
-
     public Cursor getCursor() {
         return cursor;
     }
 
-    public void populateAndReset(InputStream is){
+    public void populateAndReset(InputStream is) {
 
         noteManager = new NoteManager(lineGap / 2, baseY, lineGap, barGap, noteGap, is);
         barLineManager = new BarLineManager(barGap, lineGap, (sh / 2) - 2 * lineGap, Color.BLACK);
@@ -791,7 +807,7 @@ if (playing && !over) {
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
 
 
-        scrollBar = new ScrollBar(barStartX, lineGap/2, barStartX + barLength, 2 * lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
+        scrollBar = new ScrollBar(barStartX, lineGap / 2, barStartX + barLength, 2 * lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);

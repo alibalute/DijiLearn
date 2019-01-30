@@ -65,6 +65,10 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private int totalMeasure;
     private float scoreLength;
 
+    private long tick;
+    private int count;
+
+
     private int noteNum;
 
     private ArrayList<Integer> notesPlayed; //array of flags for notes if played or not
@@ -149,6 +153,9 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         metronomeOn = false;
 
 
+        tick = 0;
+        count = 1;
+
 
 
         this.midi = m;
@@ -173,12 +180,12 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
-        noteToPlay = noteManager.getNote(noteToPlayIndex);
+        //noteToPlay = noteManager.getNote(noteToPlayIndex);
 
 
 
         barLineManager.updateX(cursorPos + barGap);
-        //noteManager.updateX(cursorPos + barGap);
+        noteManager.updateX(cursorPos + barGap);
 
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();
@@ -353,6 +360,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         lastBarLinePos = barLineManager.getBarLines().get(0).startX;
 
         if (!over && playing) { //playing means play button is pressed
+           // metronome(); ///////this is to test if puting metronome here help sounds played in sync
            // Log.i(TAG, "Playing!!!");
             //sending the midi event to play the notes
             noteNum = noteToPlay.getNoteNum();
@@ -600,6 +608,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     //private boolean beating =
 
     public void startPlaying() {
+
         thread.setBeat(beats);
         setMetronomeTempo(tempo);
         thread.setMetronomeOn(true);
@@ -607,8 +616,9 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         while (thread.getCount() <= beats+1) {
             thread.setMetronomeOn(true);
         }
+        playing = true; // it really matters this line to be after the while loop
         startTime = System.currentTimeMillis();
-        playing = true;
+
         if (!metronomeOn) {
             thread.setMetronomeOn(false);
         }
@@ -684,5 +694,42 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         setFocusable(true);
 
 
+    }
+
+    public void metronome() {
+        /*if (tick == 0) {
+            if (metronomeOn) {
+                if (count % beat == 1) {
+                    sendMidi(0x99, 77, 64);
+                } else {
+                    sendMidi(0x99, 76, 64);
+                }
+            }
+            count++;
+            tick++;
+        } else if (tick >= 600/60 - 1) {
+            tick = 0;
+        } else {
+            tick++;
+        } */
+
+        if (metronomeOn) {
+            if (tick == 0) {
+                if (count % beats == 1) {
+                    sendMidi(0x99, 77, 64);
+                } else {
+                    sendMidi(0x99, 76, 64);
+                }
+                count++;
+                tick++;
+            } else if (tick >= 2000 / tempo - 1) {
+                tick = 0;
+            } else {
+                tick++;
+            }
+        } else {
+            tick = 0;
+            count = 1;
+        }
     }
 }

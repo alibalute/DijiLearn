@@ -53,7 +53,7 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "play mode");
                 startActivity(playIntent);
-                //finish();  //adding finish here, will cause error
+                finish();
 
             }
         });
@@ -65,7 +65,7 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "edit mode");
                 startActivity(playIntent);
-                //finish();  //adding finish here, will cause error
+                finish();
 
             }
         });
@@ -77,17 +77,11 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "game mode");
                 startActivity(playIntent);
-                //finish();  //adding finish here, will cause error
-
-            }
-        });
-        exitButton.setOnClickListener(new Button.OnClickListener() {
-            @Override
-            public void onClick(View view) {
                 finish();
 
             }
         });
+
         pitch.setOnClickListener(new Button.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -95,6 +89,14 @@ public class ModeSelection extends AppCompatActivity {
                 playIntent.putExtra("xml", xml);
                 playIntent.putExtra("mode", "pitch mode");
                 startActivity(playIntent);
+                finish();
+
+            }
+        });
+
+        exitButton.setOnClickListener(new Button.OnClickListener() {
+            @Override
+            public void onClick(View view) {
                 finish();
 
             }

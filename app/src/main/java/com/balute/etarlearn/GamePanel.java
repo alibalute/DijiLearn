@@ -53,17 +53,17 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private ArrayList<Notes> backup;
 
     // constants
-    private int sh = Constants.SCREEN_HEIGHT;
-    private int sw = Constants.SCREEN_WIDTH;
-    private int lineGap = (sh / 4) / 4;
-    private int barGap = sw/2;
-    private int noteGap = 4;
-    private int baseY = (sh/2) + 2*lineGap;
+    private int sh;
+    private int sw ;
+    private int lineGap ;
+    private int barGap ;
+    private int noteGap ;
+    private int baseY ;
     private ScrollBar scrollBar;
     private float scrollLeft;
     private float scrollLength;
-    private float barStartX = sw/6;
-    private float barLength = 4*sw/6;
+    private float barStartX;
+    private float barLength ;
     private int totalMeasure;
     private float scoreLength;
 
@@ -147,6 +147,16 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         this.context = context;
         this.midi = m;
 
+        // constants
+        sh = Constants.SCREEN_HEIGHT;
+        sw = Constants.SCREEN_WIDTH;
+        lineGap = (sh / 4) / 4;
+        barGap = sw/2;
+        noteGap = 4;
+        baseY = (sh/2) + 2*lineGap;
+        barStartX = sw/6;
+        barLength = 4*sw/6;
+
         getHolder().addCallback(this);
 
         startTime = System.currentTimeMillis();
@@ -170,7 +180,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         cursorPos = cursor.getCursor().startX;
 
         barLineManager.updateX(cursorPos + barGap);
-        noteManager.updateX(cursorPos + barGap);
+        //noteManager.updateX(cursorPos + barGap);
 
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();
@@ -226,6 +236,10 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     public void reset() {
         noteManager.reset();
         barLineManager.reset();
+
+        barLineManager.updateX(cursorPos + barGap);
+        noteManager.updateX(cursorPos + barGap);
+
 
         scrollLeft = barStartX;
         scrollBar = new ScrollBar(barStartX, lineGap/2,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
@@ -345,8 +359,8 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                         reset();
                     }
 
-                    if (!start) start = true;
-                    if (!playing) playing = true;
+                    //if (!start) start = true;
+                   // if (!playing) playing = true;
                     break;
 
                 case MotionEvent.ACTION_MOVE:
@@ -382,31 +396,32 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
      * Update
      */
     public void update() {
-        progress = PLayActivity.getProgress();
-        speed = progress*noteManager.getSpeed()/100; // speed of notes and barlines
+        if (!stop) {
+            progress = PLayActivity.getProgress();
+            speed = progress * noteManager.getSpeed() / 100; // speed of notes and barlines
 
-        //barLength/scoreLength = scrollLength/SCREEN_WIDTH
-        // barLength-scrollLength = the distance scrollBar moves
-        // scoreLength-barLength = the distance the notes and barlines move
-        scrollBarSpeed = (barLength-scrollLength)*speed/(scoreLength-barLength); // speed of the scroll bar
+            //barLength/scoreLength = scrollLength/SCREEN_WIDTH
+            // barLength-scrollLength = the distance scrollBar moves
+            // scoreLength-barLength = the distance the notes and barlines move
+            scrollBarSpeed = (barLength - scrollLength) * speed / (scoreLength - barLength); // speed of the scroll bar
 
-        // x_component of first barline's position
-        // the scroll bar starts to move after the first barline passes the left of the scrore bar
-        firstBarLinePos = barLineManager.getBarLines().get(barLineManager.getBarLines().size()-1).startX;
+            // x_component of first barline's position
+            // the scroll bar starts to move after the first barline passes the left of the scrore bar
+            firstBarLinePos = barLineManager.getBarLines().get(barLineManager.getBarLines().size() - 1).startX;
 
-        // x_component of the last barline's position
-        lastBarLinePos = barLineManager.getBarLines().get(0).startX;
+            // x_component of the last barline's position
+            lastBarLinePos = barLineManager.getBarLines().get(0).startX;
 
-        // updates the current note
-        if (noteToPlay.getRectangle() != null && noteToPlay.getRectangle().right <= cursorPos  && noteToPlayIndex>0) {
-            noteToPlayIndex--;
-            noteToPlay = noteManager.getNote(noteToPlayIndex);
-        }
-        // if it is rest
-        if (noteToPlay.getRectangle() == null && noteToPlayIndex>0) {
-            noteToPlayIndex--;
-            noteToPlay = noteManager.getNote(noteToPlayIndex);
-        }
+            // updates the current note
+            if (noteToPlay.getRectangle() != null && noteToPlay.getRectangle().right <= cursorPos && noteToPlayIndex > 0) {
+                noteToPlayIndex--;
+                noteToPlay = noteManager.getNote(noteToPlayIndex);
+            }
+            // if it is rest
+            if (noteToPlay.getRectangle() == null && noteToPlayIndex > 0) {
+                noteToPlayIndex--;
+                noteToPlay = noteManager.getNote(noteToPlayIndex);
+            }
 
             if (start) {
                 if (!over && !stop && !gameOver) {
@@ -415,8 +430,8 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                     scrollBar.update(scrollBarSpeed, startTime, firstBarLinePos);
                     if (lastBarLinePos >= cursorPos) {
                         barLineManager.update(speed, startTime);
-                        noteManager.update(speed,startTime);
-                        for (Notes n: playedNotes) {
+                        noteManager.update(speed, startTime);
+                        for (Notes n : playedNotes) {
                             n.update(speed, startTime);
                         }
                     }
@@ -451,15 +466,17 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                     }
                 }
             }
-        //*********************************************************
 
-        // when the song is over
-        // count for max score
-        if (!over && lastBarLinePos <= cursorPos) {
-           // over = true;
-            //playing = false;
-            overTime = System.currentTimeMillis();
-            if (score > maxScore) maxScore = score;
+            //*********************************************************
+
+            // when the song is over
+            // count for max score
+            if (!over && lastBarLinePos <= cursorPos) {
+                // over = true;
+                //playing = false;
+                overTime = System.currentTimeMillis();
+                if (score > maxScore) maxScore = score;
+            }
         }
 
 
@@ -484,7 +501,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         Paint paint = new Paint();
         paint.setTextSize(50);
         paint.setColor(Color.DKGRAY);
-        canvas.drawText("Score: " + score, px, sh - px, paint);
+       // canvas.drawText("Score: " + score, px, sh - px, paint);
 
         // button paint
         Paint rect = new Paint();
@@ -547,13 +564,13 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                 }
 
                 if (gameOver) {
-                    drawCenterTexts(canvas, paint, gameOverTexts, System.currentTimeMillis() - gameOverTime >= 2000, 3);
+                    //drawCenterTexts(canvas, paint, gameOverTexts, System.currentTimeMillis() - gameOverTime >= 2000, 3);
                 }
                 else if (over) {
-                    drawCenterTexts(canvas, paint, overTexts, System.currentTimeMillis() - overTime >= 2000, 3);
+                    //drawCenterTexts(canvas, paint, overTexts, System.currentTimeMillis() - overTime >= 2000, 3);
                 }
                 else if (!start) {
-                    drawCenterTexts(canvas, paint, startText, true, 0);
+                    //drawCenterTexts(canvas, paint, startText, true, 0);
                 }
                 else if (tooSoon) {
                     drawCenterTexts(canvas, paint, tooSooon, true, 0);
@@ -778,18 +795,35 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     //private boolean beating =
 
     public void startPlaying() {
+
+
+
+
+        thread.setBeat(beats);
+        setMetronomeTempo(tempo);
         thread.setMetronomeOn(true);
-        playing = true;
-        while (thread.getCount() <= beats) {
+        boolean first = false;
+        while (thread.getCount() <= beats+1) {
             thread.setMetronomeOn(true);
         }
+        playing = true; // it really matters this line to be after the while loop
+        startTime = System.currentTimeMillis();
+
         if (!metronomeOn) {
             thread.setMetronomeOn(false);
         }
+
+        start = true;
+        stop = false;
+
+
     }
 
     public void pausePlaying() {
         playing = false;
+        stop = true;
+        start = false;
+
         if (metronomeOn) {
             thread.setMetronomeOn(false);
         }

@@ -75,7 +75,6 @@
         android:layout_alignStart="@+id/tempo"
         android:layout_marginStart="16dp"
         android:background="@android:color/holo_orange_light"
-        android:enabled="false"
         android:splitTrack="false"
         android:switchTextAppearance="@style/TextAppearance.AppCompat.Body1"
         android:textAppearance="@style/TextAppearance.AppCompat"

@@ -65,6 +65,7 @@ public class PitchDetection extends AppCompatActivity {
         pitchText = (TextView) findViewById(R.id.pitchText) ;
         noteText = (TextView) findViewById(R.id.noteText);
         cents = (TextView) findViewById(R.id.cents);
+
     }
 
     public int getValidSampleRates() {

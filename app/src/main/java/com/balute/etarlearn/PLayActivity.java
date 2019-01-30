@@ -422,62 +422,73 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             }
         });
 */
-        int sampleRate = getValidSampleRates();
-        int bufferSize = 7168;
-        int bufferOverLap = 0;
+       //only in pitch Mode, process the audio and find the pitch
+        if(pitchMode) {
+            int sampleRate = getValidSampleRates();
+            int bufferSize = 7168;
+            int bufferOverLap = 0;
 
-         dispatcher =
-                AudioDispatcherFactory.fromDefaultMicrophone(sampleRate,bufferSize,bufferOverLap);
+            dispatcher =
+                    AudioDispatcherFactory.fromDefaultMicrophone(sampleRate, bufferSize, bufferOverLap);
 
-        PitchDetectionHandler pdh = new PitchDetectionHandler() {
-            @Override
-            public void handlePitch(PitchDetectionResult res, AudioEvent e){
-                final float pitchInHz = res.getPitch();
-                final boolean isPitched = res.isPitched();
-                runOnUiThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (isPitched) {
-                            long startTime = System.currentTimeMillis();
-                            processPitch(pitchInHz, startTime);
+            PitchDetectionHandler pdh = new PitchDetectionHandler() {
+                @Override
+                public void handlePitch(PitchDetectionResult res, AudioEvent e) {
+                    final float pitchInHz = res.getPitch();
+                    final boolean isPitched = res.isPitched();
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (isPitched) {
+                                long startTime = System.currentTimeMillis();
+                                processPitch(pitchInHz, startTime);
+                            }
                         }
-                    }
-                });
-            }
-        };
+                    });
+                }
+            };
 
-        AudioProcessor pitchProcessor =
-                new PitchProcessor(PitchProcessor.PitchEstimationAlgorithm.FFT_YIN, 44100, bufferSize, pdh);
-        dispatcher.addAudioProcessor(pitchProcessor);
+            AudioProcessor pitchProcessor =
+                    new PitchProcessor(PitchProcessor.PitchEstimationAlgorithm.FFT_YIN, 44100, bufferSize, pdh);
+            dispatcher.addAudioProcessor(pitchProcessor);
 
-        Thread audioThread = new Thread(dispatcher, "Audio Thread");
-        audioThread.start();
+            Thread audioThread = new Thread(dispatcher, "Audio Thread");
+            audioThread.start();
 
-        pitchText = (TextView) findViewById(R.id.pitchText) ;
+
+
+        }
+
+        pitchText = (TextView) findViewById(R.id.pitchText);
         noteText = (TextView) findViewById(R.id.noteText);
-        pitch = (TextView) findViewById(R.id.pitch) ;
+        pitch = (TextView) findViewById(R.id.pitch);
         note = (TextView) findViewById(R.id.note);
-       // pitchText.setText("play");
-       // noteText.setText("note");
 
-        if (pitchMode) {
+        //only in singing mode (pitchmode) the following views on the bottome of the screen are visible
+        if(!pitchMode)
+        {
             pitchText.setVisibility(View.INVISIBLE);
             noteText.setVisibility(View.INVISIBLE);
             pitch.setVisibility(View.INVISIBLE);
             note.setVisibility(View.INVISIBLE);
+
         }
+
 
         play = (ImageButton) findViewById(R.id.playButton);
         pause = (ImageButton) findViewById(R.id.pauseButton);
         rew = (ImageButton) findViewById(R.id.rewButton);
 
 
-        if (!playMode) {
+        if (editMode) {
             play.setVisibility(View.INVISIBLE);
             pause.setVisibility(View.INVISIBLE);
             rew.setVisibility(View.INVISIBLE);
 
         }
+
+
+
 
         play.setOnClickListener(new ImageButton.OnClickListener() {
 
@@ -527,6 +538,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
         });
 
+        //rewind button
         rew.setOnClickListener(new ImageButton.OnClickListener() {
 
             @Override
@@ -553,6 +565,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             }
         });
 
+        //this button bring the mode selection page
         backButton = (Button)findViewById(R.id.backButton);
         backButton.setOnClickListener(new Button.OnClickListener(){
 
@@ -575,6 +588,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
 
 
+        //connect button to connect to bluetooth device
         connectButton = (Button)findViewById(R.id.connectButton);
         connectButton.setOnClickListener(new Button.OnClickListener(){
 
@@ -610,24 +624,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         }
 
 
-/*
-        modeSelect = (Button) findViewById(R.id.modeSelect);
 
-        modeSelect.setOnClickListener(new Button.OnClickListener(){
-
-            @Override
-            public void onClick(View view) {
-                playMode = false;
-                gameMode = false;
-                pitchMode = false;
-                editMode = false;
-                Intent intent = new Intent(PLayActivity.this, ModeSelection.class);
-                intent.putExtra("song", songName);
-                startActivity(intent);
-                finish();
-            }
-        });
-*/
         metronomeSwitch = (Switch) findViewById(R.id.metronome);
         metronomeSwitch.setChecked(false);
 
@@ -802,10 +799,6 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             if (pitchMode && noteNum != -1) pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT);
             String text = noteName + octave;
             noteText.setText(text);
-
-
-
-
             pitchText.setText(String.valueOf(pitchInHz));
            // find note interval to E4 in cents, then relate it to height
             double pitchHeight = baseY - (3.5 * lineGap * centsFromAToB(E4, pitchInHz) / 1200);
@@ -813,14 +806,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
             //System.out.println( "baseY =" + baseY + "pitch hz = " +  pitchInHz + "pitch height = " + pitchHeight);
 
-        if(pitchPanel != null)
-
             pitchPanel.getCursor().setCircleY((float)pitchHeight);
-
-
-
-
-
 
         } else if (pitchInHz == -1) {
             noteText.setText(play);
