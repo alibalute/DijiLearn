@@ -246,6 +246,11 @@ public class BlutoothMidiFragment extends Fragment {
     private final Handler mHandler = new Handler() {
         @Override
         public void handleMessage(Message msg) {
+
+            int noteNumber;
+            int vel;
+            int stringNum ;
+            int upDown ;
             FragmentActivity activity = getActivity();
             switch (msg.what) {
                 case Constants.MESSAGE_STATE_CHANGE:
@@ -275,10 +280,10 @@ public class BlutoothMidiFragment extends Fragment {
                     midiEvent = byte2HexStr(readBuf, msg.arg1);
 
                     String[] events = midiEvent.split(" ");
-                    int noteNumber = Integer.parseInt(events[1], 16);
-                    int vel = Integer.parseInt(events[2], 16);
-                    int stringNum = Integer.parseInt(events[4], 16);
-                    int upDown = Integer.parseInt(events[5], 16);
+                    noteNumber = (Integer.parseInt(events[1], 16)) - 12; // 12 is subtracted because the notes that eTar sends through bluetooth are apparently one octave higher than standard
+                     vel = Integer.parseInt(events[2], 16);
+                     stringNum = Integer.parseInt(events[4], 16);
+                     upDown = Integer.parseInt(events[5], 16);
 
                     startTime = System.currentTimeMillis();
 
@@ -297,7 +302,7 @@ public class BlutoothMidiFragment extends Fragment {
                     midiEvent = byte2HexStr(readBuf, msg.arg1);
 
                     events = midiEvent.split(" ");
-                    noteNumber = Integer.parseInt(events[1], 16);
+                    noteNumber = (Integer.parseInt(events[1], 16)) - 12;  // 12 is subtracted because the notes that eTar sends through bluetooth are apparently one octave higher than standard
 
                     for (int[] n: noteStack) {
 

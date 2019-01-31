@@ -13,6 +13,14 @@ public class Cursor implements LearnObject{
     private float  startX,  startY,  stopX,  stopY;
     private float circleY;
 
+    // constants
+    private int sh ;
+    private int sw ;
+    private int lineGap ;
+    private int barGap ;
+    private int noteGap;
+    private int baseY ;
+
 
 
     public Line getCursor() {
@@ -29,6 +37,14 @@ public class Cursor implements LearnObject{
         this.circleY = circleY;
         this.color = color;
 
+        sh = Constants.SCREEN_HEIGHT;
+        sw = Constants.SCREEN_WIDTH;
+        lineGap = (sh / 4) / 4;
+        barGap = sw/2;
+        noteGap = 4;
+        baseY = (sh/2) + 2*lineGap;
+
+
         cursor = new Line(startX, startY, stopX, stopY, color);
     }
 
@@ -40,7 +56,9 @@ public class Cursor implements LearnObject{
         paint.setStyle(Paint.Style.STROKE);
 
         canvas.drawLine(this.startX, this.startY, this.stopX, this.stopY, paint);
+        //draw two circles for a note and its octave
         canvas.drawCircle(this.startX, this.circleY , 20 , paint);
+        canvas.drawCircle(this.startX, this.circleY - 3.5f *(float)lineGap , 20 , paint);
     }
 
     @Override

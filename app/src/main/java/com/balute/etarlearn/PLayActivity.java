@@ -796,15 +796,15 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             }
 
             int noteNum = setNotesNum(noteName, octave);
-            if (pitchMode && noteNum != -1) pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT);
             String text = noteName + octave;
             noteText.setText(text);
             pitchText.setText(String.valueOf(pitchInHz));
            // find note interval to E4 in cents, then relate it to height
             double pitchHeight = baseY - (3.5 * lineGap * centsFromAToB(E4, pitchInHz) / 1200);
-            //System.out.println( "E4 = " + E4);
+            //check if the note is at the right pitch
+            if (pitchMode && noteNum != -1)
+                pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT , pitchHeight);
 
-            //System.out.println( "baseY =" + baseY + "pitch hz = " +  pitchInHz + "pitch height = " + pitchHeight);
 
             pitchPanel.getCursor().setCircleY((float)pitchHeight);
 
@@ -825,7 +825,10 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     }
 
 
-    public int roundToClosestHundred(double d) {
+    public int roundToClosestHundred(double d)
+    {
+
+        //
         return (int)(Math.round(d/100)*100);
     }
 

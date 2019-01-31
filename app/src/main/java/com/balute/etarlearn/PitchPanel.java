@@ -317,7 +317,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
                         if (n.getRectangle() != null) {
                             rectF.set(n.getRectangle().left, n.getRectangle().top - lineGap / 2, n.getRectangle().right, n.getRectangle().bottom + lineGap / 2);
                             if (rectF.contains(event.getX(), event.getY())) {
-                                sendMidi(0x90, noteNum, 63);
+                                sendMidi(0x90, noteNum + 12, 63); //note num is added to 12 because the xml parser C4 sounds like C3
                                 tapTime = System.currentTimeMillis();
                                 if (n.getRectangle().left > cursor.getCursor().startX + 50 && notesPlayed.get(i) == 0) {
                                     tooSoon = true;
@@ -691,7 +691,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
      * @param playedNoteNumber:
      * @param playedNoteStartT:
      **/
-    public void checkNoteOnPitch(String playedNoteName, int playedNoteOctave, int playedNoteNumber, long playedNoteStartT) {
+    public void checkNoteOnPitch(String playedNoteName, int playedNoteOctave, int playedNoteNumber, long playedNoteStartT , double pitchHeight ) {
         NOTE_ON.add(true);
         notesPlayedBefore++; // increment the amount of notes played
         noteOnStartTime.add(0, playedNoteStartT); // add the start time of each note played
@@ -710,10 +710,16 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             //playedNoteName,octaveNum,stringNum,fingerNum, measureNum, direction,dynamics,accidentals,effect,startX ,duration, divisions,length,noteHeight,baseY,lineGap, restFlag
             //playedNotes.add(0, new Notes(playedNoteName, playedNoteOctave, 0, 0, noteToPlay.getMeasureNum(), fifths, "", "", "", "", cursorPos - noteLength, 0, 0, noteLength, noteToPlay.getNoteHeight() - 4, baseY, lineGap, false));
 
-            if ((noteNum - playedNoteNumber) % 12 == 0) { //it accepts notes if they are in different octaves
-                RectF noteRect = noteToPlay.getRectangle();
-                if (noteRect != null) {
-                    if (noteRect.left < cursorPos + 32) {
+            //if ((noteNum - playedNoteNumber) % 12 == 0) { //it accepts notes if they are in different octaves
+            RectF noteRect = noteToPlay.getRectangle();
+            if (noteRect != null) {
+
+                double octaveHeight = 3.5*lineGap;
+                //if pitch height of the sung note or one octave higher or lower that that is inside the played note rectangle, accept it as good pitch and check for timing
+                if (    (pitchHeight > noteRect.top && pitchHeight < noteRect.bottom) ||
+                        (pitchHeight -  octaveHeight > noteRect.top && pitchHeight - octaveHeight < noteRect.bottom) ||
+                        (pitchHeight + octaveHeight> noteRect.top && pitchHeight + octaveHeight < noteRect.bottom)) {
+                    if (noteRect.left < cursorPos + 50) { //it accepts 50 pixel in front of the cursor line
                         if (noteRect.left > cursorPos + 50 && notesPlayed.get(noteToPlayIndex) == 0) {
                             tooSoon = true;
                             tooTime = System.currentTimeMillis();
@@ -735,11 +741,12 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
                         }
                     }
                 }
+            }
 
-            } else {
+            //} else {
                 wrongNote = true;
                 tooTime = System.currentTimeMillis();
-            }
+
         }
     }
 

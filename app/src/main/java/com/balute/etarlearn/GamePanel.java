@@ -318,7 +318,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                             if (n.getRectangle() != null) {
                                 rectF.set(n.getRectangle().left, n.getRectangle().top - lineGap / 2, n.getRectangle().right, n.getRectangle().bottom + lineGap / 2);
                                 if (rectF.contains(event.getX(), event.getY())) {
-                                    sendMidi(0x90, noteNum, 63);
+                                    sendMidi(0x90, noteNum + 12, 63); //note number is added to 12 because of disagreement between note manager xml parser and C4 starndard
                                     tapTime = System.currentTimeMillis();
                                     if (n.getRectangle().left > cursor.getCursor().startX + 50 && notesPlayed.get(i) == 0) { //AT : 50 used to be 16, made it bigger to make it more relaxed
                                         tooSoon = true;
