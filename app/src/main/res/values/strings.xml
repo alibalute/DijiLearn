@@ -23,7 +23,7 @@
     <string name="insecure_connect">Connect a device - Insecure</string>
     <string name="discoverable">Make discoverable</string>
 
-    <string name="app_name">eTar Learn - Sing or Play Music Lessons And See How You Are Doing</string>
+    <string name="app_name">eTar Learn</string>
 
     <string-array name="fingering_colors">
         <item> 1. CYAN</item>

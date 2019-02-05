@@ -1,5 +1,14 @@
 package com.balute.etarlearn;
 
+import android.Manifest;
+import android.support.annotation.NonNull;
+import android.support.v4.app.ActivityCompat;
+import android.support.v7.app.AppCompatActivity;
+import android.content.pm.PackageManager;
+
+
+
+
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
@@ -58,6 +67,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     protected MidiDriver midi;
 
     private String TAG = "Play Activity";
+
+    private static final String LOG_TAG = "AudioRecordTest";
+    private static final int REQUEST_RECORD_AUDIO_PERMISSION = 200;
 
     // Intent request codes
     private static final int REQUEST_CONNECT_DEVICE_SECURE = 1;
@@ -144,6 +156,21 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private int noteGap ;
     private int baseY;
 
+    // Requesting permission to RECORD_AUDIO
+    private boolean permissionToRecordAccepted = false;
+    private String [] permissions = {Manifest.permission.RECORD_AUDIO};
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        switch (requestCode) {
+            case REQUEST_RECORD_AUDIO_PERMISSION:
+                permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED;
+                break;
+        }
+        if (!permissionToRecordAccepted) finish();
+    }
+
     /** called in BluetoothMidiFragment when a NOTE_ON is read
      *
      * @param n -> NOTE NUMBER
@@ -186,9 +213,11 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
 
         midi = new MidiDriver();
+            ActivityCompat.requestPermissions(this, permissions, REQUEST_RECORD_AUDIO_PERMISSION);
 
 
-        //File file = new File("/Users/mehty/Downloads/EtarLearn2/app/src/main/res/raw/file.txt");
+
+            //File file = new File("/Users/mehty/Downloads/EtarLearn2/app/src/main/res/raw/file.txt");
        // String fileName = "file23.txt";
 
         //FileOutputStream fos;
@@ -974,6 +1003,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
        if (midi != null)
             midi.start(); //this can go to playpanel, gamepanel, and so on
+         initializePitchProcessor();
+
 
 
 
@@ -1027,6 +1058,45 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     {
         return modeName;
     }
+    private void initializePitchProcessor()
+    {
+        int sampleRate = getValidSampleRates();
+        int bufferSize = 7168;
+        int bufferOverLap = 0;
+
+        dispatcher =
+                AudioDispatcherFactory.fromDefaultMicrophone(sampleRate, bufferSize, bufferOverLap);
+
+        PitchDetectionHandler pdh = new PitchDetectionHandler() {
+            @Override
+            public void handlePitch(PitchDetectionResult res, AudioEvent e) {
+                final float pitchInHz = res.getPitch();
+                final boolean isPitched = res.isPitched();
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (isPitched) {
+                            long startTime = System.currentTimeMillis();
+
+                            processPitch(pitchInHz, startTime); //find pitch only in sing mode
+                        }
+                    }
+                });
+            }
+        };
+
+        AudioProcessor pitchProcessor =
+                new PitchProcessor(PitchProcessor.PitchEstimationAlgorithm.FFT_YIN, 44100, bufferSize, pdh);
+        dispatcher.addAudioProcessor(pitchProcessor);
+
+        Thread audioThread = new Thread(dispatcher, "Audio Thread");
+        audioThread.start();
+
+
+
+
+    }
+
 
 
 }
