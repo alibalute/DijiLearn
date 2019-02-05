@@ -57,8 +57,15 @@ public class Cursor implements LearnObject{
 
         canvas.drawLine(this.startX, this.startY, this.stopX, this.stopY, paint);
         //draw two circles for a note and its octave
-        canvas.drawCircle(this.startX, this.circleY , 20 , paint);
-        canvas.drawCircle(this.startX, this.circleY - 3.5f *(float)lineGap , 20 , paint);
+        canvas.drawCircle(this.startX, this.circleY , lineGap/2 , paint);
+        //a short line in the middle of the first circle
+        canvas.drawLine(this.startX - lineGap, this.circleY, this.stopX + lineGap, this.circleY, paint);
+        //2nd cricle , one octave higher
+        canvas.drawCircle(this.startX, this.circleY - 3.5f *(float)lineGap , lineGap/2 , paint);
+        // a short line in the middle of the 2nd circle
+        canvas.drawLine(this.startX - lineGap, this.circleY - 3.5f *(float)lineGap, this.stopX + lineGap, this.circleY - 3.5f *(float)lineGap, paint);
+
+
     }
 
     @Override
