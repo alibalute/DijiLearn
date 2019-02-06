@@ -34,6 +34,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private Rect r = new Rect();
 
     public MainThread thread;
+    private Canvas canvas;
 
     // graphics
     private Staves staff;
@@ -439,6 +440,24 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             }
 
             startTime = System.currentTimeMillis();
+        }
+        try {
+            canvas = null;
+            canvas = getHolder().lockCanvas();
+            if(canvas != null){
+
+                draw(canvas);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (canvas != null) {
+                try {
+                    getHolder().unlockCanvasAndPost(canvas);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
         }
 
         //*********************************************************

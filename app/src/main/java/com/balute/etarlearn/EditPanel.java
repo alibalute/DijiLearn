@@ -35,7 +35,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private Context context;
     private Ledger ledger;
 
-
+    private Canvas canvas;
     // graphics
     private Staves staff;
     private BarLineManager barLineManager;
@@ -313,6 +313,26 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
 
         startTime = System.currentTimeMillis();
+
+        try {
+            canvas = null;
+            canvas = getHolder().lockCanvas();
+            if(canvas != null){
+
+                draw(canvas);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (canvas != null) {
+                try {
+                    getHolder().unlockCanvasAndPost(canvas);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+
     }
 
     @Override

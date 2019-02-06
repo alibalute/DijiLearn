@@ -36,6 +36,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     public MainThread thread;
     private Context context;
+    private Canvas canvas;
 
     // graphics
     private Staves staff;
@@ -481,6 +482,27 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
 
         startTime = System.currentTimeMillis();
+
+
+        try {
+            canvas = null;
+            canvas = getHolder().lockCanvas();
+            if(canvas != null){
+
+                draw(canvas);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (canvas != null) {
+                try {
+                    getHolder().unlockCanvasAndPost(canvas);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+
     }
 
     public static float convertDpToPixel(float dp, Context context){
@@ -493,6 +515,8 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     public void draw(Canvas canvas) {
 
         super.draw(canvas);
+
+
 
         canvas.drawColor(Color.WHITE);
 

@@ -365,19 +365,20 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
                     if(playPanel != null) {
                         playPanel.populateAndReset(is);
-                        playPanel.noteManager.draw(playPanel.thread.canvas);
+                        //playPanel.noteManager.draw(playPanel.thread.canvas);
                     }
                     if(pitchPanel != null) {
                         pitchPanel.populateAndReset(is);
-                        pitchPanel.noteManager.draw(pitchPanel.thread.canvas);
+                       // pitchPanel.noteManager.draw(pitchPanel.thread.canvas);
+                       // pitchPanel.update();
                     }
                     if(gamePanel != null) {
                         gamePanel.populateAndReset(is);
-                        gamePanel.noteManager.draw(gamePanel.thread.canvas);
+                        //gamePanel.noteManager.draw(gamePanel.thread.canvas);
                     }
                     if(editPanel != null) {
                         editPanel.populateAndReset(is);
-                        editPanel.noteManager.draw(editPanel.thread.canvas);
+                       // editPanel.noteManager.draw(editPanel.thread.canvas);
                     }
 
 
@@ -470,7 +471,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                         public void run() {
                             if (isPitched) {
                                 long startTime = System.currentTimeMillis();
-                                processPitch(pitchInHz, startTime);
+                                if(pitchPanel != null)
+                                    processPitch(pitchInHz, startTime);
                             }
                         }
                     });
@@ -835,7 +837,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 pitchPanel.checkNoteOnPitch(noteName, octave, noteNum, startT , pitchHeight);
 
 
-            pitchPanel.getCursor().setCircleY((float)pitchHeight);
+            if(pitchPanel != null)
+                pitchPanel.getCursor().setCircleY((float)pitchHeight);
 
         } else if (pitchInHz == -1) {
             noteText.setText(play);
@@ -1077,8 +1080,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                     public void run() {
                         if (isPitched) {
                             long startTime = System.currentTimeMillis();
-
-                            processPitch(pitchInHz, startTime); //find pitch only in sing mode
+                            if(pitchPanel != null)
+                                processPitch(pitchInHz, startTime); //find pitch only in sing mode
                         }
                     }
                 });

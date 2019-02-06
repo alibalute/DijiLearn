@@ -176,38 +176,41 @@ public class MainThread {
                 canvas = null;
                 metronome();
 
-                try {
-                    while( canvas == null) // there was an error due to null canvas when moving from panel to panel. by adding this while loop got solved
-                     canvas = surfaceHolder.lockCanvas();
-                    if (playPanel != null) {
-                        playPanel.update();
-                        playPanel.draw(canvas);
-                       // Log.i(TAG, "updating play panel");
+               // try {
 
-                    }
-                    if (gamePanel != null) {
-                        gamePanel.update();;
-                        gamePanel.draw(canvas);
-                    }
-                    if (editPanel != null) {
-                        editPanel.update();
-                        editPanel.draw(canvas);
-                    }
-                    if (pitchPanel != null) {
-                        pitchPanel.update();
-                        pitchPanel.draw(canvas);
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                } finally {
-                    if (canvas != null) {
-                        try {
-                            surfaceHolder.unlockCanvasAndPost(canvas);
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                        }
-                    }
-                }
+                    // canvas = surfaceHolder.lockCanvas();
+                     //if (canvas != null) {  // there was an error due to null canvas when moving from panel to panel. by adding this "if" got solved
+                         if (playPanel != null) {
+                             playPanel.update();
+                            // playPanel.draw(canvas);
+                             // Log.i(TAG, "updating play panel");
+
+                         }
+                         if (gamePanel != null) {
+                             gamePanel.update();
+
+                           //  gamePanel.draw(canvas);
+                         }
+                         if (editPanel != null) {
+                             editPanel.update();
+                            // editPanel.draw(canvas);
+                         }
+                         if (pitchPanel != null) {
+                             pitchPanel.update();
+                             //pitchPanel.draw(canvas);
+                         }
+                 //    }
+               // } catch (Exception e) {
+               //     e.printStackTrace();
+               // } finally {
+              //     if (canvas != null) {
+               //         try {
+               //             surfaceHolder.unlockCanvasAndPost(canvas);
+                //        } catch (Exception e) {
+                //            e.printStackTrace();
+                //        }
+               //     }
+                //}
             }
         };
 

@@ -35,6 +35,7 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
     private Rect r = new Rect();
 
     public MainThread thread;
+    private Canvas canvas;
 
     // graphics
     private Staves staff;
@@ -489,6 +490,25 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
 
             startTime = System.currentTimeMillis();
         }
+
+        try {
+            canvas = null;
+            canvas = getHolder().lockCanvas();
+            if(canvas != null){
+
+                draw(canvas);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (canvas != null) {
+                try {
+                    getHolder().unlockCanvasAndPost(canvas);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 
     /**
@@ -507,7 +527,8 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
     @Override
     public void draw(Canvas canvas) {
 
-        super.draw(canvas);
+       super.draw(canvas);
+
 
         canvas.drawColor(Color.WHITE);
 
