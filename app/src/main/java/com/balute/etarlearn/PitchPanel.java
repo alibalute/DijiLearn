@@ -740,14 +740,14 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
                 if (    (pitchHeight > noteRect.top && pitchHeight < noteRect.bottom) ||
                         (pitchHeight -  octaveHeight > noteRect.top && pitchHeight - octaveHeight < noteRect.bottom) ||
                         (pitchHeight + octaveHeight> noteRect.top && pitchHeight + octaveHeight < noteRect.bottom)) {
-                    if (noteRect.left < cursorPos + 50) { //it accepts 50 pixel in front of the cursor line
-                        if (noteRect.left > cursorPos + 50 && notesPlayed.get(noteToPlayIndex) == 0) {
+                    if (noteRect.left < cursorPos + 2*lineGap) { //it accepts 2*lineGap pixel in front of the cursor line
+                        if (noteRect.left > cursorPos + 2*lineGap && notesPlayed.get(noteToPlayIndex) == 0) {
                             tooSoon = true;
                             tooTime = System.currentTimeMillis();
                             score -= 50;
                             noteToPlay.setNoteColor(Color.RED);
                             notesPlayed.set(noteToPlayIndex, 1);
-                        } else if (noteRect.left < cursorPos - 50 && notesPlayed.get(noteToPlayIndex) == 0) {
+                        } else if (noteRect.left < cursorPos - 2*lineGap && notesPlayed.get(noteToPlayIndex) == 0) {
                             tooLate = true;
                             tooTime = System.currentTimeMillis();
                             score -= 50;
@@ -755,6 +755,8 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
                             notesPlayed.set(noteToPlayIndex, 1);
                         } else if (notesPlayed.get(noteToPlayIndex) == 0) {
                             onTime = true;
+                            tooSoon = false;
+                            tooLate = false;
                             tooTime = System.currentTimeMillis();
                             score += 100;
                             noteToPlay.setNoteColor(Color.GREEN);
@@ -765,12 +767,11 @@ class PitchPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDriv
             }
 
             //} else {
-                wrongNote = true;
-                tooTime = System.currentTimeMillis();
+            wrongNote = true;
+            tooTime = System.currentTimeMillis();
 
         }
     }
-
 
     /**
      * gets called when receives a NOTE_OFF using Pitch detection
