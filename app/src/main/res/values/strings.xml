@@ -34,9 +34,17 @@
     </string-array>
 
     <string-array name="song_names">
-        <item>twinkle</item>
+
+        <item>C-Major-1-octave</item>
         <item>Jazebeh1</item>
         <item>Jazebeh2</item>
+        <item>Jazebeh3</item>
+        <item>SlideWarmup</item>
+        <item>F-Major</item>
+        <item>KeiKi</item>
+        <item>DoMiSol-C3-G4</item>
+        <item>Chords</item>
+        <item>twinkle</item>
     </string-array>
     <string-array name="instrument_names">
         <item>  1.  Acoustic Grand Piano</item>

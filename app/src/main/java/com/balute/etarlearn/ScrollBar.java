@@ -58,8 +58,9 @@ public class ScrollBar implements LearnObject{
 
     }
 
+
     @Override
-    public void update() {
+    public void update(float speed, long startTime) {
 
     }
 

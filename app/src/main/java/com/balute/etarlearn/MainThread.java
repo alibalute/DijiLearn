@@ -83,7 +83,7 @@ public class MainThread {
         long targetTime = 1000/MAX_FPS;
 
         while(running) {
-            startTime = System.nanoTime();
+            startTime = System.currentTimeMillis();
             canvas = null;
 
             try {
@@ -101,7 +101,7 @@ public class MainThread {
                     } catch(Exception e) {e.printStackTrace();}
                 }
             }
-            timeMillis = (System.nanoTime() - startTime)/1000000;
+            timeMillis = (System.currentTimeMillis() - startTime)/1000000;
             waitTime = targetTime - timeMillis;
             try {
                 if(waitTime > 0) {
@@ -109,7 +109,7 @@ public class MainThread {
                 }
             } catch(Exception e) {e.printStackTrace();}
 
-            totalTime += System.nanoTime() - startTime;
+            totalTime += System.currentTimeMillis() - startTime;
             frameCount++;
             if(frameCount == MAX_FPS) {
                 averageFPS = 1000/((totalTime/frameCount)/1000000);
@@ -247,7 +247,7 @@ public class MainThread {
         long targetTime = 1000/MAX_FPS;
 
         while(running) {
-            startTime = System.nanoTime();
+            startTime = System.currentTimeMillis();
             canvas = null;
 
             try {

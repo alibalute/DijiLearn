@@ -33,7 +33,7 @@ public class BarLineManager {
 
     //adds the barLines to the barLines array based on the number of total measures
     public void populateBarLines() {
-        int currX = Constants.SCREEN_WIDTH;
+        int currX = 0;// Constants.SCREEN_WIDTH;
         for (int i = 0; i < NoteManager.getTotalMeasures() + 1 ; i+=1) {
             barLines.add(0, new Line(currX, startY, currX, startY + 4*lineGap, color));
             currX += barGap;
@@ -41,23 +41,27 @@ public class BarLineManager {
     }
 
     // resets the position of the barlines
-    public void reset() {
-        float currX = Constants.SCREEN_WIDTH;
-        for (int i = barLines.size()-1 ; i >= 0 ; i-=1) {
-            Line ln = barLines.get(i);
-            ln.updateX(currX);
-            currX += barGap;
+    public void resetX(float x) {
+//        float currX = Constants.SCREEN_WIDTH;
+//        for (int i = barLines.size()-1 ; i >= 0 ; i-=1) {
+//            Line ln = barLines.get(i);
+//            ln.updateX(currX);
+//            currX += barGap;
+//        }
+
+        for (Line ln: barLines) {
+            ln.resetX(x);
         }
     }
 
-    // updates the position of the barlines
-    public void updateX(float x) {
-        for (int i = barLines.size()-1 ; i >= 0 ; i-=1) {
-            Line ln = barLines.get(i);
-            ln.updateX(x);
-            x += barGap;
-        }
-    }
+//    // updates the position of the barlines
+//    public void updateX(float x) {
+//        for (int i = barLines.size()-1 ; i >= 0 ; i-=1) {
+//            Line ln = barLines.get(i);
+//            ln.updateX(x);
+//            x += barGap;
+//        }
+//    }
 
     //increments the x_pos of all the lines
     public void incrementX(float x) {
@@ -75,9 +79,13 @@ public class BarLineManager {
 
     // updates the barlines according to the given speed
     public void update(float speed, long startTime) {
-        float elapsedTime = (float)(System.currentTimeMillis() - startTime);
-        for (Line ln : barLines) {
-            ln.decrementX(speed * elapsedTime);
+//        float elapsedTime = (float)(System.currentTimeMillis() - startTime);
+//        for (Line ln : barLines) {
+//            ln.decrementX(speed *  elapsedTime/1000000);
+//        }
+
+        for (Line ln: barLines) {
+            ln.update(speed , startTime);
         }
     }
 

@@ -14,6 +14,7 @@ public class Line implements LearnObject {
     public float startY;
     public float stopX;
     public float stopY;
+    private float originalX;
     public int color;
 
     public Point getStartPoint() {
@@ -42,13 +43,14 @@ public class Line implements LearnObject {
         stopX -= x;
     }
 
-    // updates the x position of the lines
-    public void updateX(float x) {
-        startX = x;
-        stopX = x;
+    // resets the x position of the line to the original position + the vlue of the x
+    public void resetX(float x) {
+        startX = x + originalX;
+        stopX = x + originalX;
     }
 
     public Line(float startX, float startY, float stopX, float stopY, int color) {
+        this.originalX =  startX; //originalX wont get updated
         this.startX = startX;
         this.startY = startY;
         this.stopX = stopX;
@@ -63,8 +65,12 @@ public class Line implements LearnObject {
         canvas.drawLine(startX, startY, stopX, stopY, paint);
     }
 
-    @Override
-    public void update() {
+
+    //updates position of line based on the speed and the time passed
+    public void update(float speed, long startTime) {
+
+        float elapsedTime = (float)(System.currentTimeMillis() - startTime);
+        decrementX(speed *  elapsedTime);
 
     }
 

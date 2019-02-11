@@ -129,7 +129,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         getHolder().addCallback(this);
 
         startTime = System.currentTimeMillis();
-        initTime = System.nanoTime();
+        initTime = System.currentTimeMillis();
 
         thread = new MainThread(getHolder(), null, null, this, null, midi);
 
@@ -146,8 +146,8 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
         cursorPos = cursor.getCursor().startX;
 
-        barLineManager.updateX(cursorPos + barGap);
-        noteManager.updateX(cursorPos + barGap);
+        barLineManager.resetX(cursorPos + barGap);
+        noteManager.resetX(cursorPos + barGap);
 
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();
@@ -189,11 +189,10 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 // resets the game
 
     public void reset() {
-        noteManager.reset();
-        barLineManager.reset();
 
-        barLineManager.updateX(cursorPos + barGap);
-        noteManager.updateX(cursorPos + barGap);
+
+        barLineManager.resetX(cursorPos + barGap);
+        noteManager.resetX(cursorPos + barGap);
 
 
         scrollLeft = barStartX;
@@ -275,8 +274,8 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                 case MotionEvent.ACTION_MOVE:
                     if (scrollable) {
                         if (event.getX() - cX < scrollBar.getBar().right && event.getX() - cX + scoreLength > timeSigWidth) {
-                            barLineManager.updateX(event.getX() - cX);
-                            noteManager.updateX(event.getX() - cX);
+                            barLineManager.resetX(event.getX() - cX);
+                            noteManager.resetX(event.getX() - cX);
                         }
                     }
                     break;
@@ -467,14 +466,14 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         metronomeOn = isChecked;
         //thread.setMetronomeOn(isChecked);
         thread.setBeat(beats);
-        setMetronomeTempo(tempo);
+        setMetronomeTempo((int)tempo);
     }
 
     public Cursor getCursor(){return cursor;}
 
     public void startPlaying() {
         thread.setBeat(beats);
-        setMetronomeTempo(tempo);
+        setMetronomeTempo((int)tempo);
         thread.setMetronomeOn(true);
         boolean first = false;
         while (thread.getCount() <= beats+1) {
@@ -512,8 +511,8 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
 
 
-        barLineManager.updateX(cursorPos + barGap);
-        //noteManager.updateX(cursorPos + barGap);
+        barLineManager.resetX(cursorPos + barGap);
+        //noteManager.resetX(cursorPos + barGap);
 
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();

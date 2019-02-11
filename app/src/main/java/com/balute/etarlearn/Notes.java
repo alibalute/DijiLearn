@@ -29,6 +29,8 @@ public class Notes implements LearnObject {
     private float bottom;
     private int color;
     private float length;
+    private float startX; //this will update by time
+    private float originalX; //this will remain constant. it is given to note at the very begining
     private int duration;
     private int divisions;
     private float noteHeight;
@@ -39,37 +41,43 @@ public class Notes implements LearnObject {
     private boolean rest;
     private Paint note = new Paint();
 
-    private HashMap<Integer, Integer> fingeringColors = new HashMap<Integer, Integer>() ;
+    private HashMap<Integer, Integer> fingeringColors = new HashMap<Integer, Integer>();
     int cyan = Color.CYAN;
     int blue = Color.BLUE;
     int magenta = Color.MAGENTA;
     int yellow = Color.YELLOW;
     int gray = Color.GRAY;
 
-    private  HashMap<String, Integer> notesNum = new HashMap<>() ;
+    private HashMap<String, Integer> notesNum = new HashMap<>();
 
     //adds the colors with the finger numbers to the map
     public void populateFingeringColors() {
-        fingeringColors.put(1,cyan);
-        fingeringColors.put(2,blue);
-        fingeringColors.put(3,magenta);
-        fingeringColors.put(4,yellow);
-        fingeringColors.put(5,gray);
+        fingeringColors.put(1, cyan);
+        fingeringColors.put(2, blue);
+        fingeringColors.put(3, magenta);
+        fingeringColors.put(4, yellow);
+        fingeringColors.put(5, gray);
     }
 
     public void populateNotesNum() {
         notesNum.put("C", 0);
         notesNum.put("C#", 1);
+        notesNum.put("Db", 1);
         notesNum.put("D", 2);
         notesNum.put("D#", 3);
+        notesNum.put("Eb", 3);
         notesNum.put("E", 4);
         notesNum.put("F", 5);
         notesNum.put("F#", 6);
+        notesNum.put("Gb", 6);
         notesNum.put("G", 7);
         notesNum.put("G#", 8);
+        notesNum.put("Ab", 8);
         notesNum.put("A", 9);
         notesNum.put("A#", 10);
+        notesNum.put("Bb", 10);
         notesNum.put("B", 11);
+
     }
 
     //sets note length
@@ -87,33 +95,46 @@ public class Notes implements LearnObject {
     }
 
     //sets the notes number based on notes name and octave
-    public int setNotesNum(String noteName, int octave) {
+    public int setNotesNum(String noteName, int octave, String accidental) {
+        int tempNoteNumber = 0;
         populateNotesNum();
         if (!rest) {
             if (fifths > 0) {
                 for (int i = 0; i < fifths; i++) {
                     String c = String.valueOf(Constants.sharps[i]);
-                    if (noteName.equals(c)) {
-                        System.out.println(noteName.concat("#"));
+                    if (noteName.equals(c))
+                        tempNoteNumber = Constants.NOTE_NUMBERS[octave][notesNum.get(noteName.concat("#"))];
+                    else
+                        tempNoteNumber = Constants.NOTE_NUMBERS[octave][notesNum.get(noteName)];
 
-                        return Constants.NOTE_NUMBERS[octave][notesNum.get(noteName.concat("#"))];
-                    }
                 }
-                return Constants.NOTE_NUMBERS[octave][notesNum.get(noteName)];
+
             } else if (fifths < 0) {
-                for (int i = 0; i < fifths; i++) {
+                for (int i = 0; i < Math.abs(fifths); i++) {
                     String c = String.valueOf(Constants.flats[i]);
-                    if (noteName.equals(c)) {
-                        return Constants.NOTE_NUMBERS[octave][notesNum.get(noteName.concat("b"))];
+                    if (noteName.equals(c))
+                        tempNoteNumber = Constants.NOTE_NUMBERS[octave][notesNum.get(noteName.concat("b"))];
+                    else
+                        tempNoteNumber = Constants.NOTE_NUMBERS[octave][notesNum.get(noteName)];
 
-                    }
                 }
-                return Constants.NOTE_NUMBERS[octave][notesNum.get(noteName)];
-            } else
-                return Constants.NOTE_NUMBERS[octave][notesNum.get(noteName)];
 
-        }
-        else return -1;
+            } else
+                tempNoteNumber = Constants.NOTE_NUMBERS[octave][notesNum.get(noteName)];
+
+            switch (accidentals) {
+                case "#":
+                    tempNoteNumber++;
+                    break;
+                case "b":
+                    tempNoteNumber--;
+                case "nat":
+                    break;
+
+            }
+            return tempNoteNumber;
+
+        } else return -1;
     }
 
 
@@ -131,10 +152,10 @@ public class Notes implements LearnObject {
     public void setNoteName(String noteName) {
         if (noteName != null) {
             this.noteName = noteName;
-            this.barNum = setBarNum(noteName,octaveNum);
-            this.noteNum = setNotesNum(noteName, octaveNum);
-            bottom = baseY - (barNum*lineGap) + (noteHeight / 2);
-            rectangle.set(rectangle.left,bottom-noteHeight,rectangle.right,bottom);
+            this.barNum = setBarNum(noteName, octaveNum);
+            this.noteNum = setNotesNum(noteName, octaveNum, null);
+            bottom = baseY - (barNum * lineGap) + (noteHeight / 2);
+            rectangle.set(rectangle.left, bottom - noteHeight, rectangle.right, bottom);
         }
     }
 
@@ -142,9 +163,9 @@ public class Notes implements LearnObject {
     public void setOctaveNum(int octave) {
         this.octaveNum = octave;
         this.barNum = setBarNum(noteName, octave);
-        this.noteNum = setNotesNum(noteName, octave);
-        bottom = baseY - (barNum*lineGap) + (noteHeight / 2);
-        rectangle.set(rectangle.left,bottom-noteHeight,rectangle.right,bottom);
+        this.noteNum = setNotesNum(noteName, octave, null);
+        bottom = baseY - (barNum * lineGap) + (noteHeight / 2);
+        rectangle.set(rectangle.left, bottom - noteHeight, rectangle.right, bottom);
     }
 
     // gets notes height
@@ -153,10 +174,14 @@ public class Notes implements LearnObject {
     }
 
     //gets measure number
-    public int getMeasureNum() {return measureNum;}
+    public int getMeasureNum() {
+        return measureNum;
+    }
 
     //gets finger number
-    public int getFingerNum() {return fingerNum;}
+    public int getFingerNum() {
+        return fingerNum;
+    }
 
     // gets the note number
     public int getNoteNum() {
@@ -164,10 +189,14 @@ public class Notes implements LearnObject {
     }
 
     // gets the note name
-    public String getNoteName() {return noteName;}
+    public String getNoteName() {
+        return noteName;
+    }
 
     // gets the octave number
-    public int getOctaveNum() {return octaveNum;}
+    public int getOctaveNum() {
+        return octaveNum;
+    }
 
     // gets the note rectangle if it is not rest
     public RectF getRectangle() {
@@ -182,7 +211,7 @@ public class Notes implements LearnObject {
 
     // gets duration
     public int getDuration() {
-        return  duration;
+        return duration;
     }
 
 
@@ -191,35 +220,53 @@ public class Notes implements LearnObject {
         return length;
     }
 
+    //returns the starting point of the note rectangle
+    public float getStartX() {
+        return startX;
+    }
+
     // increments the x position of the notes
     public void incrementX(float x) {
+        startX += x;
         rectangle.left += x;
         rectangle.right += x;
         rectangle2.left += x;
         rectangle2.right += x;
-        if (barNum == (int)barNum && (barNum < 0 || barNum > 4)) {
+        if (barNum == (int) barNum && (barNum < 0 || barNum > 4)) {
             ledger.incrementX(x);
         }
     }
 
     // decrements the x_position of the notes
     public void decrementX(float x) {
+        startX -= x;
         rectangle.left -= x;
         rectangle.right -= x;
         rectangle2.left -= x;
         rectangle2.right -= x;
-        if (barNum == (int)barNum && (barNum < 0 || barNum > 4)) {
+        if (barNum == (int) barNum && (barNum < 0 || barNum > 4)) {
             ledger.decrementX(x);
         }
     }
 
-    // updates the x_position of the notes
-    public void updateX(float x) {
-        rectangle.set(x, rectangle.top, x+rectangle.width(), rectangle.bottom);
-        rectangle2.set(x, rectangle2.top, x+rectangle2.width(), rectangle2.bottom);
-        if (ledger != null) {
-            ledger.updateX(x);
-        }
+//    // updates the x_position of the notes
+//    public void updateX(float x) {
+//        startX = x;
+//        rectangle.set(x, rectangle.top, x+rectangle.width(), rectangle.bottom);
+//        rectangle2.set(x, rectangle2.top, x+rectangle2.width(), rectangle2.bottom);
+//        if (ledger != null) {
+//            ledger.updateX(x);
+//        }
+//    }
+
+    // updates the x_position of the notes relative to its original x
+    public void resetX(float x) {
+        startX = originalX + x;
+        rectangle.set(startX, rectangle.top, startX + rectangle.width(), rectangle.bottom);
+        rectangle2.set(startX, rectangle2.top, startX + rectangle2.width(), rectangle2.bottom);
+//        if (ledger != null) {
+//            ledger.updateX(startX);
+//        }
     }
 
     // finding the line where the note should be on according to the note name and octave
@@ -264,7 +311,7 @@ public class Notes implements LearnObject {
             if (octaveNum == 5) barNum = 5.5f;
         }
 
-        return  barNum;
+        return barNum;
     }
 
     // Class constructor
@@ -280,6 +327,8 @@ public class Notes implements LearnObject {
         this.accidentals = accidentals;
         this.effect = effect;
         this.length = length;
+        this.startX = startX;
+        this.originalX = startX; //originalX won't change anymore. it shows position of the note relative to the first note, where is at zero.
         this.noteHeight = noteHeight;
         this.baseY = baseY;
         //this.barNum = barNum;
@@ -294,19 +343,18 @@ public class Notes implements LearnObject {
         setColor(fingerNum);
 
         this.barNum = setBarNum(noteName, octaveNum);
-        this.noteNum = setNotesNum(noteName, octaveNum);
+        this.noteNum = setNotesNum(noteName, octaveNum, accidentals);
 
-        bottom = baseY - (barNum*lineGap) + (noteHeight / 2);
+        bottom = baseY - (barNum * lineGap) + (noteHeight / 2);
         //l,t,r,b
         rectangle = new RectF(startX, bottom - noteHeight, startX + length, bottom);
-        rectangle2 = new RectF(startX, baseY + 2*lineGap, startX + length, baseY + noteHeight + 2*lineGap);
+        rectangle2 = new RectF(startX, baseY + 2 * lineGap, startX + length, baseY + noteHeight + 2 * lineGap);
 
-        if (barNum == (int)barNum && (barNum < 0 || barNum > 4)) {
-            ledger = new Line(startX - 8, baseY - (barNum * lineGap), startX + length + 8,baseY - (barNum * lineGap), Color.BLACK);
+        if (barNum == (int) barNum && (barNum < 0 || barNum > 4)) {
+            ledger = new Line(startX - 8, baseY - (barNum * lineGap), startX + length + 8, baseY - (barNum * lineGap), Color.BLACK);
         }
 
     }
-
 
 
     @Override
@@ -322,43 +370,56 @@ public class Notes implements LearnObject {
         paint2.setTextAlign(Paint.Align.RIGHT);
         //paint.getTextBounds(noteName, 0, noteName.length(), rectangle);
 
-        Paint strNum = new Paint();
-        strNum.setColor(Color.BLACK);
-        strNum.setTextSize(25);
+        Paint strNumPaint = new Paint();
+        strNumPaint.setColor(Color.BLACK);
+        strNumPaint.setTextSize(lineGap);
+        strNumPaint.setStrokeWidth(10);
 
 
-        float w1 = (length - paint2.measureText(noteName))/2;
-        float w2 = (length - strNum.measureText(noteName + " " + fingerNum))/2;
+        float w1 = (length - paint2.measureText(noteName)) / 2;
+        float w2 = (length - strNumPaint.measureText(noteName + " " + fingerNum)) / 2;
         float textSize1 = paint2.getTextSize();
-        float textSize2 = strNum.getTextSize();
+        float textSize2 = strNumPaint.getTextSize();
         float space1 = (noteHeight - paint2.measureText(noteName)) / 2;
         float space2 = (noteHeight - textSize2) / 2;
 
         if (!rest) {
             canvas.drawRoundRect(rectangle, 30, 30, note);
-           // canvas.drawRect(rectangle2, rect2);
+            // canvas.drawRect(rectangle2, rect2);
 
             if (fingerNum != 0)
                 canvas.drawText(String.valueOf(fingerNum) + accidentals, rectangle.right - w1, rectangle.bottom - space1, paint2);
 
             if (!dynamics.isEmpty() && stringNum != 0)
-                canvas.drawText(dynamics + " " + stringNum, rectangle2.right - length, rectangle2.bottom - space2, strNum);
+                canvas.drawText(dynamics + " " + stringNum, rectangle2.right - length, rectangle2.bottom - space2, strNumPaint);
 
-            if (ledger != null) {
-                ledger.draw(canvas);
-            }
+//            if (ledger != null) {
+//                ledger.draw(canvas);
+//            }
+
+            if (accidentals != null)
+                switch (accidentals) {
+                    case "#":
+                        canvas.drawText("#", rectangle.left + lineGap / 4, (rectangle.top - lineGap / 16), strNumPaint);
+                        break;
+                    case "b":
+                        canvas.drawText("b", rectangle.left + lineGap / 4, (rectangle.top - lineGap / 16), strNumPaint);
+                        break;
+                    case "nat":
+                        canvas.drawText("N", rectangle.left + lineGap / 4, rectangle.top - lineGap / 16, strNumPaint);
+                        break;
+
+                }
+
         }
     }
 
 
     @Override
-    public void update() {
-
-    }
 
     // updates the notes with the given speed
     public void update(float s, long startTime) {
-        float elapsedTime = (float)(System.currentTimeMillis() - startTime);
-        decrementX(s * elapsedTime);
+        float elapsedTime = (float) (System.currentTimeMillis() - startTime);
+        decrementX(s * elapsedTime );
     }
 }

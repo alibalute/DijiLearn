@@ -38,8 +38,9 @@ public class Staves implements LearnObject {
 
     }
 
+
     @Override
-    public void update() {
+    public void update(float speed, long startTime) {
 
     }
 }

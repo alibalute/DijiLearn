@@ -8,5 +8,5 @@ import android.graphics.Canvas;
 
 public interface LearnObject {
     public void draw(Canvas canvas);
-    public void update();
+    public void update(float speed, long startTime);
 }

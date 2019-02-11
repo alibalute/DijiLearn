@@ -119,7 +119,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private boolean notePlayed = false;
     private HashMap<String, Integer> notesNum = new HashMap<>() ;
 
-    public static int tempo;
+    public static float tempo;
     private static boolean modeSelection = true;
     private boolean playMode = false;
     private boolean gameMode = false;
@@ -380,6 +380,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                         editPanel.populateAndReset(is);
                        // editPanel.noteManager.draw(editPanel.thread.canvas);
                     }
+                    tempo = NoteManager.getTempo(); //for the first time, get tempo from the notemanager, i.e. from the xml file
+                    tempoChanger = (SeekBar) findViewById(R.id.tempoChanger);
+                    tempoChanger.setProgress((int) tempo);
 
 
 
@@ -704,14 +707,10 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             }
         });
 
+        //initially get the tempo from NoteManager
+        tempo = NoteManager.getTempo();
         tempoChanger = (SeekBar) findViewById(R.id.tempoChanger);
-        tempoChanger.setProgress(90);
-
-        progress = tempoChanger.getProgress()+10;
-        tempo = progress*NoteManager.getTempo()/100;
-
-        // metronome's interval for each ticking
-        countDownInterval = 60000/tempo;
+        tempoChanger.setProgress((int)tempo);
 
         tempoValue = (TextView)  findViewById(R.id.tempoValue);
         tempoValue.setText(String.valueOf(tempo));
@@ -719,26 +718,25 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         tempoChanger.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int p, boolean b) {
-                progress = p+10;
-                tempo = progress*NoteManager.getTempo()/100;
+                tempo = (float) p;
 
 
 
 
                 if(playPanel != null) {
-                    playPanel.setMetronomeTempo(tempo);
+                    playPanel.setMetronomeTempo((int)tempo);
 
                 }
                 if(pitchPanel != null) {
-                    pitchPanel.setMetronomeTempo(tempo);
+                    pitchPanel.setMetronomeTempo((int)tempo);
 
                 }
                 if(gamePanel != null) {
-                    gamePanel.setMetronomeTempo(tempo);
+                    gamePanel.setMetronomeTempo((int)tempo);
 
                 }
                 if(editPanel != null) {
-                    editPanel.setMetronomeTempo(tempo);
+                    editPanel.setMetronomeTempo((int)tempo);
 
                 }
 

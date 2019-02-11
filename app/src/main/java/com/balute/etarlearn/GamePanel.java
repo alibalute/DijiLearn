@@ -161,7 +161,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         getHolder().addCallback(this);
 
         startTime = System.currentTimeMillis();
-        initTime = System.nanoTime();
+        initTime = System.currentTimeMillis();
 
         thread = new MainThread(getHolder(), null, this, null, null,  midi);
 
@@ -180,8 +180,8 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
         cursorPos = cursor.getCursor().startX;
 
-        barLineManager.updateX(cursorPos + barGap);
-        //noteManager.updateX(cursorPos + barGap);
+        barLineManager.resetX(cursorPos + barGap);
+        //noteManager.resetX(cursorPos + barGap);
 
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();
@@ -235,11 +235,10 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 // resets the game
 
     public void reset() {
-        noteManager.reset();
-        barLineManager.reset();
 
-        barLineManager.updateX(cursorPos + barGap);
-        noteManager.updateX(cursorPos + barGap);
+
+        barLineManager.resetX(cursorPos + barGap);
+        noteManager.resetX(cursorPos + barGap);
 
 
         scrollLeft = barStartX;
@@ -398,8 +397,8 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
      */
     public void update() {
         if (!stop) {
-            progress = PLayActivity.getProgress();
-            speed = progress * noteManager.getSpeed() / 100; // speed of notes and barlines
+           // progress = PLayActivity.getProgress();
+           // speed = progress * noteManager.getSpeed() / 100; // speed of notes and barlines
 
             //barLength/scoreLength = scrollLength/SCREEN_WIDTH
             // barLength-scrollLength = the distance scrollBar moves
@@ -426,8 +425,8 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
             if (start) {
                 if (!over && !stop && !gameOver) {
-                    staff.update();
-                    cursor.update();
+                    //staff.update();
+                    //cursor.update();
                     scrollBar.update(scrollBarSpeed, startTime, firstBarLinePos);
                     if (lastBarLinePos >= cursorPos) {
                         barLineManager.update(speed, startTime);
@@ -807,13 +806,14 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     public void setMetronomeTempo(int tempo) {
         thread.setTempo(tempo);
+        this.speed = barGap * (float)tempo / (beats * 60000);
     }
 
     public void turnOnMetronome(boolean isChecked) {
         metronomeOn = isChecked;
         //thread.setMetronomeOn(isChecked);
         thread.setBeat(beats);
-        setMetronomeTempo(tempo);
+        setMetronomeTempo((int)tempo);
     }
 
     //private boolean beating =
@@ -824,7 +824,7 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
 
         thread.setBeat(beats);
-        setMetronomeTempo(tempo);
+        setMetronomeTempo((int)tempo);
         thread.setMetronomeOn(true);
         boolean first = false;
         while (thread.getCount() <= beats+1) {
@@ -869,8 +869,8 @@ class GamePanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
         cursorPos = cursor.getCursor().startX;
 
-        barLineManager.updateX(cursorPos + barGap);
-        noteManager.updateX(cursorPos + barGap);
+        barLineManager.resetX(cursorPos + barGap);
+        noteManager.resetX(cursorPos + barGap);
 
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();

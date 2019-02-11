@@ -25,12 +25,15 @@ public class KeySignature implements LearnObject {
     Map<Integer, Float> lineNumSharps = new HashMap<>();
     Map<Integer, Float> lineNumFlats = new HashMap<>();
 
-    private float keyLeftMargin = 50;
-    private float signLength = 16;
-    private float signHeight = 32;
+
+
+
+    private float keyLeftMargin ;
+    private float signLength ;
+    private float signHeight;
 
     public float getKeySpace() {
-        return keyLeftMargin+(fifths*signLength);
+        return keyLeftMargin+( Math.abs(fifths)*signLength);
     }
 
 
@@ -39,6 +42,10 @@ public class KeySignature implements LearnObject {
         this.mode = mode;
         this.lineGap = lineGap;
         this.baseY = baseY;
+
+        keyLeftMargin = 50;
+        signLength = lineGap/2;
+        signHeight = lineGap;
 
         lineNumSharps.put(0,5f);
         lineNumSharps.put(1,3.5f);
@@ -106,7 +113,7 @@ public class KeySignature implements LearnObject {
     }
 
     @Override
-    public void update() {
+    public void update(float speed, long startTime) {
 
     }
 }
