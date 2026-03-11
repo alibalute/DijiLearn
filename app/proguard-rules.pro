@@ -7,6 +7,11 @@
 # For more details, see
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
+# Keep MIDI and TarsosDSP (used at runtime)
+-keep class org.billthefarmer.mididriver.** { *; }
+-keep class jp.kshoji.** { *; }
+-keep class be.tarsos.dsp.** { *; }
+
 # Add any project specific keep options here:
 
 # If your project uses WebView with JS, uncomment the following

@@ -231,7 +231,7 @@ public class MainThread {
         msg[1] = (byte) n;
         msg[2] = (byte) v;
 
-        midi.write(msg);
+        if (midi != null) midi.write(msg);
     }
 
 

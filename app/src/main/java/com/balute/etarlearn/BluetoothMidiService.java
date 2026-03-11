@@ -14,6 +14,7 @@ import com.balute.etarlearn.common.logger.Log;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Collections;
 import java.util.Set;
 import java.util.UUID;
 
@@ -23,7 +24,7 @@ import java.util.UUID;
  * Created by Amehty on 2017-06-06.
  */
 
-public class BluetoothMidiService {
+public class BluetoothMidiService implements MidiServiceCompat {
     // Debugging
     private static final String TAG = "BluetoothChatService";
 
@@ -66,7 +67,17 @@ public class BluetoothMidiService {
         mState = STATE_NONE;
         mNewState = mState;
         mHandler = handler;
-        device = mAdapter.getBondedDevices();
+        Set<BluetoothDevice> bonded;
+        try {
+            bonded = mAdapter.getBondedDevices();
+            if (bonded == null) {
+                bonded = Collections.emptySet();
+            }
+        } catch (SecurityException e) {
+            // BLUETOOTH_CONNECT required on API 31+; use empty set until permission granted
+            bonded = Collections.emptySet();
+        }
+        device = bonded;
     }
 
     /**

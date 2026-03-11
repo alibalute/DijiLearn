@@ -149,9 +149,14 @@ public class NoteManager {
             Element element = doc.getDocumentElement();
             element.normalize();
 
-
-            // NodeList of all the measures
-            NodeList measures = doc.getElementsByTagName("measure");
+            // Use only the first part's measures when score has multiple parts (e.g. Faryad, Ayriliq)
+            NodeList measures;
+            NodeList parts = doc.getElementsByTagName("part");
+            if (parts.getLength() > 0) {
+                measures = ((Element) parts.item(0)).getElementsByTagName("measure");
+            } else {
+                measures = doc.getElementsByTagName("measure");
+            }
 
             totalMeasures = measures.getLength(); // number of total measures
             //System.out.println("Measures: " + totalMeasures);
@@ -171,12 +176,25 @@ public class NoteManager {
                         Node directionNode = direction.item(0);
                         if (directionNode.getNodeType() == Node.ELEMENT_NODE) {
                             Element directionElem = (Element) directionNode;
-                            Element sound = (Element) directionElem.getElementsByTagName("sound").item(0);
-                            tempo = Float.parseFloat(sound.getAttribute("tempo") + "f");
-                            //System.out.println("tempo: " + tempo);
-                            tempoPerMillis = tempo / 60000.0f;
+                            NodeList soundList = directionElem.getElementsByTagName("sound");
+                            if (soundList.getLength() != 0) {
+                                Node soundNode = soundList.item(0);
+                                if (soundNode != null && soundNode.getNodeType() == Node.ELEMENT_NODE) {
+                                    Element sound = (Element) soundNode;
+                                    String tempoAttr = sound.getAttribute("tempo");
+                                    if (tempoAttr != null && !tempoAttr.isEmpty()) {
+                                        tempo = Float.parseFloat(tempoAttr);
+                                        tempoPerMillis = tempo / 60000.0f;
+                                    }
+                                }
+                            }
+                            if (tempoPerMillis == 0) {
+                                tempo = 60.0f;
+                                tempoPerMillis = tempo / 60000.0f;
+                            }
                         }
-                    } else {
+                    }
+                    if (tempoPerMillis == 0) {
                         tempo = 60.0f;
                         tempoPerMillis = tempo / 60000.0f;
                     }
@@ -199,7 +217,7 @@ public class NoteManager {
                                     fifths = Integer.parseInt(getValue("fifths", keyElem)); //key signature based on circle of fifths 0 for c major, 1 for g major -1 for fa major and so on
 
                                     mode = getValue("mode", keyElem);
-                                    //System.out.println("fifths: " + fifths + " mode: " + mode);
+                                    if (mode == null || mode.isEmpty()) mode = "major";
                                 }
                             }
 
@@ -228,8 +246,12 @@ public class NoteManager {
 
                             Element noteElem = (Element) note;
                             String s = noteElem.getAttribute("default-x");
-                            if (s != "") // for rest, there is no default-x, so make sure we wont parse it
-                                default_x = Float.parseFloat(noteElem.getAttribute("default-x"));
+                            if (s != null && !s.isEmpty()) {
+                                default_x = Float.parseFloat(s);
+                            } else {
+                                // No default-x (e.g. MusicXML from Harmony Assistant): use currX so note order and chord detection work
+                                default_x = currX;
+                            }
 
                             duration = Integer.parseInt(getValue("duration", noteElem));
 
@@ -293,11 +315,12 @@ public class NoteManager {
                                 Node restNode = rest.item(0);
                                 if (restNode.getNodeType() == Node.ELEMENT_NODE) {
                                     restFlag = true;
-                                    //System.out.println("rest" );
                                 }
-
+                                // First note may be a rest (no pitch yet); use defaults so KeySignature/display don't fail
+                                String restNoteName = (noteName != null) ? noteName : "C";
+                                int restOctave = (noteName != null) ? octaveNum : 4;
                                 //noteName,octaveNum,stringNum,fingerNum, measureNum, fifths, direction,dynamics,accidentals,effect,startX ,duration, divisions,length,noteHeight,baseY,lineGap, restFlag
-                                notes.add(0, new Notes(noteName, octaveNum, 2, fingerNum, measureNum, fifths, "up", "", accidentals, "", currX, duration, divisions, length, noteHeight, baseY, lineGap, restFlag));
+                                notes.add(0, new Notes(restNoteName, restOctave, 2, fingerNum, measureNum, fifths, "up", "", accidentals, "", currX, duration, divisions, length, noteHeight, baseY, lineGap, restFlag));
                                 //if the x position of the note in the xml is the same as the previous note, we are having a chord, so the total x should not increase
 
                                 currX += length;// + noteGap;
@@ -391,17 +414,20 @@ public class NoteManager {
     }
 
     public void draw(Canvas canvas) {
-
-        keySignature.draw(canvas);
-        float left = keySignature.getKeySpace();
         Paint paint = new Paint();
         paint.setColor(Color.BLACK);
         paint.setTextSize(2.5f * lineGap);
         paint.setTextAlign(Paint.Align.LEFT);
-        timeSigWidth = paint.measureText("4") + left;
 
-        canvas.drawText(String.valueOf(beatType), left, baseY, paint);//time signature b0ttom
-        canvas.drawText(String.valueOf(beats), left, baseY - (2 * lineGap), paint);//time signature top
+        // Draw time signature first (before key signature)
+        float timeSigLeft = 0f;
+        float timeSigOnlyWidth = Math.max(paint.measureText(String.valueOf(beats)), paint.measureText(String.valueOf(beatType))) + 4f;
+        canvas.drawText(String.valueOf(beatType), timeSigLeft, baseY, paint);
+        canvas.drawText(String.valueOf(beats), timeSigLeft, baseY - (2 * lineGap), paint);
+
+        keySignature.setDrawOffsetX(timeSigOnlyWidth);
+        keySignature.draw(canvas);
+        timeSigWidth = keySignature.getKeySpace();
 
         for (Notes n : notes) {
             // only draws the notes when they are before time signature and key signature

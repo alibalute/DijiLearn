@@ -57,7 +57,6 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private int barGap = sw/2;
     private int noteGap = 4;
     private int baseY = (sh/2) + 2*lineGap;
-    private ScrollBar scrollBar;
     private float scrollLeft;
     private float scrollLength;
     private float barStartX = sw/6;
@@ -109,6 +108,8 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private float firstBarLinePos;
     private float lastBarLinePos;
 
+    private volatile float pendingSeekProgress = -1f;
+
     private char[] sharps = "FCGDAE".toCharArray();
     private char[] flats = "BEADGC".toCharArray();
     private String natural = "\u266E";
@@ -139,7 +140,6 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         cursor = new Cursor(sw/3, 0, sw/3, sh, 0,Color.GREEN);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
         noteManager = new NoteManager(lineGap/2, baseY, lineGap, barGap, noteGap, is);
-        scrollBar = new ScrollBar(barStartX, lineGap/2,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);
@@ -196,7 +196,6 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
 
         scrollLeft = barStartX;
-        scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);
@@ -273,9 +272,15 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
                 case MotionEvent.ACTION_MOVE:
                     if (scrollable) {
-                        if (event.getX() - cX < scrollBar.getBar().right && event.getX() - cX + scoreLength > timeSigWidth) {
-                            barLineManager.resetX(event.getX() - cX);
-                            noteManager.resetX(event.getX() - cX);
+                        float scrollDistance = scoreLength - barLength;
+                        if (scrollDistance > 0 && event.getX() - cX < barStartX + barLength && event.getX() - cX + scoreLength > timeSigWidth) {
+                            float offset = event.getX() - cX;
+                            barLineManager.resetX(offset);
+                            noteManager.resetX(offset);
+                            float p = (cursorPos + barGap - offset) / scrollDistance;
+                            p = Math.max(0f, Math.min(1f, p));
+                            float range = barLength - scrollLength;
+                            if (range > 0) scrollLeft = barStartX + p * range;
                         }
                     }
                     break;
@@ -291,10 +296,44 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
 
 
+    /** Total duration of the lesson at current tempo (ms). Edit has no playback so seek bar stays scroll-based. */
+    public long getTotalDurationMs() {
+        if (scoreLength <= barLength || speed <= 0) return 0;
+        return (long) ((scoreLength - barLength) / speed);
+    }
+
+    public float getSeekProgress() {
+        if (scoreLength <= barLength) return -1f;
+        float range = barLength - scrollLength;
+        if (range <= 0) return 0f;
+        float p = (scrollLeft - barStartX) / range;
+        return Math.max(0f, Math.min(1f, p));
+    }
+
+    public void seekTo(float progress) {
+        pendingSeekProgress = Math.max(0f, Math.min(1f, progress));
+    }
+
+    private void applySeek(float p) {
+        if (noteManager == null || barLineManager == null || scoreLength <= barLength) return;
+        float range = barLength - scrollLength;
+        if (range <= 0) return;
+        scrollLeft = barStartX + p * range;
+        float scrollDistance = scoreLength - barLength;
+        float offset = cursorPos + barGap - p * scrollDistance;
+        barLineManager.resetX(offset);
+        noteManager.resetX(offset);
+    }
+
     /************************************************************************
      * Update
      */
     public void update() {
+        if (pendingSeekProgress >= 0f) {
+            float p = pendingSeekProgress;
+            pendingSeekProgress = -1f;
+            applySeek(p);
+        }
         progress = PLayActivity.getProgress();
         speed = progress*noteManager.getSpeed()/100; // speed of notes and barlines
 
@@ -341,8 +380,6 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
         canvas.drawColor(Color.WHITE);
 
-
-            scrollBar.draw(canvas);
             staff.draw(canvas);
             barLineManager.draw(canvas);
             cursor.draw(canvas);
@@ -380,6 +417,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     protected void sendMidi(int m, int p)
     {
+        if (midi == null) return;
         byte msg[] = new byte[2];
 
         msg[0] = (byte) m;
@@ -392,6 +430,7 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     protected void sendMidi(int m, int n, int v)
     {
+        if (midi == null) return;
         byte msg[] = new byte[3];
 
         msg[0] = (byte) m;
@@ -475,10 +514,6 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         thread.setBeat(beats);
         setMetronomeTempo((int)tempo);
         thread.setMetronomeOn(true);
-        boolean first = false;
-        while (thread.getCount() <= beats+1) {
-            thread.setMetronomeOn(true);
-        }
         startTime = System.currentTimeMillis();
         playing = true;
         if (!metronomeOn) {
@@ -503,13 +538,8 @@ class EditPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         ledger = new Ledger(cursorPos , baseY , lineGap);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
 
-
-        scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
-
         noteToPlayIndex = noteManager.getNotesSize() - 1;
         noteToPlay = noteManager.getNote(noteToPlayIndex);
-
-
 
         barLineManager.resetX(cursorPos + barGap);
         //noteManager.resetX(cursorPos + barGap);

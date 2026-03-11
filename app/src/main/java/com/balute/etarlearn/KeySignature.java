@@ -31,9 +31,15 @@ public class KeySignature implements LearnObject {
     private float keyLeftMargin ;
     private float signLength ;
     private float signHeight;
+    /** Offset added to all x positions so time signature can be drawn before the key. */
+    private float drawOffsetX;
 
     public float getKeySpace() {
-        return keyLeftMargin+( Math.abs(fifths)*signLength);
+        return drawOffsetX + keyLeftMargin + (Math.abs(fifths) * signLength);
+    }
+
+    public void setDrawOffsetX(float x) {
+        this.drawOffsetX = x;
     }
 
 
@@ -101,13 +107,13 @@ public class KeySignature implements LearnObject {
 
         if (fifths > 0) {
             for (RectF r : rectangles) {
-                canvas.drawText("#", r.left, r.bottom - spaceS, paint);
+                canvas.drawText("#", r.left + drawOffsetX, r.bottom - spaceS, paint);
             }
         }
 
         if (fifths < 0) {
             for (RectF r : rectangles) {
-                canvas.drawText("b", r.left, r.bottom - spaceF, paint);
+                canvas.drawText("b", r.left + drawOffsetX, r.bottom - spaceF, paint);
             }
         }
     }

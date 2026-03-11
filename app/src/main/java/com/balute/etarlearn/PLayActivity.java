@@ -1,9 +1,10 @@
 package com.balute.etarlearn;
 
 import android.Manifest;
-import android.support.annotation.NonNull;
-import android.support.v4.app.ActivityCompat;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import android.content.pm.PackageManager;
 
 
@@ -19,10 +20,10 @@ import android.media.MediaRecorder;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.CountDownTimer;
-import android.support.annotation.RequiresApi;
-import android.support.v4.app.FragmentActivity;
-import android.support.v4.app.FragmentTransaction;
-import android.support.v4.widget.DrawerLayout;
+import androidx.annotation.RequiresApi;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.drawerlayout.widget.DrawerLayout;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -50,7 +51,10 @@ import org.billthefarmer.mididriver.MidiDriver;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 
 import be.tarsos.dsp.AudioDispatcher;
 import be.tarsos.dsp.AudioEvent;
@@ -96,11 +100,16 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private CountDownTimer metronomeTimer;
 
     private SeekBar tempoChanger;
+    private SeekBar lessonSeekBar;
+    private boolean lessonSeekBarUserTouching = false;
+    private android.os.Handler lessonSeekUpdateHandler;
+    private Runnable lessonSeekUpdateRunnable;
     private TextView tempoValue;
     private Button save;
     private Button modeSelect;
     private Button backButton;
     private Button connectButton;
+    private TextView txtConnectStatus;
 
     private ImageButton play;
     private ImageButton pause;
@@ -130,8 +139,8 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     private InputStream is;
     private AudioDispatcher dispatcher;
 
-    private Spinner spinLessons;
-    private TextView lessonsText;
+    private Button btnPickLesson;
+    private TextView txtSelectedLesson;
 
     private RadioGroup radioGroup;
 
@@ -163,12 +172,17 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        switch (requestCode) {
-            case REQUEST_RECORD_AUDIO_PERMISSION:
-                permissionToRecordAccepted = grantResults[0] == PackageManager.PERMISSION_GRANTED;
-                break;
+        if (requestCode == REQUEST_RECORD_AUDIO_PERMISSION) {
+            permissionToRecordAccepted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            if (!permissionToRecordAccepted) {
+                finish();
+                return;
+            }
+            // Permission granted: start microphone for pitch detection if in pitch mode
+            if (pitchMode) {
+                initializePitchProcessor();
+            }
         }
-        if (!permissionToRecordAccepted) finish();
     }
 
     /** called in BluetoothMidiFragment when a NOTE_ON is read
@@ -179,7 +193,9 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
     @Override
     public void onNOTE_ONRead(int n, int vel, int stringNum, int direction, long startT ) {
-        gamePanel.checkNotesOn(n, vel, stringNum, direction, startT);
+        if (gamePanel != null) {
+            gamePanel.checkNotesOn(n, vel, stringNum, direction, startT);
+        }
     }
 
     /**
@@ -187,22 +203,128 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
      */
     @Override
     public void onNOTE_OFFRead(int eT, int noteNum) {
-        gamePanel.checkNoteOff(eT, noteNum);
+        if (gamePanel != null) {
+            gamePanel.checkNoteOff(eT, noteNum);
+        }
     }
 
+    /**
+     * Set content to a single root with the panel (SurfaceView) and the play UI overlay.
+     * Avoids BufferQueueProducer "disconnect: not connected" by not changing the view hierarchy after the SurfaceView is attached.
+     */
+    /** Horizontal margin (dp) so rotated panel does not go under phone navigation/buttons. */
+    private static final float PANEL_SIDE_MARGIN_DP = 50f;
 
+    private void setPanelAndOverlayAsContent(View panel) {
+        try {
+            android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+            root.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            int sideMarginPx = (int) (PANEL_SIDE_MARGIN_DP * getResources().getDisplayMetrics().density);
+            android.widget.FrameLayout.LayoutParams panelParams = new android.widget.FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            panelParams.setMargins(sideMarginPx, 0, sideMarginPx, 0);
+            root.addView(panel, panelParams);
+            View overlay = LayoutInflater.from(this).inflate(R.layout.activity_play, root, false);
+            android.widget.FrameLayout.LayoutParams overlayParams = new android.widget.FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            overlayParams.setMargins(sideMarginPx, 0, sideMarginPx, 0);
+            root.addView(overlay, overlayParams);
+            setContentView(root);
+            Log.d(TAG, "setPanelAndOverlayAsContent: panel and overlay set");
+        } catch (Throwable t) {
+            Log.e(TAG, "setPanelAndOverlayAsContent failed", t);
+            setContentView(panel);
+            Toast.makeText(this, "UI overlay failed: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Collects all .xml asset paths under the given path (recursive). */
+    private void listXmlAssetsIn(String path, List<String> out) {
+        try {
+            String[] names = getAssets().list(path);
+            if (names == null) return;
+            for (String name : names) {
+                String full = path.isEmpty() ? name : path + "/" + name;
+                if (name.endsWith(".xml")) {
+                    out.add(full);
+                } else if (!name.contains(".")) {
+                    listXmlAssetsIn(full, out);
+                }
+            }
+        } catch (IOException e) {
+            Log.e(TAG, "listXmlAssetsIn failed: " + path, e);
+        }
+    }
+
+    /** Shows a popup file browser listing .xml from assets and user-added lessons; on selection loads that lesson. */
+    private void showLessonFileBrowser() {
+        final List<String> paths = new ArrayList<>();
+        listXmlAssetsIn("", paths);
+        paths.addAll(LessonUtils.listUserLessonPaths(this));
+        Collections.sort(paths, String.CASE_INSENSITIVE_ORDER);
+        if (paths.isEmpty()) {
+            Toast.makeText(this, "No lesson files found", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final List<String> displayNames = new ArrayList<>();
+        for (String path : paths) {
+            displayNames.add(LessonUtils.displayNameFromPath(path));
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, androidx.appcompat.R.style.Theme_AppCompat_Dialog_Alert);
+        builder.setTitle("Pick a lesson");
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, displayNames);
+        builder.setAdapter(adapter, (dialog, which) -> {
+            String path = paths.get(which);
+            try {
+                if (is != null) {
+                    is.close();
+                }
+                is = LessonUtils.openLessonStream(this, path);
+                songName = displayNames.get(which);
+                if (txtSelectedLesson != null) txtSelectedLesson.setText(songName);
+                if (playPanel != null) playPanel.populateAndReset(is);
+                if (pitchPanel != null) pitchPanel.populateAndReset(is);
+                if (gamePanel != null) gamePanel.populateAndReset(is);
+                if (editPanel != null) editPanel.populateAndReset(is);
+                tempo = NoteManager.getTempo();
+                tempoChanger = (SeekBar) findViewById(R.id.tempoChanger);
+                if (tempoChanger != null) tempoChanger.setProgress((int) tempo);
+            } catch (IOException e) {
+                Log.e(TAG, "Could not open lesson: " + path, e);
+                Toast.makeText(this, "Could not open: " + path, Toast.LENGTH_SHORT).show();
+            }
+        });
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.show();
+    }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Thread.setDefaultUncaughtExceptionHandler((thread, throwable) -> {
+            Log.e(TAG, "Uncaught exception", throwable);
+            runOnUiThread(() -> Toast.makeText(PLayActivity.this,
+                "Error: " + (throwable.getMessage() != null ? throwable.getMessage() : throwable.getClass().getSimpleName()),
+                Toast.LENGTH_LONG).show());
+        });
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN );
         this.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
-        DisplayMetrics dm = new DisplayMetrics();
-        getWindowManager().getDefaultDisplay().getMetrics(dm);
-        Constants.SCREEN_WIDTH = dm.widthPixels;
-        Constants.SCREEN_HEIGHT = dm.heightPixels;
+        int width;
+        int height;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            android.graphics.Rect bounds = getWindowManager().getCurrentWindowMetrics().getBounds();
+            width = bounds.width();
+            height = bounds.height();
+        } else {
+            DisplayMetrics dm = new DisplayMetrics();
+            getWindowManager().getDefaultDisplay().getMetrics(dm);
+            width = dm.widthPixels;
+            height = dm.heightPixels;
+        }
+        Constants.SCREEN_WIDTH = width;
+        Constants.SCREEN_HEIGHT = height;
 
         sh = Constants.SCREEN_HEIGHT;
         sw = Constants.SCREEN_WIDTH;
@@ -212,10 +334,13 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         baseY = (sh/2) + 2*lineGap;
 
 
-        midi = new MidiDriver();
-            ActivityCompat.requestPermissions(this, permissions, REQUEST_RECORD_AUDIO_PERMISSION);
-
-
+        try {
+                midi = MidiDriver.getInstance(this);
+            } catch (Throwable e) {
+                midi = null;
+                Toast.makeText(this, R.string.midi_unavailable_no_sound, Toast.LENGTH_LONG).show();
+            }
+            // RECORD_AUDIO is requested only in pitch mode (when creating the pitch processor below).
 
             //File file = new File("/Users/mehty/Downloads/EtarLearn2/app/src/main/res/raw/file.txt");
        // String fileName = "file23.txt";
@@ -226,7 +351,11 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         try {
 
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-            type = Typeface.createFromAsset(getAssets(), "fonts/Musica Regular.ttf");
+            try {
+                type = Typeface.createFromAsset(getAssets(), "fonts/Musica Regular.ttf");
+            } catch (Exception e) {
+                type = Typeface.DEFAULT;
+            }
 
 
             //fos = openFileOutput(fileName, Context.MODE_APPEND);
@@ -237,85 +366,112 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             //fos = new FileOutputStream(file, true);
 
             Intent intent = getIntent();
-            if (intent.getCategories() != null) {
+            android.os.Bundle extras = intent != null ? intent.getExtras() : null;
+            if (intent != null && intent.getCategories() != null && extras != null) {
                 if (intent.getCategories().contains("play mode")) {
-                    String e = intent.getExtras().getString("play mode");
-                    is = getAssets().open(e + ".xml");
-                    playPanel = new PlayPanel(this, is, midi);
-                    setContentView(playPanel);
-                    playMode = true;
+                    String e = extras.getString("play mode");
+                    if (e == null || e.isEmpty()) { Toast.makeText(this, "No song selected", Toast.LENGTH_SHORT).show(); return; }
+                    try {
+                        is = getAssets().open(e + ".xml");
+                        playPanel = new PlayPanel(this, is, midi);
+                        setPanelAndOverlayAsContent(playPanel);
+                        playMode = true;
+                    } catch (Throwable t) {
+                        Log.e(TAG, "Opening play panel failed", t);
+                        Toast.makeText(this, "Could not open song: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()), Toast.LENGTH_LONG).show();
+                        finish();
+                        return;
+                    }
                 } else if (intent.getCategories().contains("game mode")) {
-                    String e = intent.getExtras().getString("game mode");
+                    String e = extras.getString("game mode");
+                    if (e == null || e.isEmpty()) { Toast.makeText(this, "No song selected", Toast.LENGTH_SHORT).show(); return; }
                     is = getAssets().open(e + ".xml");
                     gamePanel = new GamePanel(this, is, midi);
-                    setContentView(gamePanel);
+                    setPanelAndOverlayAsContent(gamePanel);
                     gameMode = true;
                 } else if (intent.getCategories().contains("edit mode")) {
-                    String e = intent.getExtras().getString("edit mode");
+                    String e = extras.getString("edit mode");
+                    if (e == null || e.isEmpty()) { Toast.makeText(this, "No song selected", Toast.LENGTH_SHORT).show(); return; }
                     is = getAssets().open(e + ".xml");
                     editPanel = new EditPanel(this, is, midi);
-                    setContentView(editPanel);
+                    setPanelAndOverlayAsContent(editPanel);
                     editMode = true;
                 } else if (intent.getCategories().contains("pitch mode")) {
-                    String e = intent.getExtras().getString("pitch mode");
+                    String e = extras.getString("pitch mode");
+                    if (e == null || e.isEmpty()) { Toast.makeText(this, "No song selected", Toast.LENGTH_SHORT).show(); return; }
                     is = getAssets().open(e + ".xml");
                     pitchPanel = new PitchPanel(this, is, midi);
-                    setContentView(pitchPanel);
+                    setPanelAndOverlayAsContent(pitchPanel);
                     pitchMode = true;
                 }
             } else {
-                String xml = intent.getExtras().getString("xml");
-                if (xml != null) {
-                    is = getAssets().open(xml);
-                    songName = xml.replace(".xml", "");
-                } else {
-                    Toast.makeText(this, "could not find the xml file", Toast.LENGTH_LONG).show();
+                if (extras == null) {
+                    Toast.makeText(this, "Missing intent data", Toast.LENGTH_SHORT).show();
+                    finish();
+                    return;
                 }
+                String xml = extras.getString("xml");
+                if (xml == null || xml.isEmpty()) {
+                    Toast.makeText(this, "No song file specified", Toast.LENGTH_LONG).show();
+                    finish();
+                    return;
+                }
+                if (!xml.endsWith(".xml")) {
+                    xml = xml + ".xml";
+                }
+                try {
+                    is = LessonUtils.openLessonStream(this, xml);
+                } catch (Throwable t) {
+                    Log.e(TAG, "Could not open lesson: " + xml, t);
+                    Toast.makeText(this, "Could not open song file: " + xml, Toast.LENGTH_LONG).show();
+                    finish();
+                    return;
+                }
+                songName = LessonUtils.displayNameFromPath(xml);
 
-                mode = intent.getExtras().getString("mode");
-                if (mode != null) {
+                mode = extras.getString("mode");
+                if (mode == null || mode.isEmpty()) {
+                    Toast.makeText(this, "Not the right mode...", Toast.LENGTH_LONG).show();
+                    finish();
+                    return;
+                }
+                try {
                     switch (mode) {
-
                         case "play mode":
-
-
-
                             playPanel = new PlayPanel(this, is, midi);
-                            setContentView(playPanel);
+                            setPanelAndOverlayAsContent(playPanel);
                             playMode = true;
                             break;
                         case "edit mode":
-
                             editPanel = new EditPanel(this, is, midi);
-                            setContentView(editPanel);
+                            setPanelAndOverlayAsContent(editPanel);
                             editMode = true;
                             break;
                         case "game mode":
-
                             gamePanel = new GamePanel(this, is, midi);
-                            setContentView(gamePanel);
+                            setPanelAndOverlayAsContent(gamePanel);
                             gameMode = true;
                             break;
                         case "pitch mode":
-
-                           pitchPanel = new PitchPanel(this, is, midi);
-                          setContentView(pitchPanel);
-                           pitchMode = true;
+                            pitchPanel = new PitchPanel(this, is, midi);
+                            setPanelAndOverlayAsContent(pitchPanel);
+                            pitchMode = true;
                             break;
+                        default:
+                            Toast.makeText(this, "Unknown mode: " + mode, Toast.LENGTH_LONG).show();
+                            finish();
+                            return;
                     }
-                } else {
-                    Toast.makeText(this, "not the right mode...", Toast.LENGTH_LONG).show();
+                } catch (Throwable t) {
+                    Log.e(TAG, "Opening panel failed", t);
+                    Toast.makeText(this, "Could not open: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()), Toast.LENGTH_LONG).show();
+                    finish();
+                    return;
                 }
             }
 
 
-            //XMLWriter(NoteManager.getNotes(), fos);
-
-           // System.out.println(fos);
-           ViewGroup.LayoutParams lp =
-                   new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-            View secondLayerView = LayoutInflater.from(this).inflate(R.layout.activity_play, null, false);
-         addContentView(secondLayerView, lp);
+            // Overlay is already added by setPanelAndOverlayAsContent()
 
             //drawerLayout = (DrawerLayout) findViewById(R.id.drawer_layout);
            // drawerLayout.bringToFront();
@@ -340,61 +496,21 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
 
 
-        //load list of lessons in the spinner
-        spinLessons = (Spinner) findViewById(R.id.spinLessons);
-        ArrayAdapter<CharSequence> lessonsAdapter = ArrayAdapter.createFromResource(this,
-                R.array.song_names, android.R.layout.simple_spinner_item);
-        // Drop down layout style - list view with radio button
-        lessonsAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        // attaching data adapter to spinner
-        spinLessons.setAdapter(lessonsAdapter);
-
-        //set the default value for the lessons spinner
-        spinLessons.setSelection(0); //this.xml
-
-        spinLessons.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                String songName = parent.getItemAtPosition(position).toString();
-                try {
-                    //
-                    is.close();
-
-                    is = getAssets().open(songName + ".xml");
-
-
-                    if(playPanel != null) {
-                        playPanel.populateAndReset(is);
-                        //playPanel.noteManager.draw(playPanel.thread.canvas);
-                    }
-                    if(pitchPanel != null) {
-                        pitchPanel.populateAndReset(is);
-                       // pitchPanel.noteManager.draw(pitchPanel.thread.canvas);
-                       // pitchPanel.update();
-                    }
-                    if(gamePanel != null) {
-                        gamePanel.populateAndReset(is);
-                        //gamePanel.noteManager.draw(gamePanel.thread.canvas);
-                    }
-                    if(editPanel != null) {
-                        editPanel.populateAndReset(is);
-                       // editPanel.noteManager.draw(editPanel.thread.canvas);
-                    }
-                    tempo = NoteManager.getTempo(); //for the first time, get tempo from the notemanager, i.e. from the xml file
-                    tempoChanger = (SeekBar) findViewById(R.id.tempoChanger);
-                    tempoChanger.setProgress((int) tempo);
-
-
-
-                }catch(IOException e) {e.printStackTrace();}
-
-
-
+        // Pick lesson button: show popup file browser with .xml assets
+        btnPickLesson = (Button) findViewById(R.id.btnPickLesson);
+        txtSelectedLesson = (TextView) findViewById(R.id.txtSelectedLesson);
+        if (btnPickLesson != null) {
+            btnPickLesson.setText("Pick a lesson");
+            if (txtSelectedLesson != null && songName != null && !songName.isEmpty()) {
+                txtSelectedLesson.setText(songName);
             }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {}
-        });
+            btnPickLesson.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    showLessonFileBrowser();
+                }
+            });
+        }
 /*
         radioGroup = (RadioGroup)findViewById(R.id.modeRadiogroup );
         radioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener()
@@ -460,37 +576,47 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
             int sampleRate = getValidSampleRates();
             int bufferSize = 7168;
             int bufferOverLap = 0;
-
-            dispatcher =
-                    AudioDispatcherFactory.fromDefaultMicrophone(sampleRate, bufferSize, bufferOverLap);
-
-            PitchDetectionHandler pdh = new PitchDetectionHandler() {
-                @Override
-                public void handlePitch(PitchDetectionResult res, AudioEvent e) {
-                    final float pitchInHz = res.getPitch();
-                    final boolean isPitched = res.isPitched();
-                    runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (isPitched) {
-                                long startTime = System.currentTimeMillis();
-                                if(pitchPanel != null)
-                                    processPitch(pitchInHz, startTime);
-                            }
-                        }
-                    });
+            if (ActivityCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                // Request permission; mic will start in onRequestPermissionsResult when user grants
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.RECORD_AUDIO}, REQUEST_RECORD_AUDIO_PERMISSION);
+            } else {
+                try {
+                    dispatcher =
+                            AudioDispatcherFactory.fromDefaultMicrophone(sampleRate, bufferSize, bufferOverLap);
+                } catch (IllegalStateException e) {
+                    Log.e(TAG, "Microphone not ready (AudioRecord uninitialized)", e);
+                    Toast.makeText(this, getString(R.string.mic_not_available), Toast.LENGTH_SHORT).show();
+                } catch (SecurityException e) {
+                    Log.e(TAG, "RECORD_AUDIO permission denied or mic access failed", e);
                 }
-            };
+            }
 
-            AudioProcessor pitchProcessor =
-                    new PitchProcessor(PitchProcessor.PitchEstimationAlgorithm.FFT_YIN, 44100, bufferSize, pdh);
-            dispatcher.addAudioProcessor(pitchProcessor);
+            if (dispatcher != null) {
+                PitchDetectionHandler pdh = new PitchDetectionHandler() {
+                    @Override
+                    public void handlePitch(PitchDetectionResult res, AudioEvent e) {
+                        final float pitchInHz = res.getPitch();
+                        final boolean isPitched = res.isPitched();
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (isPitched) {
+                                    long startTime = System.currentTimeMillis();
+                                    if(pitchPanel != null)
+                                        processPitch(pitchInHz, startTime);
+                                }
+                            }
+                        });
+                    }
+                };
 
-            Thread audioThread = new Thread(dispatcher, "Audio Thread");
-            audioThread.start();
+                AudioProcessor pitchProcessor =
+                        new PitchProcessor(PitchProcessor.PitchEstimationAlgorithm.FFT_YIN, 44100, bufferSize, pdh);
+                dispatcher.addAudioProcessor(pitchProcessor);
 
-
-
+                Thread audioThread = new Thread(dispatcher, "Audio Thread");
+                audioThread.start();
+            }
         }
 
         pitchText = (TextView) findViewById(R.id.pitchText);
@@ -501,10 +627,10 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         //only in singing mode (pitchmode) the following views on the bottome of the screen are visible
         if(!pitchMode)
         {
-            pitchText.setVisibility(View.INVISIBLE);
-            noteText.setVisibility(View.INVISIBLE);
-            pitch.setVisibility(View.INVISIBLE);
-            note.setVisibility(View.INVISIBLE);
+            if (pitchText != null) pitchText.setVisibility(View.INVISIBLE);
+            if (noteText != null) noteText.setVisibility(View.INVISIBLE);
+            if (pitch != null) pitch.setVisibility(View.INVISIBLE);
+            if (note != null) note.setVisibility(View.INVISIBLE);
 
         }
 
@@ -515,38 +641,39 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
 
         if (editMode) {
-            play.setVisibility(View.INVISIBLE);
-            pause.setVisibility(View.INVISIBLE);
-            rew.setVisibility(View.INVISIBLE);
+            if (play != null) play.setVisibility(View.INVISIBLE);
+            if (pause != null) pause.setVisibility(View.INVISIBLE);
+            if (rew != null) rew.setVisibility(View.INVISIBLE);
 
         }
 
-
-
-
+        if (play != null)
         play.setOnClickListener(new ImageButton.OnClickListener() {
 
             @Override
             public void onClick(View view) {
-
-                if(playPanel != null) {
-                    playPanel.startPlaying();
+                try {
+                    if(playPanel != null) {
+                        playPanel.startPlaying();
+                    }
+                    if(pitchPanel != null) {
+                        pitchPanel.startPlaying();
+                    }
+                    if(gamePanel != null) {
+                        gamePanel.startPlaying();
+                    }
+                    if(editPanel != null) {
+                        editPanel.startPlaying();
+                    }
+                } catch (Throwable t) {
+                    Log.e(TAG, "Play button onClick crash", t);
+                    String msg = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
+                    Toast.makeText(PLayActivity.this, "Play failed: " + msg, Toast.LENGTH_LONG).show();
                 }
-                if(pitchPanel != null) {
-                    pitchPanel.startPlaying();
-                }
-                if(gamePanel != null) {
-                    gamePanel.startPlaying();
-
-                }
-                if(editPanel != null) {
-                    editPanel.startPlaying();
-                }
-
-
             }
         });
 
+        if (pause != null)
         pause.setOnClickListener(new ImageButton.OnClickListener() {
 
             @Override
@@ -573,6 +700,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
         });
 
         //rewind button
+        if (rew != null)
         rew.setOnClickListener(new ImageButton.OnClickListener() {
 
             @Override
@@ -601,6 +729,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
         //this button bring the mode selection page
         backButton = (Button)findViewById(R.id.backButton);
+        if (backButton != null)
         backButton.setOnClickListener(new Button.OnClickListener(){
 
             @Override
@@ -622,44 +751,54 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
 
 
-        //connect button to connect to bluetooth device
-        connectButton = (Button)findViewById(R.id.connectButton);
-        connectButton.setOnClickListener(new Button.OnClickListener(){
+        //connect button to connect to bluetooth device or disconnect when connected
+        connectButton = (Button) findViewById(R.id.connectButton);
+        txtConnectStatus = (TextView) findViewById(R.id.txtConnectStatus);
+        if (connectButton != null) {
+            connectButton.setOnClickListener(new Button.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    if (btMidiFragment != null && btMidiFragment.isConnected()) {
+                        btMidiFragment.disconnect();
+                    } else if (btMidiFragment != null) {
+                        Intent serverIntent = new Intent(PLayActivity.this, DeviceListActivity.class);
+                        btMidiFragment.startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_INSECURE);
+                    }
+                }
+            });
+        }
 
-            @Override
-            public void onClick(View view) {
-
-                Intent serverIntent = new Intent(PLayActivity.this, DeviceListActivity.class);
-                btMidiFragment.startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_INSECURE);
-            }
-        });
-
+        if (connectButton != null)
         switch(mode)
         {
             case "play mode":
                 connectButton.setEnabled(false);
                 connectButton.setVisibility(View.INVISIBLE);
+                if (txtConnectStatus != null) txtConnectStatus.setVisibility(View.GONE);
                 break;
             case "game mode":
                 connectButton.setEnabled(true);
                 connectButton.setVisibility(View.VISIBLE);
-
                 break;
             case "edit mode":
                 connectButton.setEnabled(false);
                 connectButton.setVisibility(View.INVISIBLE);
-
+                if (txtConnectStatus != null) txtConnectStatus.setVisibility(View.GONE);
                 break;
             case "pitch mode":
                 connectButton.setEnabled(false);
                 connectButton.setVisibility(View.INVISIBLE);
-
+                if (txtConnectStatus != null) txtConnectStatus.setVisibility(View.GONE);
                 break;
         }
-
-
+        if (btMidiFragment != null && connectButton != null) {
+            updateConnectButtonState(btMidiFragment.getState());
+        } else if (txtConnectStatus != null) {
+            txtConnectStatus.setVisibility(View.GONE);
+        }
 
         metronomeSwitch = (Switch) findViewById(R.id.metronome);
+        if (metronomeSwitch != null) {
         metronomeSwitch.setChecked(false);
 
         metronomeSwitch.setOnCheckedChangeListener(new Switch.OnCheckedChangeListener() {
@@ -706,53 +845,113 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
                 } */
             }
         });
+        }
 
         //initially get the tempo from NoteManager
         tempo = NoteManager.getTempo();
         tempoChanger = (SeekBar) findViewById(R.id.tempoChanger);
+        if (tempoChanger != null) {
         tempoChanger.setProgress((int)tempo);
-
+        }
         tempoValue = (TextView)  findViewById(R.id.tempoValue);
-        tempoValue.setText(String.valueOf(tempo));
+        if (tempoValue != null) tempoValue.setText(String.valueOf(tempo));
 
+        if (tempoChanger != null)
         tempoChanger.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int p, boolean b) {
                 tempo = (float) p;
-
-
-
-
-                if(playPanel != null) {
-                    playPanel.setMetronomeTempo((int)tempo);
-
-                }
-                if(pitchPanel != null) {
-                    pitchPanel.setMetronomeTempo((int)tempo);
-
-                }
-                if(gamePanel != null) {
-                    gamePanel.setMetronomeTempo((int)tempo);
-
-                }
-                if(editPanel != null) {
-                    editPanel.setMetronomeTempo((int)tempo);
-
-                }
-
-
+                if(playPanel != null) playPanel.setMetronomeTempo((int)tempo);
+                if(pitchPanel != null) pitchPanel.setMetronomeTempo((int)tempo);
+                if(gamePanel != null) gamePanel.setMetronomeTempo((int)tempo);
+                if(editPanel != null) editPanel.setMetronomeTempo((int)tempo);
                 tempoValue.setText(String.valueOf(tempo));
             }
-
             @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-
-            }
-
+            public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-            }
+            public void onStopTrackingTouch(SeekBar seekBar) {}
         });
+
+        lessonSeekBar = (SeekBar) findViewById(R.id.lessonSeekBar);
+        if (lessonSeekBar != null) {
+            lessonSeekBar.setMax(1);
+            lessonSeekBar.setProgress(0);
+            lessonSeekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                @Override
+                public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                    if (fromUser) {
+                        int max = seekBar.getMax();
+                        float p = (max > 0) ? ((float) progress / max) : 0f;
+                        if (playMode && playPanel != null) playPanel.seekTo(p);
+                        else if (gameMode && gamePanel != null) gamePanel.seekTo(p);
+                        else if (editMode && editPanel != null) editPanel.seekTo(p);
+                        else if (pitchMode && pitchPanel != null) pitchPanel.seekTo(p);
+                    }
+                }
+                @Override
+                public void onStartTrackingTouch(SeekBar seekBar) {
+                    lessonSeekBarUserTouching = true;
+                }
+                @Override
+                public void onStopTrackingTouch(SeekBar seekBar) {
+                    lessonSeekBarUserTouching = false;
+                }
+            });
+            lessonSeekUpdateHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+            lessonSeekUpdateRunnable = new Runnable() {
+                @Override
+                public void run() {
+                    if (lessonSeekBar == null || lessonSeekBarUserTouching) {
+                        lessonSeekUpdateHandler.postDelayed(this, 200);
+                        return;
+                    }
+                    float p = -1f;
+                    long totalMs = 0;
+                    if (playMode && playPanel != null) {
+                        p = playPanel.getSeekProgress();
+                        totalMs = playPanel.getTotalDurationMs();
+                    } else if (gameMode && gamePanel != null) {
+                        p = gamePanel.getSeekProgress();
+                        totalMs = gamePanel.getTotalDurationMs();
+                    } else if (editMode && editPanel != null) {
+                        p = editPanel.getSeekProgress();
+                        totalMs = editPanel.getTotalDurationMs();
+                    } else if (pitchMode && pitchPanel != null) {
+                        p = pitchPanel.getSeekProgress();
+                        totalMs = pitchPanel.getTotalDurationMs();
+                    }
+                    if (p >= 0f && totalMs > 0) {
+                        int maxSec = Math.max(1, (int) (totalMs / 1000));
+                        if (lessonSeekBar.getMax() != maxSec)
+                            lessonSeekBar.setMax(maxSec);
+                        int progressSec = (int) (p * maxSec);
+                        if (progressSec != lessonSeekBar.getProgress())
+                            lessonSeekBar.setProgress(progressSec);
+                    }
+                    lessonSeekUpdateHandler.postDelayed(this, 200);
+                }
+            };
+            lessonSeekUpdateHandler.postDelayed(lessonSeekUpdateRunnable, 300);
+        }
+    }
+
+    /** Updates Connect button and status text based on BLE/Bluetooth state. Called by BlutoothMidiFragment. */
+    public void updateConnectButtonState(int state) {
+        if (connectButton == null) return;
+        if (state == BleMidiService.STATE_CONNECTED) {
+            connectButton.setText("Disconnect");
+            if (txtConnectStatus != null) {
+                txtConnectStatus.setText("connected");
+                txtConnectStatus.setVisibility(View.VISIBLE);
+            }
+        } else {
+            connectButton.setText("Connect");
+            if (txtConnectStatus != null) {
+                txtConnectStatus.setText("disconnected");
+                txtConnectStatus.setVisibility(gameMode ? View.VISIBLE : View.GONE);
+            }
+        }
     }
 
     /**
@@ -1004,11 +1203,10 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
        if (midi != null)
             midi.start(); //this can go to playpanel, gamepanel, and so on
-         initializePitchProcessor();
-
-
-
-
+        // Only start pitch/microphone when in pitch (singing) mode; matches onCreate logic.
+        if (pitchMode) {
+            initializePitchProcessor();
+        }
     }
 
     // On pause
@@ -1016,21 +1214,19 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     @Override
     protected void onPause() {
         super.onPause();
-
-        // Stop midi
-
+        if (lessonSeekUpdateHandler != null && lessonSeekUpdateRunnable != null)
+            lessonSeekUpdateHandler.removeCallbacks(lessonSeekUpdateRunnable);
         if (midi != null)
             midi.stop();
         if (dispatcher != null) {
             dispatcher.stop();
             dispatcher = null;
         }
-
-
     }
 
     protected void sendMidi(int m, int p)
     {
+        if (midi == null) return;
         byte msg[] = new byte[2];
 
         msg[0] = (byte) m;
@@ -1041,6 +1237,7 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
     protected void sendMidi(int m, int n, int v)
     {
+        if (midi == null) return;
         byte msg[] = new byte[3];
 
         msg[0] = (byte) m;
@@ -1061,12 +1258,28 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
     }
     private void initializePitchProcessor()
     {
+        if (dispatcher != null) {
+            return; // already running (e.g. from onCreate)
+        }
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            Log.w(TAG, "initializePitchProcessor: RECORD_AUDIO permission not granted");
+            return;
+        }
         int sampleRate = getValidSampleRates();
         int bufferSize = 7168;
         int bufferOverLap = 0;
 
-        dispatcher =
-                AudioDispatcherFactory.fromDefaultMicrophone(sampleRate, bufferSize, bufferOverLap);
+        try {
+            dispatcher =
+                    AudioDispatcherFactory.fromDefaultMicrophone(sampleRate, bufferSize, bufferOverLap);
+        } catch (IllegalStateException e) {
+            Log.e(TAG, "Microphone not ready (AudioRecord uninitialized)", e);
+            runOnUiThread(() -> Toast.makeText(this, getString(R.string.mic_not_available), Toast.LENGTH_SHORT).show());
+            return;
+        } catch (SecurityException e) {
+            Log.e(TAG, "RECORD_AUDIO permission denied or mic access failed", e);
+            return;
+        }
 
         PitchDetectionHandler pdh = new PitchDetectionHandler() {
             @Override
@@ -1092,10 +1305,6 @@ public class PLayActivity extends FragmentActivity implements MidiDriver.OnMidiS
 
         Thread audioThread = new Thread(dispatcher, "Audio Thread");
         audioThread.start();
-
-
-
-
     }
 
 

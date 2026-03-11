@@ -9,8 +9,10 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.util.DisplayMetrics;
 import android.view.MotionEvent;
+import android.util.Log;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
+import android.widget.Toast;
 
 import org.billthefarmer.mididriver.MidiDriver;
 
@@ -58,8 +60,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private int barGap ;
     private int noteGap;
     private int baseY ;
-    private ScrollBar scrollBar;
-    private float scrollLeft;
+    private volatile float scrollLeft;
     private float scrollLength;
     private float barStartX ;
     private float barLength ;
@@ -103,6 +104,8 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     // time variables
     private long startTime;
+    /** Time of last frame used for note/bar movement delta (so we apply speed * delta, not speed * total elapsed). */
+    private long lastMovementTime;
     private long initTime;
     private ArrayList<Long> noteOnStartTime = new ArrayList<>();
 
@@ -114,6 +117,11 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     private float scrollBarSpeed;
     private float firstBarLinePos;
     private float lastBarLinePos;
+
+    /** Pending seek (0..1). Applied on panel thread in update(). -1 = none. */
+    private volatile float pendingSeekProgress = -1f;
+    /** Playback position in ms when paused, so seek bar does not advance. */
+    private long pausedPositionMs;
 
     private char[] sharps = "FCGDAE".toCharArray();
     private char[] flats = "BEADGC".toCharArray();
@@ -127,10 +135,14 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     private NoteCallBack callBack;
 
+    /** Shown once when update() or draw() throws so user sees an error message. */
+    private boolean errorToastShown;
+
     public PlayPanel(Context context, InputStream is, MidiDriver m) {
         super(context);
-
-
+        if (is == null) {
+            throw new IllegalArgumentException("PlayPanel requires a non-null InputStream (song XML)");
+        }
 
         sh = Constants.SCREEN_HEIGHT;
         sw = Constants.SCREEN_WIDTH;
@@ -177,13 +189,8 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         ledger = new Ledger(cursorPos , baseY , lineGap);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
 
-
-        scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
-
         noteToPlayIndex = noteManager.getNotesSize() - 1;
-        //noteToPlay = noteManager.getNote(noteToPlayIndex);
-
-
+        noteToPlay = (noteToPlayIndex >= 0) ? noteManager.getNote(noteToPlayIndex) : null;
 
         barLineManager.resetX(cursorPos + barGap);
         noteManager.resetX(cursorPos + barGap);
@@ -191,7 +198,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();
         scoreLength = totalMeasure * barGap;
-        scrollLength = ((sw-barStartX-16) * barLength) / scoreLength;
+        scrollLength = (scoreLength > 0) ? ((sw - barStartX - 16) * barLength) / scoreLength : barLength;
 
         // initializing the array of flags to zero. No notes are played
         notesPlayed = new ArrayList<>();
@@ -241,10 +248,9 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         noteManager.resetX(cursorPos + barGap);
 
         scrollLeft = barStartX;
-        scrollBar = new ScrollBar(barStartX, lineGap,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
 
         noteToPlayIndex = noteManager.getNotesSize() - 1;
-        noteToPlay = noteManager.getNote(noteToPlayIndex);
+        noteToPlay = (noteToPlayIndex >= 0) ? noteManager.getNote(noteToPlayIndex) : null;
 
         for (int i = 0; i < noteManager.getNotesSize(); i++) {
             notesPlayed.set(i,0);
@@ -260,8 +266,10 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         noteStop = false;
         playedNotes.clear();
 
-        thread.setRunning(false);
-        thread.resetMetronome();
+        if (thread != null) {
+            thread.setRunning(false);
+            thread.resetMetronome();
+        }
 
         startTime = System.currentTimeMillis();
     }
@@ -273,68 +281,67 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     @Override
     public void surfaceCreated(SurfaceHolder holder) {
-        thread = new MainThread(getHolder(), this, null, null, null, midi);
-
-        thread.setRunning(true);
-        thread.start();
-
+        try {
+            thread = new MainThread(getHolder(), this, null, null, null, midi);
+            thread.setRunning(true);
+            thread.start();
+        } catch (Throwable t) {
+            Log.e(TAG, "surfaceCreated failed", t);
+            thread = null;
+            if (getContext() instanceof android.app.Activity) {
+                ((android.app.Activity) getContext()).runOnUiThread(() ->
+                    Toast.makeText(getContext(), "PlayPanel start failed: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()), Toast.LENGTH_LONG).show()
+                );
+            }
+        }
     }
 
     @Override
     public void surfaceDestroyed(SurfaceHolder holder) {
-        boolean retry = true;
-        while(retry) {
-            try {
+        try {
+            if (thread != null) {
                 thread.setRunning(false);
                 thread.cancel();
-            } catch (Exception e) {
-                e.printStackTrace();
             }
-            retry = false;
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-
+        try {
+            if (barLineManager == null) return true;
             switch (event.getAction()) {
                 case MotionEvent.ACTION_DOWN:
                     if (!over && !playing) {
-                        if (scrollBar.getBar().contains(event.getX(), event.getY())) {
-                            scrollLeft = event.getX() - scrollLength / 2;
-                            float dx = scrollBar.getScroll().left - scrollBar.getBar().left;
-                            float relativeDX = scoreLength * dx / barLength;
-                            barLineManager.resetX(barStartX - relativeDX);
-                            noteManager.resetX(barStartX - relativeDX);
-                        } else {
-                            cX = event.getX() - barLineManager.getBarLines().get(barLineManager.getBarLines().size() - 1).startX;
-                            sX = event.getX() - scrollBar.getScroll().left;
+                        java.util.List<Line> lines = barLineManager.getBarLines();
+                        if (lines != null && !lines.isEmpty()) {
+                            cX = event.getX() - lines.get(lines.size() - 1).startX;
                         }
+                        sX = event.getX() - scrollLeft;
                     }
                     break;
                 case MotionEvent.ACTION_MOVE:
-                    if (!over && !playing) {
-                        //scroll with scroll bar
-                        if (scrollBar.getBar().contains(event.getX(), event.getY())) {
-                            // scrollLeft = event.getX() - scrollLength / 2;
-                            // float dx = scrollBar.getScroll().left - scrollBar.getBar().left;
-                            //  float relativeDX = scoreLength * dx / barLength;
-                            //  barLineManager.resetX(barStartX - relativeDX);
-                            //  noteManager.resetX(barStartX - relativeDX);
-                        }
-                        //scroll without scroll bar
-                        else if (event.getX() - cX < scrollBar.getBar().right && event.getX() - cX + scoreLength > timeSigWidth) {
-                            barLineManager.resetX(event.getX() - cX);
-                            noteManager.resetX(event.getX() - cX);
-                            scrollLeft = barLength * (cX - event.getX()) / scoreLength;
-                        }
+                    if (!over && !playing && event.getX() - cX + scoreLength > timeSigWidth && event.getX() - cX < barStartX + barLength) {
+                        barLineManager.resetX(event.getX() - cX);
+                        noteManager.resetX(event.getX() - cX);
+                        scrollLeft = barLength * (cX - event.getX()) / scoreLength;
+                        float range = barLength - scrollLength;
+                        if (range > 0)
+                            scrollLeft = Math.max(barStartX, Math.min(barStartX + range, scrollLeft));
                     }
                     break;
                 case MotionEvent.ACTION_UP:
                     break;
             }
-        return true;
+            return true;
+        } catch (Throwable t) {
+            Log.e(TAG, "onTouchEvent failed", t);
+            showErrorToastOnce("Touch error: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()));
+            return true;
+        }
     }
 
 
@@ -343,8 +350,70 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     /************************************************************************
      * Update
      */
-    public void update() {
+    /** Total duration of the lesson at current tempo (ms). Used so seek bar max = total time. */
+    public long getTotalDurationMs() {
+        if (scoreLength <= barLength || speed <= 0) return 0;
+        return (long) ((scoreLength - barLength) / speed);
+    }
 
+    /** Returns current position in the lesson as 0..1 based on playback time, or -1 if not available. */
+    public float getSeekProgress() {
+        long totalMs = getTotalDurationMs();
+        if (totalMs <= 0) return -1f;
+        long currentMs = playing ? (System.currentTimeMillis() - startTime) : pausedPositionMs;
+        float p = (float) currentMs / totalMs;
+        return Math.max(0f, Math.min(1f, p));
+    }
+
+    /** Seek to position in the lesson (0..1). Applied on panel thread. */
+    public void seekTo(float progress) {
+        pendingSeekProgress = Math.max(0f, Math.min(1f, progress));
+    }
+
+    private void applySeek(float p) {
+        if (noteManager == null || barLineManager == null || scoreLength <= barLength) return;
+        float range = barLength - scrollLength;
+        if (range <= 0) return;
+        scrollLeft = barStartX + p * range;
+        float scrollDistance = scoreLength - barLength;
+        float offset = cursorPos + barGap - p * scrollDistance;
+        barLineManager.resetX(offset);
+        noteManager.resetX(offset);
+        long totalDurationMs = (scrollDistance > 0 && speed > 0) ? (long) (scrollDistance / speed) : 0;
+        startTime = System.currentTimeMillis() - (long) (p * totalDurationMs);
+        pausedPositionMs = (long) (p * totalDurationMs);
+        lastMovementTime = System.currentTimeMillis();
+        int size = noteManager.getNotesSize();
+        if (notesPlayed != null && size > 0) {
+            noteToPlayIndex = size - 1;
+            for (int i = size - 1; i >= 0; i--) {
+                Notes n = noteManager.getNote(i);
+                if (n.getRectangle() != null && n.getRectangle().left >= cursorPos) {
+                    noteToPlayIndex = i;
+                    break;
+                }
+                if (i == 0) noteToPlayIndex = 0;
+            }
+            noteToPlay = noteManager.getNote(noteToPlayIndex);
+            for (int i = noteToPlayIndex + 1; i < size; i++) notesPlayed.set(i, 1);
+            for (int i = 0; i <= noteToPlayIndex; i++) notesPlayed.set(i, 0);
+        }
+    }
+
+    public void update() {
+        try {
+        if (noteManager == null || barLineManager == null || staff == null || cursor == null || ledger == null) {
+            return;
+        }
+        if (pendingSeekProgress >= 0f) {
+            float p = pendingSeekProgress;
+            pendingSeekProgress = -1f;
+            applySeek(p);
+        }
+        java.util.List<Line> barLines = barLineManager.getBarLines();
+        if (barLines == null || barLines.isEmpty()) {
+            return;
+        }
 
        // progress = PLayActivity.getProgress();
         //speed = noteManager.getSpeed(); // speed of notes and barlines
@@ -352,19 +421,24 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         //barLength/scoreLength = scrollLength/SCREEN_WIDTH
         // barLength-scrollLength = the distance scrollBar moves
         // scoreLength-barLength = the distance the notes and barlines move
-        scrollBarSpeed = (barLength-scrollLength)*speed/(scoreLength-barLength); // speed of the scroll bar
+        float denom = scoreLength - barLength;
+        scrollBarSpeed = (denom != 0 && scoreLength > 0) ? (barLength - scrollLength) * speed / denom : 0f;
 
         // x_component of first barline's position
         // the scroll bar starts to move after the first barline passes the left of the scrore bar
-        firstBarLinePos = barLineManager.getBarLines().get(barLineManager.getBarLines().size()-1).startX;
+        firstBarLinePos = barLines.get(barLines.size() - 1).startX;
 
         // x_component of the last barline's position
-        lastBarLinePos = barLineManager.getBarLines().get(0).startX;
+        lastBarLinePos = barLines.get(0).startX;
 
         if (!over && playing) { //playing means play button is pressed
            // metronome(); ///////this is to test if puting metronome here help sounds played in sync
            // Log.i(TAG, "Playing!!!");
             //sending the midi event to play the notes
+            if (notesPlayed == null || noteToPlay == null || noteToPlayIndex < 0 || noteToPlayIndex >= noteManager.getNotesSize() || noteToPlayIndex >= notesPlayed.size()) {
+                over = true;
+                playing = false;
+            } else {
             noteNum = noteToPlay.getNoteNum();
             if (noteToPlay.getRectangle() != null && noteToPlayIndex >= 0) {
                 //note on
@@ -395,34 +469,32 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
                 noteToPlay = noteManager.getNote(noteToPlayIndex);
             }
             //turning the metronome on
-            thread.setMetronomeOn(metronomeOn);
+            if (thread != null) thread.setMetronomeOn(metronomeOn);
 
             started = true;
 
-            // update the graphics
-            //staff.update();
-            //cursor.update();
-            scrollBar.update(scrollBarSpeed, startTime, firstBarLinePos);
-            scrollLeft = scrollBar.getScroll().left;
+            // update scroll position from playback time
+            float denomScroll = scoreLength - barLength;
+            if (denomScroll > 0 && (barLength - scrollLength) > 0) {
+                long elapsed = System.currentTimeMillis() - startTime;
+                float progress = (speed * elapsed) / denomScroll;
+                progress = Math.max(0f, Math.min(1f, progress));
+                scrollLeft = barStartX + progress * (barLength - scrollLength);
+            }
             if (lastBarLinePos >= cursorPos) {
-                long elapsedTime = System.currentTimeMillis() - startTime;
-                // float xPosition = cursorPos + barGap - (speed*elapsedTime);
-                //barLineManager.resetX(xPosition);
-                // noteManager.resetX(xPosition);
-                for (Line ln: barLineManager.getBarLines()) {
-                    ln.decrementX(speed * elapsedTime);
+                long now = System.currentTimeMillis();
+                if (lastMovementTime == 0) lastMovementTime = now;
+                float deltaMs = (float) (now - lastMovementTime);
+                lastMovementTime = now;
+                for (Line ln : barLineManager.getBarLines()) {
+                    ln.decrementX(speed * deltaMs);
                 }
-                for (Notes n: noteManager.getNotes()) {
-                    n.decrementX(speed * elapsedTime);
+                for (Notes n : noteManager.getNotes()) {
+                    n.decrementX(speed * deltaMs);
                 }
-                // barLineManager.update(speed, startTime);
-                // noteManager.update(speed,startTime);
             }
 
             if (!over && !playing) {
-                scrollBar.update(scrollLeft);
-                scrollLeft = scrollBar.getScroll().left;
-
                 startTime = System.currentTimeMillis();
             }
             if(!started) {
@@ -435,13 +507,14 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
             if (!over && lastBarLinePos <= cursorPos) {
                 over = true;
                 playing = false;
+                lastMovementTime = 0;
             }
 
             if (!playing) {
-                thread.setMetronomeOn(false);
+                if (thread != null) thread.setMetronomeOn(false);
             }
 
-            startTime = System.currentTimeMillis();
+            }
         }
         try {
             canvas = null;
@@ -463,6 +536,20 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         }
 
         //*********************************************************
+        } catch (Throwable t) {
+            Log.e(TAG, "PlayPanel.update() crash", t);
+            showErrorToastOnce("PlayPanel update: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()));
+        }
+    }
+
+    private void showErrorToastOnce(String message) {
+        if (errorToastShown) return;
+        errorToastShown = true;
+        if (getContext() instanceof android.app.Activity) {
+            ((android.app.Activity) getContext()).runOnUiThread(() ->
+                Toast.makeText(getContext(), message, Toast.LENGTH_LONG).show()
+            );
+        }
     }
 
     public static float convertDpToPixel(float dp, Context context){
@@ -473,10 +560,15 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     @Override
     public void draw(Canvas canvas) {
-
+        try {
+        if (canvas == null) return;
         super.draw(canvas);
 
         canvas.drawColor(Color.WHITE);
+
+        if (staff == null || barLineManager == null || cursor == null || ledger == null || noteManager == null) {
+            return;
+        }
 
         Paint paint = new Paint();
         paint.setTextSize(50);
@@ -490,21 +582,27 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         Paint rectT = new Paint();
         rectT.setColor(Color.BLACK);
         rectT.setTextSize(40);
-        rectT.setTypeface(PLayActivity.type);
+        if (PLayActivity.type != null) {
+            rectT.setTypeface(PLayActivity.type);
+        }
 
-        scrollBar.draw(canvas);
         staff.draw(canvas);
         barLineManager.draw(canvas);
         cursor.draw(canvas);
         ledger.draw(canvas);
         noteManager.draw(canvas);
 
+        if (playedNotes == null) return;
         for (Notes n: playedNotes) {
             // only draws the notes when they are before time signature and key signature
             // hides the notes when they pass
             if (n.getRectangle() != null && n.getRectangle().left>=timeSigWidth) {
                 n.draw(canvas);
             }
+        }
+        } catch (Throwable t) {
+            Log.e(TAG, "PlayPanel.draw() crash", t);
+            showErrorToastOnce("PlayPanel draw: " + (t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName()));
         }
     }
 
@@ -537,6 +635,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     protected void sendMidi(int m, int p)
     {
+        if (midi == null) return;
         byte msg[] = new byte[2];
 
         msg[0] = (byte) m;
@@ -549,6 +648,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
 
     protected void sendMidi(int m, int n, int v)
     {
+        if (midi == null) return;
         byte msg[] = new byte[3];
 
         msg[0] = (byte) m;
@@ -630,16 +730,13 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     //private boolean beating =
 
     public void startPlaying() {
-
+        if (thread == null) return;
         thread.setBeat(beats);
         setMetronomeTempo((int)tempo);
         thread.setMetronomeOn(true);
-        boolean first = false;
-        while (thread.getCount() <= beats+1) {
-            thread.setMetronomeOn(true);
-        }
-        playing = true; // it really matters this line to be after the while loop
-        startTime = System.currentTimeMillis();
+        playing = true;
+        startTime = System.currentTimeMillis() - pausedPositionMs;
+        lastMovementTime = 0;
 
         if (!metronomeOn) {
             thread.setMetronomeOn(false);
@@ -647,7 +744,9 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
     }
 
     public void pausePlaying() {
+        if (playing) pausedPositionMs = System.currentTimeMillis() - startTime;
         playing = false;
+        lastMovementTime = 0;
 
         if (metronomeOn) {
             thread.setMetronomeOn(false);
@@ -663,13 +762,8 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         ledger = new Ledger(cursorPos , baseY , lineGap);
         //barNum,length,noteHeight,color,baseY,lineGap,barGap
 
-
-        scrollBar = new ScrollBar(barStartX, lineGap/2,barStartX + barLength, 2*lineGap, scrollLeft, scrollLength, Color.BLACK, Color.GREEN);
-
         noteToPlayIndex = noteManager.getNotesSize() - 1;
-        noteToPlay = noteManager.getNote(noteToPlayIndex);
-
-
+        noteToPlay = (noteToPlayIndex >= 0) ? noteManager.getNote(noteToPlayIndex) : null;
 
         barLineManager.resetX(cursorPos + barGap);
         //noteManager.resetX(cursorPos + barGap);
@@ -677,7 +771,7 @@ class PlayPanel extends SurfaceView implements SurfaceHolder.Callback, MidiDrive
         scrollLeft = barStartX;
         totalMeasure = noteManager.getTotalMeasures();
         scoreLength = totalMeasure * barGap;
-        scrollLength = ((sw-barStartX-16) * barLength) / scoreLength;
+        scrollLength = (scoreLength > 0) ? ((sw-barStartX-16) * barLength) / scoreLength : barLength;
 
         // initializing the array of flags to zero. No notes are played
         notesPlayed = new ArrayList<>();

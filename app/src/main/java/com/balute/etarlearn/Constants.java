@@ -35,10 +35,13 @@ public class Constants {
     public static final int MESSAGE_NOTE_OFF = 7;
     public static final int MESSAGE_PITCH_BEND = 8;
     public static final int MESSAGE_SYS_REAL_TIME = 9;
+    /** Try classic Bluetooth (SPP) for MIDI when BLE MIDI service not found. Bundle key: {@link #EXTRA_DEVICE_ADDRESS} */
+    public static final int MESSAGE_TRY_CLASSIC_BT = 10;
 
     // Key names received from the BluetoothChatService Handler
     public static final String DEVICE_NAME = "device_name";
     public static final String TOAST = "toast";
+    public static final String EXTRA_DEVICE_ADDRESS = "device_address";
 
     public static final byte NOTE_OFF = (byte) 0x80;
     public static final byte NOTE_ON = (byte) 0x90;

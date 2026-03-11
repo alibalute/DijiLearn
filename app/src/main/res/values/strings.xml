@@ -17,13 +17,26 @@
     <string name="title_paired_devices">Paired Devices</string>
     <string name="title_other_devices">Other Available Devices</string>
     <string name="button_scan">Scan for devices</string>
+    <string name="title_ble_devices">BLE devices</string>
+    <string name="ble_scan_hint">Tap \"Scan for devices\" to find BLE MIDI devices</string>
+    <string name="ble_scan_permission_required">Permission needed to scan for BLE devices</string>
+    <string name="bt_not_available">Bluetooth is not available</string>
+    <string name="mic_not_available">Microphone not available. Pitch detection disabled.</string>
 
     <!-- Options Menu -->
     <string name="secure_connect">Connect a device - Secure</string>
     <string name="insecure_connect">Connect a device - Insecure</string>
     <string name="discoverable">Make discoverable</string>
 
-    <string name="app_name">eTar Learn</string>
+    <string name="app_name">DijiLearn</string>
+    <string name="pick_lesson">Pick a lesson</string>
+    <string name="midi_unavailable_no_sound">MIDI driver could not load. No sound will play on this device.</string>
+
+    <!-- Main tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_songs">Songs</string>
+    <string name="tab_challenges">Challenges</string>
+    <string name="tab_settings">Settings</string>
 
     <string-array name="fingering_colors">
         <item> 1. CYAN</item>

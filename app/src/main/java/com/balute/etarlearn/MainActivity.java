@@ -4,13 +4,13 @@ package com.balute.etarlearn;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
-import android.support.design.widget.TabLayout;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.app.FragmentPagerAdapter;
-import android.support.v4.view.ViewPager;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.Toolbar;
+import com.google.android.material.tabs.TabLayout;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentPagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity implements CallBack {
 
         View inflatedView2 = getLayoutInflater().inflate(R.layout.home, null);
         basic = (Button) inflatedView2.findViewById(R.id.basic);
-        intermediate = (Button) inflatedView2.findViewById((R.id.intermidiate));
+        intermediate = (Button) inflatedView2.findViewById(R.id.intermediate);
         advanced = (Button) inflatedView2.findViewById(R.id.advanced);
 
 
@@ -58,23 +58,51 @@ public class MainActivity extends AppCompatActivity implements CallBack {
         TabLayout tabLayout = (TabLayout) findViewById(R.id.tabs);
         tabLayout.setupWithViewPager(mViewPager);
 
-        Intent intent = getIntent();
+        // When user selects the Home tab, open SongList so they can pick a song and reach Mode Selection
+        final int[] lastSelectedPosition = { -1 };
+        tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                int pos = tab.getPosition();
+                if (pos == 0) {
+                    // Home tab: open song list -> mode selection (only when user switched to Home from another tab)
+                    if (lastSelectedPosition[0] >= 0) {
+                        startActivity(new Intent(MainActivity.this, SongList.class));
+                    }
+                }
+                lastSelectedPosition[0] = pos;
+            }
 
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {}
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+                // User tapped the already-selected Home tab: open song list -> mode selection
+                if (tab.getPosition() == 0) {
+                    startActivity(new Intent(MainActivity.this, SongList.class));
+                }
+            }
+        });
+
+        Intent intent = getIntent();
         int tabIndex = intent.getIntExtra("tab", -1);
         if (tabIndex != -1) {
-            TabLayout.Tab tab =  tabLayout.getTabAt(tabIndex);
+            TabLayout.Tab tab = tabLayout.getTabAt(tabIndex);
             if (tab != null) {
                 tab.select();
             }
         }
 
-        Intent playIntent = new Intent(this, ModeSelection.class);
-        playIntent.putExtra("song", "twinkle");
-        startActivity(playIntent);
-        finish();
-
-
-      //  FloatingActionButton fab = (FloatingActionButton) findViewById(R.id.fab);
+        // Start app with Mode Selection using the first song (cold start only)
+        if (savedInstanceState == null) {
+            String[] songNames = getResources().getStringArray(R.array.song_names);
+            if (songNames != null && songNames.length > 0) {
+                Intent modeIntent = new Intent(MainActivity.this, ModeSelection.class);
+                modeIntent.putExtra("song", songNames[0]);
+                startActivity(modeIntent);
+            }
+        }
       //  fab.setOnClickListener(new View.OnClickListener() {
       //      @Override
       //      public void onClick(View view) {
@@ -190,24 +218,20 @@ public class MainActivity extends AppCompatActivity implements CallBack {
         public Fragment getItem(int position) {
             switch (position) {
                 case 0:
-                    Home home = new Home();
-                    return home;
+                    return new Home();
                 case 1:
-                    Songs songs = new Songs();
-                    return songs;
+                    return new Songs();
                 case 2:
-                    Challenges challenges = new Challenges();
-                    return challenges;
+                    return new Challenges();
                 case 3:
-                    Settings settings = new Settings();
-                    return settings;
+                    return new Settings();
+                default:
+                    return new Home();
             }
-            return null;
         }
 
         @Override
         public int getCount() {
-            // Show 4 total pages.
             return 4;
         }
 
@@ -215,15 +239,16 @@ public class MainActivity extends AppCompatActivity implements CallBack {
         public CharSequence getPageTitle(int position) {
             switch (position) {
                 case 0:
-                    return "Home";
+                    return MainActivity.this.getString(R.string.tab_home);
                 case 1:
-                    return "Songs";
+                    return MainActivity.this.getString(R.string.tab_songs);
                 case 2:
-                    return "Challenges";
+                    return MainActivity.this.getString(R.string.tab_challenges);
                 case 3:
-                    return "Settings";
+                    return MainActivity.this.getString(R.string.tab_settings);
+                default:
+                    return MainActivity.this.getString(R.string.tab_home);
             }
-            return null;
         }
     }
 

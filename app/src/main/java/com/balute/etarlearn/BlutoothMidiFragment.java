@@ -1,16 +1,20 @@
 package com.balute.etarlearn;
 
+import android.Manifest;
 import android.app.ActionBar;
 import android.app.Activity;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Message;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentActivity;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -40,6 +44,7 @@ public class BlutoothMidiFragment extends Fragment {
     private static final int REQUEST_CONNECT_DEVICE_SECURE = 1;
     private static final int REQUEST_CONNECT_DEVICE_INSECURE = 2;
     private static final int REQUEST_ENABLE_BT = 3;
+    private static final int REQUEST_BLUETOOTH_CONNECT = 4;
 
     // Layout Views
     private ListView mMidiEventsView;
@@ -63,9 +68,9 @@ public class BlutoothMidiFragment extends Fragment {
     private BluetoothAdapter mBluetoothAdapter = null;
 
     /**
-     * Member object for the midi services
+     * Current MIDI service (BLE or classic). Uses MidiServiceCompat so we can fall back to classic when BLE MIDI is not found.
      */
-    private BluetoothMidiService mMidiService = null;
+    private MidiServiceCompat mMidiService = null;
 
     private Button connect;
 
@@ -101,9 +106,8 @@ public class BlutoothMidiFragment extends Fragment {
         if (!mBluetoothAdapter.isEnabled()) {
             Intent enableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
             startActivityForResult(enableIntent, REQUEST_ENABLE_BT);
-            // Otherwise, setup the chat session
         } else if (mMidiService == null) {
-            setupChat();
+            trySetupChat();
         }
     }
 
@@ -126,7 +130,7 @@ public class BlutoothMidiFragment extends Fragment {
         // onResume() will be called when ACTION_REQUEST_ENABLE activity returns.
         if (mMidiService != null) {
             // Only if the state is STATE_NONE, do we know that we haven't started already
-            if (mMidiService.getState() == BluetoothMidiService.STATE_NONE) {
+            if (mMidiService != null && mMidiService.getState() == BleMidiService.STATE_NONE) {
                 // Start the Bluetooth chat services
                 mMidiService.start();
             }
@@ -158,6 +162,32 @@ public class BlutoothMidiFragment extends Fragment {
     }
 
     /**
+     * Request BLUETOOTH_CONNECT on API 31+ then call setupChat(); otherwise call setupChat() directly.
+     */
+    private void trySetupChat() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.BLUETOOTH_CONNECT)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT}, REQUEST_BLUETOOTH_CONNECT);
+                return;
+            }
+        }
+        setupChat();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_BLUETOOTH_CONNECT) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED && mMidiService == null) {
+                setupChat();
+            } else if (grantResults.length > 0 && grantResults[0] != PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(requireContext(), R.string.bt_not_enabled_leaving, Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    /**
      * Set up the UI and background operations for chat.
      */
     private void setupChat() {
@@ -166,11 +196,12 @@ public class BlutoothMidiFragment extends Fragment {
         // Initialize the array adapter for the midi event thread
         mMidiEventsArrayAdapter = new ArrayAdapter<String>(getActivity(), R.layout.message);
 
-        mMidiEventsView.setAdapter(mMidiEventsArrayAdapter);
+        if (mMidiEventsView != null) {
+            mMidiEventsView.setAdapter(mMidiEventsArrayAdapter);
+        }
 
-
-        // Initialize the BluetoothMidiService to perform bluetooth connections
-        mMidiService = new BluetoothMidiService(getActivity(), mHandler);
+        // Start with BLE MIDI; fragment may switch to classic Bluetooth if MESSAGE_TRY_CLASSIC_BT is received
+        mMidiService = new BleMidiService(getActivity(), mHandler);
 
     }
 
@@ -241,7 +272,7 @@ public class BlutoothMidiFragment extends Fragment {
     ArrayList<int[]> noteStack = new ArrayList<>();
 
     /**
-     * The Handler that gets information back from the BluetoothMidiService
+     * The Handler that gets information back from the BLE MIDI service
      */
     private final Handler mHandler = new Handler() {
         @Override
@@ -255,17 +286,40 @@ public class BlutoothMidiFragment extends Fragment {
             switch (msg.what) {
                 case Constants.MESSAGE_STATE_CHANGE:
                     switch (msg.arg1) {
-                        case BluetoothMidiService.STATE_CONNECTED:
+                        case BleMidiService.STATE_CONNECTED: // same value as BluetoothMidiService.STATE_CONNECTED
                             setStatus(getString(R.string.title_connected_to, mConnectedDeviceName));
-                            mMidiEventsArrayAdapter.clear();
+                            if (mMidiEventsArrayAdapter != null) mMidiEventsArrayAdapter.clear();
                             break;
-                        case BluetoothMidiService.STATE_CONNECTING:
+                        case BleMidiService.STATE_CONNECTING:
                             setStatus(R.string.title_connecting);
                             break;
-                        case BluetoothMidiService.STATE_LISTEN:
-                        case BluetoothMidiService.STATE_NONE:
+                        case BleMidiService.STATE_LISTEN:
+                        case BleMidiService.STATE_NONE:
                             setStatus(R.string.title_not_connected);
                             break;
+                    }
+                    if (activity instanceof PLayActivity) {
+                        ((PLayActivity) activity).updateConnectButtonState(msg.arg1);
+                    }
+                    break;
+
+                case Constants.MESSAGE_TRY_CLASSIC_BT:
+                    String address = msg.getData() != null ? msg.getData().getString(Constants.EXTRA_DEVICE_ADDRESS) : null;
+                    if (address != null && mBluetoothAdapter != null) {
+                        try {
+                            if (mMidiService != null) {
+                                mMidiService.stop();
+                            }
+                            Toast.makeText(getActivity(), "BLE MIDI not found, trying classic Bluetooth…", Toast.LENGTH_SHORT).show();
+                            mMidiService = new BluetoothMidiService(requireContext(), mHandler);
+                            mMidiService.start();
+                            BluetoothDevice device = mBluetoothAdapter.getRemoteDevice(address);
+                            mMidiService.connect(device, false);
+                        } catch (SecurityException e) {
+                            Toast.makeText(getActivity(), "Permission needed for classic Bluetooth", Toast.LENGTH_SHORT).show();
+                        }
+                    } else {
+                        Toast.makeText(getActivity(), "Could not try classic Bluetooth", Toast.LENGTH_SHORT).show();
                     }
                     break;
 
@@ -280,10 +334,11 @@ public class BlutoothMidiFragment extends Fragment {
                     midiEvent = byte2HexStr(readBuf, msg.arg1);
 
                     String[] events = midiEvent.split(" ");
+                    if (events.length < 6) break; // need at least events[0..5] for note, vel, string, direction
                     noteNumber = (Integer.parseInt(events[1], 16)) - 12; // 12 is subtracted because the notes that eTar sends through bluetooth are apparently one octave higher than standard
-                     vel = Integer.parseInt(events[2], 16);
-                     stringNum = Integer.parseInt(events[4], 16);
-                     upDown = Integer.parseInt(events[5], 16);
+                    vel = Integer.parseInt(events[2], 16);
+                    stringNum = Integer.parseInt(events[4], 16);
+                    upDown = Integer.parseInt(events[5], 16);
 
                     startTime = System.currentTimeMillis();
 
@@ -291,7 +346,9 @@ public class BlutoothMidiFragment extends Fragment {
 
                     noteStack.add(0, note);
 
-                    mCallBack.onNOTE_ONRead(noteNumber, vel, stringNum, upDown, startTime);
+                    if (mCallBack != null) {
+                        mCallBack.onNOTE_ONRead(noteNumber, vel, stringNum, upDown, startTime);
+                    }
 
                     //mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
 
@@ -302,6 +359,7 @@ public class BlutoothMidiFragment extends Fragment {
                     midiEvent = byte2HexStr(readBuf, msg.arg1);
 
                     events = midiEvent.split(" ");
+                    if (events.length < 2) break; // need at least events[1] for note number
                     noteNumber = (Integer.parseInt(events[1], 16)) - 12;  // 12 is subtracted because the notes that eTar sends through bluetooth are apparently one octave higher than standard
 
                     for (int[] n: noteStack) {
@@ -309,7 +367,9 @@ public class BlutoothMidiFragment extends Fragment {
                     }
 
                     int elapsedTime = (int) (System.currentTimeMillis() - startTime);
-                    mCallBack.onNOTE_OFFRead(elapsedTime, noteNumber);
+                    if (mCallBack != null) {
+                        mCallBack.onNOTE_OFFRead(elapsedTime, noteNumber);
+                    }
 
                    // mMidiEventsArrayAdapter.add(mConnectedDeviceName + ": " + midiEvent + " " + "read bytes: " + msg.arg1);
 
@@ -366,8 +426,8 @@ public class BlutoothMidiFragment extends Fragment {
             case REQUEST_ENABLE_BT:
                 // When the request to enable Bluetooth returns
                 if (resultCode == Activity.RESULT_OK) {
-                    // Bluetooth is now enabled, so set up a chat session
-                    setupChat();
+                    // Bluetooth is now enabled, so set up a chat session (with permission on API 31+)
+                    trySetupChat();
                 } else {
                     // User did not enable Bluetooth or an error occurred
                     Log.d(TAG, "BT not enabled");
@@ -394,6 +454,23 @@ public class BlutoothMidiFragment extends Fragment {
         mMidiService.connect(device, secure);
     }
 
+    /** Returns current BLE/Bluetooth service state (e.g. BleMidiService.STATE_CONNECTED). */
+    public int getState() {
+        return mMidiService != null ? mMidiService.getState() : BleMidiService.STATE_NONE;
+    }
+
+    /** True when connected to a device. */
+    public boolean isConnected() {
+        return getState() == BleMidiService.STATE_CONNECTED;
+    }
+
+    /** Disconnect current BLE/Bluetooth connection. */
+    public void disconnect() {
+        if (mMidiService != null) {
+            mMidiService.stop();
+        }
+    }
+
     @Override
     public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
         inflater.inflate(R.menu.bluetooth_chat, menu);
@@ -401,24 +478,20 @@ public class BlutoothMidiFragment extends Fragment {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.secure_connect_scan: {
-                // Launch the DeviceListActivity to see devices and do scan
-                Intent serverIntent = new Intent(getActivity(), DeviceListActivity.class);
-                startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_SECURE);
-                return true;
-            }
-            case R.id.insecure_connect_scan: {
-                // Launch the DeviceListActivity to see devices and do scan
-                Intent serverIntent = new Intent(getActivity(), DeviceListActivity.class);
-                startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_INSECURE);
-                return true;
-            }
-            case R.id.discoverable: {
-                // Ensure this device is discoverable by others
-                ensureDiscoverable();
-                return true;
-            }
+        int id = item.getItemId();
+        if (id == R.id.secure_connect_scan) {
+            Intent serverIntent = new Intent(getActivity(), DeviceListActivity.class);
+            startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_SECURE);
+            return true;
+        }
+        if (id == R.id.insecure_connect_scan) {
+            Intent serverIntent = new Intent(getActivity(), DeviceListActivity.class);
+            startActivityForResult(serverIntent, REQUEST_CONNECT_DEVICE_INSECURE);
+            return true;
+        }
+        if (id == R.id.discoverable) {
+            ensureDiscoverable();
+            return true;
         }
         return false;
     }

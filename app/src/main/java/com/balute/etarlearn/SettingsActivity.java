@@ -11,7 +11,7 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.ParcelUuid;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -1282,163 +1282,123 @@ public class SettingsActivity extends AppCompatActivity {
         TextView popupTitle = (TextView)popupView.findViewById(R.id.txtHelpTitle);
         TextView popupBody = (TextView)popupView.findViewById(R.id.txtHelpText);
 
-        switch(view.getId()){
-            ///// Frequent Settings
-            case R.id.labelBTList:
+        int id = view.getId();
+        if (id == R.id.labelBTList) {
                 popupTitle.setText(R.string.title_btList);
                 popupBody.setText(R.string.body_btList);
-                //popupWindow.showAsDropDown(findViewById(view.getId()),50,-30);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.textViewConnStat:
+        } else if (id == R.id.textViewConnStat) {
                 popupTitle.setText(R.string.title_ConnState);
                 popupBody.setText(R.string.body_ConnState);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelInstrumentPresets:
+        } else if (id == R.id.labelInstrumentPresets) {
                 popupTitle.setText(R.string.title_InstrumentPreset);
                 popupBody.setText(R.string.body_InstrumentPreset);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelInstrumentSel:
+        } else if (id == R.id.labelInstrumentSel) {
                 popupTitle.setText(R.string.title_InstrumentSel);
                 popupBody.setText(R.string.body_InstrumentSel);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelTuningPresets:
+        } else if (id == R.id.labelTuningPresets) {
                 popupTitle.setText(R.string.title_TunePreset);
                 popupBody.setText(R.string.body_TunePreset);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelVolume:
+        } else if (id == R.id.labelVolume) {
                 popupTitle.setText(R.string.title_Volume);
                 popupBody.setText(R.string.body_Volume);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelSpeakers:
+        } else if (id == R.id.labelSpeakers) {
                 popupTitle.setText(R.string.title_Speakers);
                 popupBody.setText(R.string.body_Speakers);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelVibrato:
+        } else if (id == R.id.labelVibrato) {
                 popupTitle.setText(R.string.title_Vibrato);
                 popupBody.setText(R.string.body_Vibrato);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelTranspose:
+        } else if (id == R.id.labelTranspose) {
                 popupTitle.setText(R.string.title_Transpose);
                 popupBody.setText(R.string.body_Transpose);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelSustain:
+        } else if (id == R.id.labelSustain) {
                 popupTitle.setText(R.string.title_Sustain);
                 popupBody.setText(R.string.body_Sustain);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelChordMode:
+        } else if (id == R.id.labelChordMode) {
                 popupTitle.setText(R.string.title_ChordMode);
                 popupBody.setText(R.string.body_ChordMode);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelHammerOn:
+        } else if (id == R.id.labelHammerOn) {
                 popupTitle.setText(R.string.title_HammerOn);
                 popupBody.setText(R.string.body_HammerOn);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelQuarterTones:
+        } else if (id == R.id.labelQuarterTones) {
                 popupTitle.setText(R.string.title_QuarterTones);
                 popupBody.setText(R.string.body_QuarterTones);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelPercussion:
+        } else if (id == R.id.labelPercussion) {
                 popupTitle.setText(R.string.title_Percussion);
                 popupBody.setText(R.string.body_Percussion);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-
-            ///// Occasional Settings
-            case R.id.labelLeftHand:
+        } else if (id == R.id.labelLeftHand) {
                 popupTitle.setText(R.string.title_LeftHand);
                 popupBody.setText(R.string.body_LeftHand);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelStaccato:
+        } else if (id == R.id.labelStaccato) {
                 popupTitle.setText(R.string.title_Staccato);
                 popupBody.setText(R.string.body_Staccato);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelPitchSystem:
+        } else if (id == R.id.labelPitchSystem) {
                 popupTitle.setText(R.string.title_PitchSystem);
                 popupBody.setText(R.string.body_PitchSystem);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelCustomTuning:
+        } else if (id == R.id.labelCustomTuning) {
                 popupTitle.setText(R.string.title_CustomTuning);
                 popupBody.setText(R.string.body_CustomTuning);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelNoteOnRelease:
+        } else if (id == R.id.labelNoteOnRelease) {
                 popupTitle.setText(R.string.title_NoteOnRelease);
                 popupBody.setText(R.string.body_NoteOnRelease);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelConstVelocity:
+        } else if (id == R.id.labelConstVelocity) {
                 popupTitle.setText(R.string.title_ConstantVelocity);
                 popupBody.setText(R.string.body_ConstantVelocity);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-
-            ///// Technical Settings
-            case R.id.labelUSBTarget:
+        } else if (id == R.id.labelUSBTarget) {
                 popupTitle.setText(R.string.title_USBTarget);
                 popupBody.setText(R.string.body_USBTarget);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-/*            case R.id.txtBendSensitivity:
-                popupTitle.setText(R.string.title_btList);
-                popupBody.setText(R.string.body_btList);
-                popupWindow.showAsDropDown(findViewById(view.getId()),50,-30);
-                break;*/
-            case R.id.textTapDebounce:
+        } else if (id == R.id.textTapDebounce) {
                 popupTitle.setText(R.string.title_HammerOnDelay);
                 popupBody.setText(R.string.body_HammerOnDelay);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.textVelocitySens:
+        } else if (id == R.id.textVelocitySens) {
                 popupTitle.setText(R.string.title_VelocitySensitivity);
                 popupBody.setText(R.string.body_VelocitySensitivity);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.textDerivOnThresh:
+        } else if (id == R.id.textDerivOnThresh) {
                 popupTitle.setText(R.string.title_DerivOnThresh);
                 popupBody.setText(R.string.body_DerivOnThresh);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.textDerivOffThresh:
+        } else if (id == R.id.textDerivOffThresh) {
                 popupTitle.setText(R.string.title_DerivOffThresh);
                 popupBody.setText(R.string.body_DerivOffThresh);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.textDeflStartThresh:
+        } else if (id == R.id.textDeflStartThresh) {
                 popupTitle.setText(R.string.title_DeflOnThresh);
                 popupBody.setText(R.string.body_DeflOnThresh);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.textDeflOffThresh:
+        } else if (id == R.id.textDeflOffThresh) {
                 popupTitle.setText(R.string.title_DeflOffThresh);
                 popupBody.setText(R.string.body_DeflOffThresh);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelPitchCenter:
+        } else if (id == R.id.labelPitchCenter) {
                 popupTitle.setText(R.string.title_PitchCenter);
                 popupBody.setText(R.string.body_PitchCenter);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
-            case R.id.labelSampleTime:
+        } else if (id == R.id.labelSampleTime) {
                 popupTitle.setText(R.string.title_SampleTime);
                 popupBody.setText(R.string.body_SampleTime);
                 popupWindow.showAtLocation(findViewById(R.id.tableLayout1), Gravity.CENTER, 0, 0);
-                break;
         }
     }
 
